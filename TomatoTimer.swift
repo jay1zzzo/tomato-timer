@@ -1,5 +1,6 @@
 import Cocoa
 import WebKit
+import CryptoKit
 
 // Tomato Timer Lab for Mac: a small native shell around the same page the Windows app uses.
 
@@ -726,7 +727,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
     var lastAsked = ""        // the update the restart question was last shown for (main thread only)
     var builtNative = 0       // native version already rebuilt while this copy is running (update queue only)
     // Bump native-version.txt on GitHub together with TomatoTimer.swift when the Mac app itself changes.
-    let nativeVersion = 13
+    let nativeVersion = 14
+
+    // Updates must be signed with the release key kept on Jason's Mac (tools/sign.swift). The app only uses a
+    // downloaded page, icon or app code if <file>.sig verifies against this public key for that exact name and
+    // version, so code put on GitHub by anyone else is ignored.
+    static let releaseKey = "NeP9E9TxJKwusTaXGYah9UftKBXydP99U+0B2MArOiA="
+    func signed(_ body: Data, _ name: String, _ ver: String, _ fetch: (String) -> Data?) -> Bool {
+        guard let kd = Data(base64Encoded: AppDelegate.releaseKey),
+              let key = try? Curve25519.Signing.PublicKey(rawRepresentation: kd),
+              let sd = fetch(name + ".sig"), let st = String(data: sd, encoding: .utf8),
+              let sig = Data(base64Encoded: st.trimmingCharacters(in: .whitespacesAndNewlines)) else { return false }
+        return key.isValidSignature(sig, for: "ketchup|\(name)|\(ver)|".data(using: .utf8)! + body)
+    }
 
     // Asks once per new update: saying "Later" is remembered until something newer arrives.
     // Never pulls you over from another app or desktop: if Ketchup isn't the app you're using, its Dock icon
@@ -808,7 +821,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         let iconFile = site.appendingPathComponent("app-icon.png")
         // iconRev goes up when app-icon.png changes on GitHub, so an icon already on this Mac is fetched again once.
         let iconRev = 2, haveRev = UserDefaults.standard.integer(forKey: "iconRev")
-        if !fm.fileExists(atPath: iconFile.path) || haveRev < iconRev, let pic = fetch("app-icon.png"), pic.count > 1000, NSImage(data: pic) != nil {
+        if !fm.fileExists(atPath: iconFile.path) || haveRev < iconRev, let pic = fetch("app-icon.png"), pic.count > 1000, NSImage(data: pic) != nil, signed(pic, "app-icon.png", "icon", fetch) {
             try? fm.createDirectory(at: site, withIntermediateDirectories: true)
             try? pic.write(to: iconFile, options: .atomic)
             UserDefaults.standard.set(iconRev, forKey: "iconRev")
@@ -819,7 +832,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         let vstr = vtext.trimmingCharacters(in: .whitespacesAndNewlines)
         guard let remote = Int(vstr), remote > local else { return }
         guard let page = fetch("index.html"), page.count > 20000,
-              let text = String(data: page, encoding: .utf8), text.contains("Tomato Timer") else { return }
+              let text = String(data: page, encoding: .utf8), text.contains("Tomato Timer"),
+              signed(page, "index.html", vstr, fetch) else { return }
         do {
             try fm.createDirectory(at: site, withIntermediateDirectories: true)
             try page.write(to: site.appendingPathComponent("index.html"), options: .atomic)
@@ -839,7 +853,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
               remote > nativeVersion, remote > builtNative else { return }
         guard FileManager.default.isExecutableFile(atPath: "/usr/bin/swiftc"),
               let src = fetch("TomatoTimer.swift"), src.count > 5000,
-              let text = String(data: src, encoding: .utf8), text.contains("NSApplication") else { return }
+              let text = String(data: src, encoding: .utf8), text.contains("NSApplication"),
+              signed(src, "TomatoTimer.swift", String(remote), fetch) else { return }
         let fm = FileManager.default
         let work = fm.temporaryDirectory.appendingPathComponent("tomato-rebuild-\(UUID().uuidString)")
         do {

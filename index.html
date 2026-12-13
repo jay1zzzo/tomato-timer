@@ -892,6 +892,15 @@
   .task-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
   .task-check { flex: none; align-self: flex-start; margin-top: 2px; }
   .task-actions { display: flex; gap: 6px; margin-top: 6px; }
+  /* With a mouse, a row is just its title: Focus, Later and the date button float over its right side while the
+     pointer or keyboard is on it, so the list shows two to three times as many tasks. Touch screens keep them. */
+  @media (hover: hover) and (pointer: fine) {
+    .task-actions { position: absolute; right: 66px; top: 50%; transform: translateY(-50%); margin: 0; padding: 3px; border-radius: var(--r999);
+      background: color-mix(in srgb, var(--bg) 86%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+      opacity: 0; pointer-events: none; transition: opacity .12s ease; }
+    .task:hover .task-actions, .task:focus-within .task-actions { opacity: 1; pointer-events: auto; }
+    .task-meta:empty { display: none; }
+  }
   .task { align-items: flex-start; position: relative; }
   .task-grip { flex: none; width: 14px; margin: 3px -4px 0 -6px; padding: 4px 2px; border: 0; background: transparent; color: var(--muted); cursor: grab; opacity: 0; touch-action: none; transition: opacity .12s; }
   .task:hover .task-grip, .task-grip:focus-visible { opacity: .6; }
@@ -1220,6 +1229,17 @@
   .sx-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
   .sx-card.sx-pad { padding: 14px 16px; }
   .sx-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 13px 16px; border-bottom: 1px solid var(--line); }
+  /* "Updated to Ketchup 1.x": shown once after the page updates itself, so you can see each device has the new version. */
+  .upd-note { position: fixed; z-index: 90; left: 50%; bottom: 22px; transform: translateX(-50%); max-width: min(520px, calc(100% - 32px)); display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 16px; border-radius: 16px; background: rgba(20,24,36,.92); color: #fff; font: 13.5px/1.4 system-ui, -apple-system, sans-serif; box-shadow: 0 12px 34px rgba(0,0,0,.35); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+  .upd-note[hidden] { display: none; }
+  .upd-note button { flex: none; font: 600 13px/1 system-ui, -apple-system, sans-serif; color: #fff; background: rgba(255,255,255,.16); border: 0; border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+  .upd-note button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .sx-row.sx-course { flex-direction: column; align-items: stretch; gap: 8px; }
+  .sx-course textarea { width: 100%; box-sizing: border-box; font: 12.5px/1.5 ui-monospace, Menlo, monospace; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r8, 8px); padding: 8px 10px; resize: vertical; }
+  .sx-course-btns { display: flex; align-items: center; gap: 10px; }
+  .sx-btn { font: 600 13px/1 system-ui, -apple-system, sans-serif; color: var(--on-accent, #fff); background: var(--focus); border: 0; border-radius: var(--r999); padding: 8px 14px; cursor: pointer; }
+  .sx-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .sx-course-note { font-size: 12px; color: var(--muted); }
   .sx-card > .sx-row:last-child { border-bottom: 0; }
   .sx-row.sx-stack { flex-direction: column; align-items: stretch; gap: 2px; }
   .sx-row.sx-stack .sp-opts { margin: 6px 0 0; }
@@ -1705,6 +1725,7 @@ body.timer-running .lod{opacity:0;pointer-events:none}
 </div>
 <div class="undo-toast" id="undoToast" role="status" aria-live="polite"><span id="undoMsg">Deleted</span><button type="button" id="undoBtn">Undo</button></div>
 <div class="pip-note" id="pipNote" role="status" aria-live="polite"></div>
+<div class="upd-note" id="updNote" role="status" hidden><span id="updText"></span><button type="button" id="updOk">OK</button></div>
 
   <details class="settings">
     <summary><span class="sl-line">Session lengths</span><span class="sl-pill"><span id="slPill">Focus 25 · Break 5 · Long 15</span><svg class="sum-chev" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary>
@@ -1849,6 +1870,9 @@ body.timer-running .lod{opacity:0;pointer-events:none}
         <div class="sx-row"><div class="sx-txt"><span>Files</span><small>Hidden keeps everything, still synced</small></div><span class="sx-ctl" id="optShowFiles"></span></div>
         <div class="sx-row"><div class="sx-txt"><span>Motivation board</span><small>The quote button at the bottom left</small></div><span class="sx-ctl" id="optShowBoard"></span></div>
         <div class="sx-row"><div class="sx-txt"><span>Learning</span><small>The Learning button at the top of the task list</small></div><span class="sx-ctl" id="optShowLearn"></span></div>
+        <div class="sx-row sx-course"><label class="sx-txt" for="learnCourseTxt"><span>Your course</span><small>First line: the course name. Then one step per line, with its link after a | if it has one.</small></label>
+          <textarea id="learnCourseTxt" rows="8" spellcheck="false"></textarea>
+          <div class="sx-course-btns"><button type="button" class="sx-btn" id="learnCourseSave">Save course</button><span class="sx-course-note" id="learnCourseNote" aria-live="polite"></span></div></div>
         <div class="sx-row"><div class="sx-txt"><span>Deadlines</span><small id="dlOptNote">The dates box at the top of the list</small></div><span class="sx-ctl" id="optShowDeadlines"></span></div>
       </div>
       <div class="sx-label"><label for="musicUrl">Focus music link</label></div>
@@ -2168,14 +2192,14 @@ html[data-layout=rail] .lg-long{display:none}
   startBtn.addEventListener('click', start);
   document.addEventListener('click', function (e) { if (!box.contains(e.target)) setOpen(false); });
   box.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('is-open')) { e.stopPropagation(); setOpen(false); tog.focus(); } });
-  var boxes = box.querySelectorAll('.learn-steps input[data-set]');
   function paintSteps() {
+    var boxes = box.querySelectorAll('.learn-steps input[data-set]');
     var n = { pl: 0, kl: 0 }, of = { pl: 0, kl: 0 };
     boxes.forEach(function (b) { var set = b.dataset.set, on = api() ? !!api().steps(set)[+b.dataset.i] : false; b.checked = on; of[set]++; if (on) n[set]++; });
     document.getElementById('plCount').textContent = n.pl + '/' + of.pl;
     document.getElementById('learnCount').textContent = n.kl + '/' + of.kl;
   }
-  boxes.forEach(function (b) { b.addEventListener('change', function () { if (api()) api().setStep(b.dataset.set, +b.dataset.i, b.checked); paintSteps(); refresh(); }); });
+  box.addEventListener('change', function (e) { var b = e.target; if (!b.matches || !b.matches('.learn-steps input[data-set]')) return; if (api()) api().setStep(b.dataset.set, +b.dataset.i, b.checked); paintSteps(); refresh(); });
   window.__learnPaint = paintSteps;
   doneBtn.addEventListener('click', function () { var a = api(); if (!a) return; if (a.pending()) a.done(); else a.undo(); refresh(); });
   window.__learnRefresh = refresh;
@@ -2236,8 +2260,22 @@ html[data-layout=rail] .lg-long{display:none}
 
 <script>
 (function () {
-  var APP_VERSION = 98;
+  var APP_VERSION = 99;          // build number: only for update checks, never shown
+  var VERSION_NAME = '1.0';       // what you see; tools/release.py sets both
   var UPDATE_BASE = 'https://raw.githubusercontent.com/jay1zzzo/tomato-timer/main';
+  // Once per new version: say what changed. tools/release.py writes WHATS_NEW.
+  var WHATS_NEW = 'Updates are now signed, the task list fits more tasks, deadlines show once, your Learning course is editable in Settings, and the content calendar and files panels are switched off (Settings brings them back).';
+  (function () {
+    var k = 'ketchup-seen-version', seen = 0;
+    try { seen = +localStorage.getItem(k) || 0; localStorage.setItem(k, String(APP_VERSION)); } catch (e) { return; }
+    if (!seen || seen >= APP_VERSION) return;
+    var box = document.getElementById('updNote'); if (!box) return;
+    document.getElementById('updText').textContent = 'Updated to Ketchup ' + VERSION_NAME + '. ' + WHATS_NEW;
+    box.hidden = false;
+    var hide = function () { box.hidden = true; };
+    document.getElementById('updOk').addEventListener('click', hide);
+    setTimeout(hide, 15000);
+  })();
   var DEFAULTS = { focus: 25, short: 5, long: 15, rounds: 4 };
 
   var state = {
@@ -2344,7 +2382,7 @@ html[data-layout=rail] .lg-long{display:none}
         if (typeof raw.brk === 'string') cfg.brk = raw.brk;
         if (typeof raw.cal === 'string') cfg.cal = raw.cal;
         if (typeof raw.now === 'string') cfg.now = raw.now;
-        ['nowSize', 'nowFont', 'nowLines', 'nowStyle', 'uiStyle', 'skin', 'layout', 'backdrop', 'focusClean', 'panels', 'showCal', 'showFiles', 'showBoard', 'showLearn', 'showDeadlines', 'mode', 'look', 'lookAt', 'lookRev', 'lookDirty', 'remGone', 'density', 'text', 'font', 'pipTask', 'remPill', 'bgPause', 'autoFloat', 'startup', 'lineDay', 'learnDone', 'learnSteps', 'plSteps', 'musicUrl', 'lenStyle', 'btnStyle', 'btnSize', 'timeFont', 'timeSize', 'timeWeight'].forEach(function (k) { if (typeof raw[k] === 'string') cfg[k] = raw[k]; });
+        ['nowSize', 'nowFont', 'nowLines', 'nowStyle', 'uiStyle', 'skin', 'layout', 'backdrop', 'focusClean', 'panels', 'showCal', 'showFiles', 'showBoard', 'showLearn', 'showDeadlines', 'mode', 'look', 'lookAt', 'lookRev', 'lookDirty', 'remGone', 'density', 'text', 'font', 'pipTask', 'remPill', 'bgPause', 'autoFloat', 'startup', 'lineDay', 'learnDone', 'learnSteps', 'plSteps', 'learnCourse', 'trimmed', 'musicUrl', 'lenStyle', 'btnStyle', 'btnSize', 'timeFont', 'timeSize', 'timeWeight'].forEach(function (k) { if (typeof raw[k] === 'string') cfg[k] = raw[k]; });
         if (Array.isArray(raw.images)) {
           cfg.images = raw.images.filter(function (m) { return m && m.id && (m.idb || m.src); }).map(function (m) {
             return { id: String(m.id), src: m.src || '', idb: !!m.idb, on: m.on !== false, blur: Math.max(0, Math.min(24, +m.blur || 0)) };
@@ -2355,6 +2393,9 @@ html[data-layout=rail] .lg-long{display:none}
   }
   // v75: reminders are switched off once for everyone (tasks with dates replace them). Nothing is deleted;
   // Settings > General > Every day list brings them back, and that choice then sticks.
+  // v99 tidy-up, once: switch off the panels Jason doesn't use (content calendar, files, reminders). Code and data are
+  // kept; each comes back with its switch in Settings > Extra panels.
+  function trimPanels() { if (cfg.trimmed !== '99') { cfg.trimmed = '99'; cfg.showCal = 'off'; cfg.showFiles = 'off'; cfg.remPill = 'off'; saveCfg(); } }
   function retireReminders() { if (cfg.remGone !== '1') { cfg.remGone = '1'; cfg.remPill = 'off'; saveCfg(); } }
   function saveCfg() {
     try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(cfg)); } catch (e) {}
@@ -2574,6 +2615,7 @@ html[data-layout=rail] .lg-long{display:none}
     buildSwitch('optShowFiles', 'showFiles', 'on', 'off');
     buildSwitch('optShowBoard', 'showBoard', 'on', 'off');
     buildSwitch('optShowLearn', 'showLearn', 'on', 'off');
+    if (window.__courseFill) window.__courseFill();
     buildSwitch('optShowDeadlines', 'showDeadlines', 'on', 'off');
     buildSwitch('optFocusClean', 'focusClean', 'on', 'off');
     buildAccent();
@@ -2911,7 +2953,9 @@ html[data-layout=rail] .lg-long{display:none}
 
   function initVisionBoard() {
     loadCfg();
+    if (window.__drawCourse) window.__drawCourse();
     retireReminders();
+    trimPanels();
     applyTiming();
     buildLayers();
     // Bring back photos you added once the browser storage has answered.
@@ -3132,6 +3176,58 @@ html[data-layout=rail] .lg-long{display:none}
     else window.open(u, '_blank', 'noopener');
   }
 
+  // Your course: the first Learning project is a short list you can edit in Settings, not code. Saved as text in
+  // cfg.learnCourse; without it the page keeps the PL-900 steps it ships with.
+  var COURSE_DEFAULT = (function () {
+    var sum = document.querySelector('#learnTaskPl summary span'), lines = [sum ? sum.textContent.trim() : 'My course'];
+    document.querySelectorAll('#plSteps label').forEach(function (l) {
+      var b = l.querySelector('input'), sp = l.querySelector('span').cloneNode(true), sm = sp.querySelector('small'); if (sm) sm.remove();
+      lines.push(sp.textContent.trim() + (b.dataset.href ? ' | ' + b.dataset.href : ''));
+    });
+    return lines.join('\n');
+  })();
+  function parseCourse(txt) {
+    var lines = String(txt || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+    if (lines.length < 2) return null;
+    return { name: lines[0].slice(0, 120), steps: lines.slice(1, 41).map(function (l) {
+      var k = l.lastIndexOf('|'), href = k < 0 ? '' : l.slice(k + 1).trim(), link = /^https?:\/\/\S+$/i.test(href);
+      var title = link ? l.slice(0, k).trim() : l;
+      return { title: (title || l).slice(0, 200), href: link ? href : '' };
+    }) };
+  }
+  function drawCourse() {
+    var c = parseCourse(cfg.learnCourse); if (!c) return;   // nothing saved: keep the steps the page ships with
+    var sum = document.querySelector('#learnTaskPl summary span'), wrap = document.getElementById('plSteps');
+    if (!sum || !wrap) return;
+    sum.textContent = c.name;
+    wrap.innerHTML = '';
+    c.steps.forEach(function (st, i) {
+      var lab = document.createElement('label'), b = document.createElement('input'), sp = document.createElement('span');
+      b.type = 'checkbox'; b.dataset.set = 'pl'; b.dataset.i = String(i); if (st.href) b.dataset.href = st.href;
+      sp.textContent = st.title; lab.appendChild(b); lab.appendChild(sp); wrap.appendChild(lab);
+    });
+  }
+  window.__courseFill = function () {
+    var ta = document.getElementById('learnCourseTxt'); if (!ta || document.activeElement === ta) return;
+    ta.value = cfg.learnCourse && parseCourse(cfg.learnCourse) ? cfg.learnCourse : COURSE_DEFAULT;
+  };
+  (function () {
+    var save = document.getElementById('learnCourseSave'), note = document.getElementById('learnCourseNote'), ta = document.getElementById('learnCourseTxt');
+    if (!save) return;
+    save.addEventListener('click', function () {
+      var c = parseCourse(ta.value);
+      if (!c) { note.textContent = 'Add a course name and at least one step.'; return; }
+      var before = parseCourse(cfg.learnCourse || COURSE_DEFAULT), titles = function (x) { return x.name + '\n' + x.steps.map(function (st) { return st.title; }).join('\n'); }, same = !!before && titles(before) === titles(c);
+      cfg.learnCourse = ta.value.trim();
+      if (!same) cfg.plSteps = '';   // a different course starts with nothing ticked
+      saveCfg(); drawCourse();
+      if (window.__learnPaint) window.__learnPaint();
+      if (window.__learnRefresh) window.__learnRefresh();
+      note.textContent = 'Saved. ' + c.steps.length + (c.steps.length === 1 ? ' step.' : ' steps.') + (same ? '' : ' The steps changed, so ticks start again.');
+    });
+  })();
+  window.__drawCourse = drawCourse;
+  drawCourse();
   window.__learnApi = {
     pending: function () { return cfg.learnDone !== dayKey(); },
     done: function () { cfg.learnDone = dayKey(); saveCfg(); },
@@ -3148,7 +3244,7 @@ html[data-layout=rail] .lg-long{display:none}
         var i = this.steps(sets[k]).indexOf(false), b = i < 0 ? null : document.querySelector('.learn-steps input[data-set="' + sets[k] + '"][data-i="' + i + '"]');
         if (b && b.nextElementSibling) {
           var sp = b.nextElementSibling.cloneNode(true), sm = sp.querySelector('small'); if (sm) sm.remove();
-          return { set: sets[k], i: i, text: (sets[k] === 'pl' ? 'PL-900: ' : '') + sp.textContent.trim(), href: b.dataset.href || '' };
+          return { set: sets[k], i: i, text: (sets[k] === 'pl' && !parseCourse(cfg.learnCourse) ? 'PL-900: ' : '') + sp.textContent.trim(), href: b.dataset.href || '' };
         }
       }
       return null;
@@ -4088,16 +4184,36 @@ html[data-layout=rail] .lg-long{display:none}
   function abFetch(path) {
     return fetch(UPDATE_BASE + '/' + path + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('http'); return r.text(); });
   }
+  var RELEASE_KEY = 'NeP9E9TxJKwusTaXGYah9UftKBXydP99U+0B2MArOiA=';   // must match TomatoTimer.swift's releaseKey
+  function abBytes(path) {
+    return fetch(UPDATE_BASE + '/' + path + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('http'); return r.arrayBuffer(); }).then(function (b) { return new Uint8Array(b); });
+  }
+  function b64(s) { var bin = atob(String(s).trim()), out = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return out; }
+  // true = genuine, false = not, null = this browser has no Ed25519 to check with (then nothing is installed).
+  function abVerify(body, sigText, name, ver) {
+    var subtle = window.crypto && window.crypto.subtle; if (!subtle) return Promise.resolve(null);
+    var head = new TextEncoder().encode('ketchup|' + name + '|' + ver + '|'), msg = new Uint8Array(head.length + body.length);
+    msg.set(head, 0); msg.set(body, head.length);
+    return subtle.importKey('raw', b64(RELEASE_KEY), { name: 'Ed25519' }, false, ['verify'])
+      .then(function (k) { return subtle.verify({ name: 'Ed25519' }, k, b64(sigText), msg); })
+      .catch(function () { return null; });
+  }
   function abCheck() {
     abSay('Checking…'); $('abGo').hidden = true; abNewHtml = null;
     return abFetch('version.txt').then(function (t) {
       var v = parseInt(String(t).trim(), 10);
       if (!v) throw new Error('bad');
       if (v <= APP_VERSION) { abSay('You have the latest version.'); return; }
-      return abFetch('index.html').then(function (html) {
-        if (html.length < 20000 || html.indexOf('Tomato Timer') < 0) throw new Error('bad');
-        abNewHtml = html;
-        abSay('Version ' + v + ' is ready.'); $('abGo').hidden = false;
+      // Same rule as the Mac app: only a page signed with the release key for exactly this version is used.
+      return Promise.all([abBytes('index.html'), abFetch('index.html.sig')]).then(function (got) {
+        return abVerify(got[0], got[1], 'index.html', String(v)).then(function (ok) {
+          if (ok === null) { abSay('This browser can’t check the update’s signature, so it wasn’t installed. Ketchup will update itself when it restarts.'); return; }
+          if (!ok) { abSay('The update didn’t pass the signature check, so it wasn’t installed.'); return; }
+          var html = new TextDecoder().decode(got[0]);
+          if (html.length < 20000 || html.indexOf('Tomato Timer') < 0) throw new Error('bad');
+          abNewHtml = html;
+          abSay('A new version is ready.'); $('abGo').hidden = false;
+        });
       });
     }).catch(function () { abSay('Couldn’t reach GitHub. Check you’re online and try again.'); });
   }
@@ -4365,7 +4481,7 @@ html[data-layout=rail] .lg-long{display:none}
     });
   }
   function initAbout() {
-    var v = $('abVer'); if (v) v.textContent = 'Ketchup, version ' + APP_VERSION;
+    var v = $('abVer'); if (v) v.textContent = 'Ketchup ' + VERSION_NAME;
     $('abCheck').addEventListener('click', abCheck);
     $('abGo').addEventListener('click', abApply);
   }
@@ -4699,11 +4815,6 @@ html[data-layout=rail] .lg-long{display:none}
   var TASKS_KEY = 'tomato-timer-lab-tasks';
   var tasksState = { tasks: [], focusId: null, deleted: [] };
 
-  function dayKey() {
-    var d = new Date();
-    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-  }
-
   function newId() {
     return Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   }
@@ -4719,7 +4830,12 @@ html[data-layout=rail] .lg-long{display:none}
   function focusedTask() { return findTask(tasksState.focusId); }
 
   var drawerTab = 'today';
-  // Optional date on a task: due 'YYYY-MM-DD' and dueTime 'HH:MM'. Tasks without them behave exactly as before.
+  // @core-start (generated from src/core.js by tools/build.py; do not edit here)
+  // ---- Ketchup core: task date rules shared by the computer page (index.html) and the phone page (phone.html).
+  // Edit this file, not the copies inside the pages: tools/build.py copies it into both between the core markers,
+  // and tests/core.test.js checks it. Optional date on a task: due 'YYYY-MM-DD' and dueTime 'HH:MM'.
+  function dayKey(d) { d = d || new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function plusDays(n) { var d = new Date(); d.setDate(d.getDate() + n); return dayKey(d); }
   function dueOf(t) { return t && typeof t.due === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(t.due) ? t.due : ''; }
   function daysBetween(a, b) { var p = function (k) { var x = k.split('-'); return Date.UTC(+x[0], x[1] - 1, +x[2]); }; return Math.round((p(a) - p(b)) / 86400000); }
   function dueDays(t) { return daysBetween(dueOf(t), dayKey()); }
@@ -4730,18 +4846,23 @@ html[data-layout=rail] .lg-long{display:none}
     var n = dueDays(t), x = d.split('-'), dt = new Date(+x[0], x[1] - 1, +x[2]);
     var txt = n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : n === -1 ? 'Yesterday'
       : dt.toLocaleDateString('en-GB', Math.abs(n) > 13 ? { weekday: 'short', day: 'numeric', month: 'short' } : { weekday: 'short', day: 'numeric' }).replace(',', '');
-    return txt + (t.dueTime ? ' \u00b7 ' + t.dueTime : '');
+    return txt + (t.dueTime ? ' · ' + t.dueTime : '');
   }
   function setDue(t, due, time) {
     if (due) t.due = due; else delete t.due;
     if (due && time) t.dueTime = time; else delete t.dueTime;
   }
-  // A dated task parked in Later shows in Today on its day (and stays there while overdue). Decided here, not saved.
-  function pinnedToday(t) { var d = dueOf(t); return !!d && d <= dayKey(); }
   // Where a task shows. A dated task follows its date: today or earlier it is in Today; in the future it waits in
   // Later until its day, unless it is starred, which keeps it in Today. Undated tasks use their list.
   function isLater(t) { var d = dueOf(t); if (d) return d > dayKey() && !t.starred; return t.later === true; }
-  function byDue(a, b) { return a.due < b.due ? -1 : a.due > b.due ? 1 : (a.dueTime || '') < (b.dueTime || '') ? -1 : (a.dueTime || '') > (b.dueTime || '') ? 1 : 0; }
+  // Soonest first; a time sorts after the same day without one only if both have times.
+  function byDue(a, b) { var x = dueOf(a), y = dueOf(b); return x < y ? -1 : x > y ? 1 : (a.dueTime || '') < (b.dueTime || '') ? -1 : (a.dueTime || '') > (b.dueTime || '') ? 1 : 0; }
+  // Heading for a dated task waiting in Later: [label, style].
+  function laterGroup(t) { var n = dueDays(t); return n <= 1 ? ['Tomorrow', 'soon'] : n <= 7 ? ['Next 7 days', 'week'] : ['Later on', 'far']; }
+  // ---- end of Ketchup core
+  // @core-end
+  // A dated task parked in Later shows in Today on its day (and stays there while overdue). Decided here, not saved.
+  function pinnedToday(t) { var d = dueOf(t); return !!d && d <= dayKey(); }
   function isPast(t) { return t.done && t.doneDay && t.doneDay < dayKey(); }
   function todayTasks() { return tasksState.tasks.filter(function (t) { return !isLater(t) && !isPast(t); }); }
   function laterTasks() { return tasksState.tasks.filter(function (t) { return isLater(t) && !isPast(t); }); }
@@ -5572,6 +5693,14 @@ html[data-layout=rail] .lg-long{display:none}
         chip.style.cursor = 'pointer';
         chip.addEventListener('click', function () { dateEditingId = t.id; renderList(); });
         main.appendChild(chip);
+      } else {
+        var dr = dlRowForTask(t);
+        if (dr) {
+          var pseudo = { due: dr.due, dueTime: dr.time };
+          var dchip = el('span', 'task-due u-' + urgency(pseudo), dueLabel(pseudo));
+          dchip.title = 'Deadline from your notes';
+          main.appendChild(dchip);
+        }
       }
       if (t.sessions) main.appendChild(el('span', 'task-meta', t.sessions + (t.sessions === 1 ? ' session' : ' sessions')));
       if (dateEditingId === t.id) main.appendChild(buildDateEditor(t));
@@ -5855,11 +5984,31 @@ html[data-layout=rail] .lg-long{display:none}
     return b;
   }
   var dlBadgeSent = '';
+  // One thing, one row: an open deadline that is also an open task in the list is shown only as that task.
+  // Only a task that is on the Today list and shows the deadline's date chip (see dlRowForTask) stands in for it.
+  function dlChipTask(t) { return !t.done && !dueOf(t) && !isLater(t); }
+  function dlOpenTask(d) {
+    if (!dlDate(d)) return null;
+    var hit = null;
+    tasksState.tasks.some(function (t) { if (dlChipTask(t) && dlTaskFits(t, d, false)) { hit = t; return true; } return false; });
+    return hit;
+  }
+  // The open, dated deadlines, worked out once per list redraw (renderList clears it).
+  var dlOpenCache = null;
+  function dlRowForTask(t) {
+    if (!dlChipTask(t) || !dlItems) return null;
+    if (!dlOpenCache) dlOpenCache = dlModel().filter(function (r) { return r.state === 'open' && r.due; });
+    var hit = null;
+    dlOpenCache.some(function (r) { if (dlTaskFits(t, r.d, false)) { hit = r; return true; } return false; });
+    return hit;
+  }
   function renderDeadlines() {
     var box = document.getElementById('dlBox'); if (!box) return;
     var rows = dlModel(), list = document.getElementById('dlList'), foot = document.getElementById('dlFoot'), gone = document.getElementById('dlCleared');
     var open = rows.filter(function (r) { return r.state === 'open'; }), cleared = rows.filter(function (r) { return r.state !== 'open'; });
-    var hotN = open.filter(function (r) { return r.hot; }).length;
+    var hotN = open.filter(function (r) { return r.hot; }).length;   // the Dock badge counts every pressing deadline
+    open = open.filter(function (r) { return !dlOpenTask(r.d); });
+    var hotBox = open.filter(function (r) { return r.hot; }).length;
     var note = document.getElementById('dlOptNote');
     if (note) note.textContent = 'The dates box at the top of the list' + (hotN ? '. ' + hotN + (hotN === 1 ? ' is' : ' are') + ' due soon, overdue or urgent' : '');
     dlSig = dlSigNow();
@@ -5906,8 +6055,8 @@ html[data-layout=rail] .lg-long{display:none}
 
     document.getElementById('dlN').textContent = open.length || '';
     var bang = document.getElementById('dlBang');
-    bang.hidden = !hotN; bang.title = hotN + (hotN === 1 ? ' deadline is' : ' deadlines are') + ' due within 2 days, overdue or flagged urgent';
-    box.querySelector('summary').setAttribute('aria-label', 'Deadlines, ' + (open.length || 'all clear') + (hotN ? ', ' + hotN + ' due soon, overdue or urgent' : ''));
+    bang.hidden = !hotBox; bang.title = hotBox + (hotBox === 1 ? ' deadline is' : ' deadlines are') + ' due within 2 days, overdue or flagged urgent';
+    box.querySelector('summary').setAttribute('aria-label', 'Deadlines, ' + (open.length || 'all clear') + (hotBox ? ', ' + hotBox + ' due soon, overdue or urgent' : ''));
 
     var to = null;
     if (dlFocusAt) {
@@ -6098,6 +6247,7 @@ html[data-layout=rail] .lg-long{display:none}
   })();
 
   function renderList() {
+    dlOpenCache = null;
     if (taskDragging) return;
     renderDeadlines();
     els.taskList.innerHTML = '';
@@ -6114,7 +6264,7 @@ html[data-layout=rail] .lg-long{display:none}
       // (it moves to Today by itself on its day), then what was parked with no date, in your own order.
       var dated = open.filter(function (t) { return dueOf(t); }).sort(byDue), plain = starFirst(open.filter(function (t) { return !dueOf(t); })), last = '';
       dated.forEach(function (t) {
-        var n = dueDays(t), g = n <= 1 ? ['Tomorrow', 'soon'] : n <= 7 ? ['Next 7 days', 'week'] : ['Later on', 'far'];
+        var g = laterGroup(t);
         if (g[0] !== last) { last = g[0]; els.taskList.appendChild(el('li', 'up-head u-' + g[1], g[0])); }
         put(t);
       });

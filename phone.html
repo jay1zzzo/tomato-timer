@@ -53,6 +53,11 @@ applyLook();
   h1 { margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -.01em; }
   .date { color: var(--muted); font-size: 14px; }
   .tabs { display: flex; gap: 6px; padding: 4px; margin-bottom: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+  /* "Updated to Ketchup 1.x": shown once after the page updates itself, so you can see each device has the new version. */
+  .upd-note { position: fixed; z-index: 90; left: 50%; bottom: 22px; transform: translateX(-50%); max-width: min(520px, calc(100% - 32px)); display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 16px; border-radius: 16px; background: rgba(20,24,36,.92); color: #fff; font: 13.5px/1.4 system-ui, -apple-system, sans-serif; box-shadow: 0 12px 34px rgba(0,0,0,.35); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+  .upd-note[hidden] { display: none; }
+  .upd-note button { flex: none; font: 600 13px/1 system-ui, -apple-system, sans-serif; color: #fff; background: rgba(255,255,255,.16); border: 0; border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+  .upd-note button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
   .tab { flex: 1; border: none; background: transparent; color: var(--muted); font-weight: 800; font-size: 16px; padding: 11px 8px; border-radius: 11px; }
   .tab.on { background: var(--accent); color: var(--on-accent); }
   .tab .n { font-family: ui-monospace, Menlo, monospace; margin-left: 4px; opacity: .85; }
@@ -358,6 +363,7 @@ applyLook();
 <div class="histlink"><button class="link" id="histOpen" type="button">Past tasks <span id="histN"></span></button></div>
 <div class="histlink bdlink"><button class="link" id="bdOpen" type="button">Motivation board &rarr;</button></div>
 <p class="ver" id="ver"></p>
+<div class="upd-note" id="updNote" role="status" hidden><span id="updText"></span><button type="button" id="updOk">OK</button></div>
 
 <section class="hist" id="hist" aria-label="Past tasks">
   <div class="hist-in">
@@ -415,7 +421,6 @@ applyLook();
   var busy = false, again = false, timer = null;
   function $(id) { return document.getElementById(id); }
 
-  function dayKey() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function newId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
 
   function saveLocal() { try { localStorage.setItem(TASKS_KEY, JSON.stringify(state)); } catch (e) {} }
@@ -509,21 +514,39 @@ applyLook();
   function changed() { saveLocal(); render(); schedule(); }
 
   // Optional date on a task: due 'YYYY-MM-DD', dueTime 'HH:MM'. Same rules as the desktop app.
+  // @core-start (generated from src/core.js by tools/build.py; do not edit here)
+  // ---- Ketchup core: task date rules shared by the computer page (index.html) and the phone page (phone.html).
+  // Edit this file, not the copies inside the pages: tools/build.py copies it into both between the core markers,
+  // and tests/core.test.js checks it. Optional date on a task: due 'YYYY-MM-DD' and dueTime 'HH:MM'.
+  function dayKey(d) { d = d || new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function plusDays(n) { var d = new Date(); d.setDate(d.getDate() + n); return dayKey(d); }
   function dueOf(t) { return t && typeof t.due === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(t.due) ? t.due : ''; }
-  function plusDays(n) { var d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
-  function dueDays(t) { var p = function (k) { var x = k.split('-'); return Date.UTC(+x[0], x[1] - 1, +x[2]); }; return Math.round((p(dueOf(t)) - p(dayKey())) / 86400000); }
-  function urgency(t) { var n = dueDays(t); return n < 0 ? 'overdue' : n <= 1 ? 'soon' : n <= 7 ? 'week' : 'far'; }
+  function daysBetween(a, b) { var p = function (k) { var x = k.split('-'); return Date.UTC(+x[0], x[1] - 1, +x[2]); }; return Math.round((p(a) - p(b)) / 86400000); }
+  function dueDays(t) { return daysBetween(dueOf(t), dayKey()); }
+  // overdue (red), soon = today or tomorrow (orange), week = within 7 days (plain), far = further (muted)
+  function urgency(t) { var d = dueDays(t); return d < 0 ? 'overdue' : d <= 1 ? 'soon' : d <= 7 ? 'week' : 'far'; }
   function dueLabel(t) {
-    var n = dueDays(t), x = dueOf(t).split('-'), dt = new Date(+x[0], x[1] - 1, +x[2]);
-    var txt = n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : n === -1 ? 'Yesterday' : dt.toLocaleDateString('en-GB', Math.abs(n) > 13 ? { weekday: 'short', day: 'numeric', month: 'short' } : { weekday: 'short', day: 'numeric' }).replace(',', '');
-    return txt + (t.dueTime ? ' \u00b7 ' + t.dueTime : '');
+    var d = dueOf(t); if (!d) return '';
+    var n = dueDays(t), x = d.split('-'), dt = new Date(+x[0], x[1] - 1, +x[2]);
+    var txt = n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : n === -1 ? 'Yesterday'
+      : dt.toLocaleDateString('en-GB', Math.abs(n) > 13 ? { weekday: 'short', day: 'numeric', month: 'short' } : { weekday: 'short', day: 'numeric' }).replace(',', '');
+    return txt + (t.dueTime ? ' · ' + t.dueTime : '');
   }
-  function setDue(t, due, time) { if (due) t.due = due; else delete t.due; if (due && time) t.dueTime = time; else delete t.dueTime; }
+  function setDue(t, due, time) {
+    if (due) t.due = due; else delete t.due;
+    if (due && time) t.dueTime = time; else delete t.dueTime;
+  }
+  // Where a task shows. A dated task follows its date: today or earlier it is in Today; in the future it waits in
+  // Later until its day, unless it is starred, which keeps it in Today. Undated tasks use their list.
+  function isLater(t) { var d = dueOf(t); if (d) return d > dayKey() && !t.starred; return t.later === true; }
+  // Soonest first; a time sorts after the same day without one only if both have times.
+  function byDue(a, b) { var x = dueOf(a), y = dueOf(b); return x < y ? -1 : x > y ? 1 : (a.dueTime || '') < (b.dueTime || '') ? -1 : (a.dueTime || '') > (b.dueTime || '') ? 1 : 0; }
+  // Heading for a dated task waiting in Later: [label, style].
+  function laterGroup(t) { var n = dueDays(t); return n <= 1 ? ['Tomorrow', 'soon'] : n <= 7 ? ['Next 7 days', 'week'] : ['Later on', 'far']; }
+  // ---- end of Ketchup core
+  // @core-end
   // A dated task in Later shows in Today on its day, and stays there while overdue. Worked out here; nothing is rewritten.
   function pinned(t) { var d = dueOf(t); return !!d && d <= dayKey(); }
-  // A dated task follows its date: today or earlier it is in Today; in the future it waits in Later and Upcoming
-  // until its day, unless it is favourited, which keeps it in Today. Undated tasks use their list.
-  function isLater(t) { var d = dueOf(t); if (d) return d > dayKey() && !t.starred; return t.later === true; }
   function move(t, later) { if (dueOf(t)) return; t.later = later; t.updated = Date.now(); changed(); }
   function toggle(t) { t.done = !t.done; t.doneDay = t.done ? dayKey() : null; t.completedAt = t.done ? Date.now() : null; t.updated = Date.now(); changed(); }
   function remove(t) {
@@ -654,7 +677,6 @@ applyLook();
     var plain = function (a, b) { return (a.done - b.done) || ((b.starred ? 1 : 0) - (a.starred ? 1 : 0)) || ((a.updated || 0) - (b.updated || 0)); };
     if (tab === 'later') {
       // Later, like the computers: dated tasks first in date order (Tomorrow / Next 7 days / Later on), then undated, then done.
-      var byDue = function (a, b) { var x = dueOf(a) + (a.dueTime || ''), y = dueOf(b) + (b.dueTime || ''); return x < y ? -1 : x > y ? 1 : 0; };
       var dated = items.filter(function (t) { return dueOf(t) && !t.done; }).sort(byDue);
       var undated = items.filter(function (t) { return !dueOf(t) && !t.done; }).sort(plain);
       var donel = items.filter(function (t) { return t.done; });
@@ -665,7 +687,7 @@ applyLook();
     items.forEach(function (t) {
       if (tab === 'later' && t.__head) { delete t.__head; if (lastHead !== 'No date') { lastHead = 'No date'; var nh = document.createElement('li'); nh.className = 'uphead u-far'; nh.textContent = 'No date'; list.appendChild(nh); } }
       if (tab === 'later' && dueOf(t) && !t.done) {
-        var n = dueDays(t), g = n < 0 ? ['Overdue', 'overdue'] : n === 0 ? ['Today', 'soon'] : n === 1 ? ['Tomorrow', 'soon'] : n <= 7 ? ['Next 7 days', 'week'] : ['Later on', 'far'];
+        var g = laterGroup(t);
         if (g[0] !== lastHead) { lastHead = g[0]; var h = document.createElement('li'); h.className = 'uphead u-' + g[1]; h.textContent = g[0]; list.appendChild(h); }
       }
       // A plain row: tick, the task (tap it to change anything), its date, and the favourite star.
@@ -960,8 +982,22 @@ applyLook();
       var it = { id: 'b' + newId(), type: 'i', fid: fid, x: 0.25, y: bdNextY(), rot: 0, size: 240 }; bd.items.push(it); bdChanged(it); }); });
   });
 
-  var PHONE_VERSION = 98;
-  $('ver').textContent = 'v' + PHONE_VERSION;
+  var PHONE_VERSION = 99;        // build number: only for update checks, never shown
+  var VERSION_NAME = '1.0';       // what you see; tools/release.py sets both
+  $('ver').textContent = 'Ketchup ' + VERSION_NAME;
+  // Once per new version: say what changed. tools/release.py writes WHATS_NEW.
+  var WHATS_NEW = 'Updates are now signed, the task list fits more tasks, deadlines show once, your Learning course is editable in Settings, and the content calendar and files panels are switched off (Settings brings them back).';
+  (function () {
+    var k = 'ketchup-phone-seen-version', seen = 0;
+    try { seen = +localStorage.getItem(k) || 0; localStorage.setItem(k, String(PHONE_VERSION)); } catch (e) { return; }
+    if (!seen || seen >= PHONE_VERSION) return;
+    var box = document.getElementById('updNote'); if (!box) return;
+    document.getElementById('updText').textContent = 'Updated to Ketchup ' + VERSION_NAME + '. ' + WHATS_NEW;
+    box.hidden = false;
+    var hide = function () { box.hidden = true; };
+    document.getElementById('updOk').addEventListener('click', hide);
+    setTimeout(hide, 15000);
+  })();
   // Self-update: an iPhone home-screen app can keep an old copy of this page for a while. On opening (and when you
   // come back to it) ask GitHub for the newest page, bypassing the saved copy; if it is a newer version, reload into it.
   var verChecked = 0;
