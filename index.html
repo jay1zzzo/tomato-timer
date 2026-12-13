@@ -87,7 +87,7 @@
   :root[data-skin=harbour][data-theme=dark]{--bg:#141d22;--surface:#1c282e;--ink:#e3eef0;--muted:#9db3b8;--line:#2c3c43;--focus:#5fb6b9;--break:#97bf86;--focus-dim:color-mix(in srgb,#5fb6b9 18%,transparent);--break-dim:color-mix(in srgb,#97bf86 18%,transparent);--seed-off:#31434a;--drawer:#182329;--shadow:none;--drawer-edge:0 0 40px rgba(0,0,0,0.5);color-scheme:dark}
   :root[data-skin=mono][data-theme=dark]{--bg:#111112;--surface:#1b1b1d;--ink:#f2f2f0;--muted:#9c9c99;--line:#2f2f32;--focus:#f2f2f0;--break:#9c9c99;--focus-dim:color-mix(in srgb,#f2f2f0 14%,transparent);--break-dim:color-mix(in srgb,#9c9c99 16%,transparent);--seed-off:#333336;--drawer:#18181a;--shadow:none;--drawer-edge:0 0 40px rgba(0,0,0,0.5);color-scheme:dark}
   :root[data-skin=mono][data-theme=dark] .btn-primary,:root[data-skin=mono][data-theme=dark] .sp-opt.is-on{color:#0d0d0d}
-  html[data-showboard=off] :is(#motBtn,#board){display:none!important}
+  html[data-showboard=off] :is(#motBtn,#board,#pushBtn){display:none!important}
   /* Spacing, text size and type style */
   html{--uz:1}
   html[data-density=compact]{--uz:.92}
@@ -1702,12 +1702,28 @@ body.timer-running .lod{opacity:0;pointer-events:none}
 .bd-it.t.st-italic{font-style:italic;font-weight:500}
 .bd-it.t.st-sans{font-family:system-ui,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.01em}
 .bd-it.i img{display:block;width:100%;height:auto;border-radius:var(--r3);box-shadow:0 8px 22px #0009;pointer-events:none}
+.bd-it.m{width:auto}
+.bd-clip{display:flex;align-items:center;gap:10px;padding:10px 14px 10px 10px;border-radius:14px;background:rgba(20,20,24,.72);border:1px solid rgba(255,255,255,.22);box-shadow:0 8px 22px #0009;color:#fff;font:600 14px/1.3 system-ui,sans-serif;max-width:100%}
+.bd-clip button{flex:none;width:36px;height:36px;border-radius:50%;border:0;background:#fff;color:#111;font-size:14px;cursor:pointer;display:grid;place-items:center}
+.bd-clip button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.bd-clip .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bd-clip .kd{font-weight:500;font-size:11px;opacity:.7;display:block}
+.bd-clip.playing{border-color:#fff}
+.launch .ln-push{font:700 11px/1 system-ui,sans-serif;padding-left:2px}
+.clip-now{position:fixed;left:14px;bottom:54px;z-index:70;width:min(360px,calc(100% - 28px));padding:8px;border-radius:16px;background:rgba(16,18,26,.9);color:#fff;box-shadow:0 14px 40px rgba(0,0,0,.4);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.clip-now[hidden],.clip-now video[hidden]{display:none}
+.clip-now video{display:block;width:100%;max-height:50vh;border-radius:10px;background:#000;margin-bottom:6px}
+.clip-row{display:flex;align-items:center;gap:8px;padding:2px 4px}
+.clip-name{flex:1;min-width:0;font:600 13px/1.3 system-ui,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.clip-row button{flex:none;font:600 12px/1 system-ui,sans-serif;color:#fff;background:rgba(255,255,255,.16);border:0;border-radius:999px;padding:7px 12px;cursor:pointer}
+.clip-row button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .bd-it.t[contenteditable="true"]{cursor:text;user-select:text;-webkit-user-select:text;outline:0;border-color:var(--focus)}
 </style>
 <div class="board" id="board" role="dialog" aria-label="Motivation board" hidden>
   <div class="bd-bar">
     <button type="button" id="bdAddText">+ Line</button>
     <button type="button" id="bdAddPic">+ Picture</button>
+    <button type="button" id="bdAddClip" title="Add a song or video that gets you going">+ Clip</button>
     <span class="bd-sel" id="bdSel" hidden>
       <button type="button" data-a="smaller" title="Smaller">A&minus;</button>
       <button type="button" data-a="bigger" title="Bigger">A+</button>
@@ -1722,6 +1738,12 @@ body.timer-running .lod{opacity:0;pointer-events:none}
   </div>
   <div class="bd-wall" id="bdWall"></div>
   <input type="file" id="bdFile" accept="image/*" multiple hidden>
+  <input type="file" id="bdClipFile" accept="audio/*,video/*" multiple hidden>
+</div>
+<div class="clip-now" id="clipNow" role="region" aria-label="Motivation clip" hidden>
+  <video id="clipVideo" playsinline hidden></video>
+  <div class="clip-row"><span class="clip-name" id="clipName"></span><button type="button" id="clipNext" title="Play another">Another</button><button type="button" id="clipStop">Stop</button></div>
+  <audio id="clipAudio"></audio>
 </div>
 <div class="undo-toast" id="undoToast" role="status" aria-live="polite"><span id="undoMsg">Deleted</span><button type="button" id="undoBtn">Undo</button></div>
 <div class="pip-note" id="pipNote" role="status" aria-live="polite"></div>
@@ -2212,6 +2234,7 @@ html[data-layout=rail] .lg-long{display:none}
   <button type="button" class="ln-claude" data-app="claude://open" data-web="https://claude.ai/new" title="Claude" aria-label="Open Claude">C</button>
   <button type="button" class="ln-gpt" data-app="https://chatgpt.com/" data-web="https://chatgpt.com/" title="ChatGPT" aria-label="Open ChatGPT">GPT</button>
   <button type="button" class="ln-mail" data-app="https://mail.google.com/" data-web="https://mail.google.com/" title="Gmail" aria-label="Open Gmail"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 7 8.5-7"/></svg></button>
+  <button type="button" class="ln-push" id="pushBtn" title="Motivate me: plays one of your clips" aria-label="Motivate me: play a clip">&#9654;</button>
   <button type="button" class="ln-mot" id="motBtn" title="Motivation board" aria-label="Motivation board" aria-expanded="false">&ldquo;</button>
 </div>
 <style>
@@ -2260,11 +2283,11 @@ html[data-layout=rail] .lg-long{display:none}
 
 <script>
 (function () {
-  var APP_VERSION = 99;          // build number: only for update checks, never shown
-  var VERSION_NAME = '1.0';       // what you see; tools/release.py sets both
+  var APP_VERSION = 100;          // build number: only for update checks, never shown
+  var VERSION_NAME = '1.1';       // what you see; tools/release.py sets both
   var UPDATE_BASE = 'https://raw.githubusercontent.com/jay1zzzo/tomato-timer/main';
   // Once per new version: say what changed. tools/release.py writes WHATS_NEW.
-  var WHATS_NEW = 'Updates are now signed, the task list fits more tasks, deadlines show once, your Learning course is editable in Settings, and the content calendar and files panels are switched off (Settings brings them back).';
+  var WHATS_NEW = 'Motivation clips: add songs or videos to the motivation board with + Clip, and press the play button at the bottom left for a random one when you need a push.';
   (function () {
     var k = 'ketchup-seen-version', seen = 0;
     try { seen = +localStorage.getItem(k) || 0; localStorage.setItem(k, String(APP_VERSION)); } catch (e) { return; }
@@ -4300,10 +4323,11 @@ html[data-layout=rail] .lg-long{display:none}
   }
   function bdUploadPending() {
     var chain = Promise.resolve();
-    bdState.items.filter(function (it) { return it.type === 'i' && !it.remote; }).forEach(function (it) {
+    bdState.items.filter(function (it) { return (it.type === 'i' || it.type === 'm') && !it.remote && !it.local; }).forEach(function (it) {
       chain = chain.then(function () {
         return cfGet('f:' + it.fid).then(function (blob) {
           if (!blob) return;
+          if (blob.size > 25 * 1024 * 1024) { it.local = true; bdSaveLocal(); return; }   // too big to sync: stays on this device
           return flReadB64(blob).then(function (b64) {
             return ghFetch('PUT', JSON.stringify({ message: 'Add board picture', content: b64 }), 'board/' + it.fid).then(function (res) {
               if (res.status === 401) throw fail('auth');
@@ -4353,7 +4377,7 @@ html[data-layout=rail] .lg-long{display:none}
     n.style.transform = 'rotate(' + (it.rot || 0) + 'deg)';
     n.style.zIndex = it.z || 1;
     if (it.type === 't') { n.style.fontSize = it.size + 'px'; n.style.color = it.color; n.className = 'bd-it t st-' + it.style + (bdSel === it.id ? ' sel' : ''); }
-    else n.style.width = it.size + 'px';
+    else if (it.type !== 'm') n.style.width = it.size + 'px';
   }
   function bdRender() {
     var wall = document.getElementById('bdWall'); wall.innerHTML = '';
@@ -4362,6 +4386,18 @@ html[data-layout=rail] .lg-long{display:none}
     bdState.items.forEach(function (it) {
       var n = document.createElement('div'); n.dataset.id = it.id;
       if (it.type === 't') { n.className = 'bd-it t'; n.textContent = it.text; }
+      else if (it.type === 'm') {
+        n.className = 'bd-it m';
+        var on = !!clipCur && clipCur.id === it.id;
+        var card = document.createElement('div'); card.className = 'bd-clip' + (on ? ' playing' : '');
+        var pb = document.createElement('button'); pb.type = 'button'; pb.innerHTML = on ? '&#9632;' : '&#9654;';
+        pb.setAttribute('aria-label', (on ? 'Stop ' : 'Play ') + it.name);
+        pb.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+        pb.addEventListener('click', function (e) { e.stopPropagation(); if (clipCur && clipCur.id === it.id) clipStop(); else clipPlay(it); });
+        var tx = document.createElement('span'); tx.className = 'nm'; tx.textContent = it.name;
+        var kd = document.createElement('span'); kd.className = 'kd'; kd.textContent = it.kind === 'video' ? 'Video' : 'Audio'; tx.appendChild(kd);
+        card.appendChild(pb); card.appendChild(tx); n.appendChild(card);
+      }
       else {
         n.className = 'bd-it i';
         var im = document.createElement('img'); im.alt = ''; n.appendChild(im);
@@ -4416,6 +4452,60 @@ html[data-layout=rail] .lg-long{display:none}
       });
     });
   }
+  // Motivation clips: songs and videos kept with the board (on this device, and synced like pictures when not huge).
+  function bdAddClips(files) {
+    [].slice.call(files).filter(function (f) { return /^(audio|video)\//.test(f.type); }).forEach(function (f) {
+      var fid = 'bd' + newId();
+      cfPut('f:' + fid, f).then(function () {
+        var it = { id: 'b' + newId(), type: 'm', fid: fid, kind: /^video\//.test(f.type) ? 'video' : 'audio', name: f.name.replace(/\.[a-z0-9]{2,4}$/i, '').replace(/[_-]+/g, ' ').trim().slice(0, 80) || 'Clip',
+          x: 0.1 + Math.random() * 0.5, y: 0.6 + Math.random() * 0.25, rot: 0, size: 220, z: 4 };
+        bdState.items.push(it); bdSel = it.id; bdSave(it); bdRender();
+      });
+    });
+  }
+  var clipCur = null, clipLast = '', clipUrl = null, clipNoteT = null;
+  // A short message with no Undo button (the undo toast would offer to undo something unrelated).
+  function clipNote(msg) {
+    var b = document.getElementById('updNote'); if (!b) return;
+    document.getElementById('updText').textContent = msg; b.hidden = false;
+    document.getElementById('updOk').onclick = function () { b.hidden = true; };
+    clearTimeout(clipNoteT); clipNoteT = setTimeout(function () { b.hidden = true; }, 5000);
+  }
+  function clipEls() { return { box: document.getElementById('clipNow'), a: document.getElementById('clipAudio'), v: document.getElementById('clipVideo'), name: document.getElementById('clipName') }; }
+  function clipBlob(it) {
+    return cfGet('f:' + it.fid).then(function (b) {
+      if (b) return b;
+      if (!(typeof syncOn === 'function' && syncOn()) || !it.remote) return null;
+      return ghFetch('GET', null, 'board/' + it.fid, 'application/vnd.github.raw+json').then(function (res) { return res.ok ? res.blob() : null; })
+        .then(function (bl) { if (!bl) return null; return cfPut('f:' + it.fid, bl).then(function () { return bl; }); });
+    }).catch(function () { return null; });
+  }
+  function clipStop() {
+    var e = clipEls(); e.a.pause(); e.v.pause(); e.a.removeAttribute('src'); e.v.removeAttribute('src'); e.a.load(); e.v.load();
+    if (clipUrl) { URL.revokeObjectURL(clipUrl); clipUrl = null; }
+    clipCur = null; e.box.hidden = true;
+    if (!document.getElementById('board').hidden) bdRender();
+  }
+  function clipPlay(it) {
+    var e = clipEls();
+    clipBlob(it).then(function (b) {
+      if (!b) { clipNote('That clip isn\u2019t on this device yet. Open Ketchup where you added it, or wait for it to sync.'); return; }
+      clipStop();
+      clipCur = it; clipLast = it.id; clipUrl = URL.createObjectURL(b);
+      var el = it.kind === 'video' ? e.v : e.a;
+      e.v.hidden = it.kind !== 'video'; e.v.controls = it.kind === 'video';
+      el.src = clipUrl; e.name.textContent = it.name; e.box.hidden = false;
+      var pr = el.play(); if (pr && pr.catch) pr.catch(function () {});
+      if (!document.getElementById('board').hidden) bdRender();
+    });
+  }
+  // "Motivate me": a clip at random, never the same one twice in a row. No clips yet: open the board to add one.
+  function clipRandom() {
+    var all = bdState.items.filter(function (z) { return z.type === 'm'; });
+    if (!all.length) { document.getElementById('motBtn').click(); clipNote('No clips yet. Add a song or video with + Clip.'); return; }
+    var pool = all.length > 1 ? all.filter(function (z) { return z.id !== clipLast; }) : all;
+    clipPlay(pool[Math.floor(Math.random() * pool.length)]);
+  }
   function bdAction(a) {
     var it = bdFind(bdSel); if (!it) return;
     if (a === 'del') return bdDelete(it.id);
@@ -4442,6 +4532,12 @@ html[data-layout=rail] .lg-long{display:none}
     document.getElementById('bdAddText').addEventListener('click', bdAddText);
     document.getElementById('bdAddPic').addEventListener('click', function () { document.getElementById('bdFile').click(); });
     document.getElementById('bdFile').addEventListener('change', function (e) { bdAddFiles(e.target.files); e.target.value = ''; });
+    document.getElementById('bdAddClip').addEventListener('click', function () { document.getElementById('bdClipFile').click(); });
+    document.getElementById('bdClipFile').addEventListener('change', function (e) { bdAddClips(e.target.files); e.target.value = ''; });
+    document.getElementById('pushBtn').addEventListener('click', clipRandom);
+    document.getElementById('clipStop').addEventListener('click', clipStop);
+    document.getElementById('clipNext').addEventListener('click', clipRandom);
+    ['clipAudio', 'clipVideo'].forEach(function (id) { document.getElementById(id).addEventListener('ended', clipStop); });
     document.getElementById('bdSel').addEventListener('click', function (e) { var b = e.target.closest('button[data-a]'); if (b) bdAction(b.dataset.a); });
     document.getElementById('bdWall').addEventListener('pointerdown', function (e) { if (e.target.id === 'bdWall' || e.target.className === 'bd-hint') bdSelect(null); });
     document.addEventListener('keydown', function (e) {
