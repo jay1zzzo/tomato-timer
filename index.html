@@ -384,6 +384,14 @@
     color: var(--muted);
   }
 
+  /* Break length nudges: only on a break, changes this break only. */
+  .adj { display: none; gap: 8px; margin-top: -4px; }
+  html[data-timer=break] .adj { display: flex; }
+  .adj-btn { font: 600 13px/1 system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r999); padding: 8px 14px; cursor: pointer; }
+  .adj-btn:hover { border-color: var(--ink); }
+  .adj-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .adj-btn:disabled { opacity: .4; cursor: default; }
+  .seeds[hidden] { display: none !important; }
   .controls {
     display: flex;
     align-items: center;
@@ -1606,8 +1614,7 @@
 <div class="app">
   <div class="mode-row" role="tablist" aria-label="Session type">
     <button class="mode-btn is-focus" role="tab" data-mode="focus" aria-pressed="true">Focus</button>
-    <button class="mode-btn is-break" role="tab" data-mode="short" aria-pressed="false">Short break</button>
-    <button class="mode-btn is-break" role="tab" data-mode="long" aria-pressed="false">Long break</button>
+    <button class="mode-btn is-break" role="tab" data-mode="short" aria-pressed="false">Break</button>
   </div>
 
   <section class="now" id="now" aria-live="polite"></section>
@@ -1633,7 +1640,11 @@
     </button>
   </div>
 
-  <div class="seeds" id="seeds" aria-label="Completed focus sessions"></div>
+  <div class="adj" id="breakAdj" role="group" aria-label="Change this break">
+    <button type="button" class="adj-btn" id="adjLess" aria-label="One minute shorter">&minus; 1 min</button>
+    <button type="button" class="adj-btn" id="adjMore" aria-label="One minute longer">+ 1 min</button>
+  </div>
+  <div class="seeds" id="seeds" aria-label="Completed focus sessions" hidden></div>
 
   <button class="lod" id="lod" type="button" hidden title="Tap for another line"></button>
 
@@ -1703,14 +1714,14 @@ body.timer-running .lod{opacity:0;pointer-events:none}
         <input type="number" id="focusLen" min="1" max="90" value="25">
       </div>
       <div class="field">
-        <label for="shortLen">Short break (min)</label>
+        <label for="shortLen">Break (min)</label>
         <input type="number" id="shortLen" min="1" max="30" value="5">
       </div>
-      <div class="field">
+      <div class="field" hidden>
         <label for="longLen">Long break (min)</label>
         <input type="number" id="longLen" min="1" max="60" value="15">
       </div>
-      <div class="field">
+      <div class="field" hidden>
         <label for="roundsLen">Focus sessions per set</label>
         <input type="number" id="roundsLen" min="1" max="12" value="4">
       </div>
@@ -1739,17 +1750,22 @@ body.timer-running .lod{opacity:0;pointer-events:none}
           <button type="button" class="learn-did" id="learnDone">I&rsquo;ve done my 25 minutes</button>
         </div>
     <div class="learn-links">
+          <a href="https://learn.microsoft.com/en-gb/training/paths/pl-900-power-platform-fundamentals/" target="_blank" rel="noopener noreferrer">Power Platform (PL-900)</a>
           <a href="https://www.freecodecamp.org/learn/" target="_blank" rel="noopener noreferrer">HTML &amp; CSS</a>
           <a href="https://academy.hubspot.com/courses/email-marketing-certification-en" target="_blank" rel="noopener noreferrer">Email Marketing</a>
           <a href="https://academy.hubspot.com/lessons/setting-up-your-crm" target="_blank" rel="noopener noreferrer">CRM Practice</a>
           <a href="https://academy.klaviyo.com/en-us/courses/getting-started-with-flows" target="_blank" rel="noopener noreferrer">Klaviyo Flows</a>
           <a href="https://www.figma.com/make/R5SGddQnVzm5hvXXLsXvsh/Personal-Portfolio-Website?p=f&amp;t=BlozdoClLEge4Kpr-0&amp;preview-route=%2F%23about" target="_blank" rel="noopener noreferrer">Portfolio</a>
         </div>
-    <details class="learn-pb" id="learnPb">
+    <details class="learn-pb" id="learnPb" open>
           <summary>Practise &amp; build</summary>
+          <details class="learn-task" id="learnTaskPl" open>
+            <summary><span>Power Platform Fundamentals (PL-900), for Gary</span><em id="plCount">0/6</em></summary>
+            <div class="learn-steps" id="plSteps"><label><input type="checkbox" data-set="pl" data-i="0" data-href="https://learn.microsoft.com/en-gb/training/modules/describe-business-value-microsoft-power-platform/"><span>Describe the business value of Microsoft Power Platform <small class="learn-len">(1 hr 13)</small></span></label><label><input type="checkbox" data-set="pl" data-i="1" data-href="https://learn.microsoft.com/en-gb/training/modules/describe-microsoft-dataverse/"><span>Describe Microsoft Dataverse <small class="learn-len">(38 min)</small></span></label><label><input type="checkbox" data-set="pl" data-i="2" data-href="https://learn.microsoft.com/en-gb/training/modules/describe-microsoft-power-platform-administration-governance/"><span>Describe Power Platform governance and administration <small class="learn-len">(59 min)</small></span></label><label><input type="checkbox" data-set="pl" data-i="3" data-href="https://learn.microsoft.com/en-gb/training/modules/identify-basic-microsoft-power-apps-capabilities/"><span>Identify basic Microsoft Power Apps capabilities <small class="learn-len">(50 min)</small></span></label><label><input type="checkbox" data-set="pl" data-i="4" data-href="https://learn.microsoft.com/en-gb/training/modules/identify-microsoft-power-automate-components/"><span>Identify Microsoft Power Automate components <small class="learn-len">(1 hr 10)</small></span></label><label><input type="checkbox" data-set="pl" data-i="5" data-href="https://learn.microsoft.com/en-gb/training/modules/understand-features-copilot-studio-agents/"><span>Understand features of Copilot Studio agents <small class="learn-len">(54 min)</small></span></label></div>
+          </details>
           <details class="learn-task" id="learnTask">
             <summary><span>Build and test a 3-email welcome flow in Klaviyo.</span><em id="learnCount">0/5</em></summary>
-            <div class="learn-steps" id="learnSteps"><label><input type="checkbox" data-i="0"><span>Complete the introductory flows lesson.</span></label><label><input type="checkbox" data-i="1"><span>Create three emails for a personal concept brand.</span></label><label><input type="checkbox" data-i="2"><span>Set up the subscription trigger and delays.</span></label><label><input type="checkbox" data-i="3"><span>Test with my own email address.</span></label><label><input type="checkbox" data-i="4"><span>Save screenshots and test results for my <a class="learn-inl" href="https://www.figma.com/make/R5SGddQnVzm5hvXXLsXvsh/Personal-Portfolio-Website?p=f&amp;t=BlozdoClLEge4Kpr-0&amp;preview-route=%2F%23about" target="_blank" rel="noopener noreferrer">portfolio</a>.</span></label></div>
+            <div class="learn-steps" id="learnSteps"><label><input type="checkbox" data-set="kl" data-i="0" data-href="https://academy.klaviyo.com/en-us/courses/getting-started-with-flows"><span>Complete the introductory flows lesson.</span></label><label><input type="checkbox" data-set="kl" data-i="1" data-href="https://academy.klaviyo.com/en-us/courses/getting-started-with-flows"><span>Create three emails for a personal concept brand.</span></label><label><input type="checkbox" data-set="kl" data-i="2" data-href="https://academy.klaviyo.com/en-us/courses/getting-started-with-flows"><span>Set up the subscription trigger and delays.</span></label><label><input type="checkbox" data-set="kl" data-i="3" data-href="https://academy.klaviyo.com/en-us/courses/getting-started-with-flows"><span>Test with my own email address.</span></label><label><input type="checkbox" data-set="kl" data-i="4" data-href="https://www.figma.com/make/R5SGddQnVzm5hvXXLsXvsh/Personal-Portfolio-Website?p=f&amp;t=BlozdoClLEge4Kpr-0&amp;preview-route=%2F%23about"><span>Save screenshots and test results for my <a class="learn-inl" href="https://www.figma.com/make/R5SGddQnVzm5hvXXLsXvsh/Personal-Portfolio-Website?p=f&amp;t=BlozdoClLEge4Kpr-0&amp;preview-route=%2F%23about" target="_blank" rel="noopener noreferrer">portfolio</a>.</span></label></div>
           </details>
         </details>
       </div>
@@ -1845,9 +1861,7 @@ body.timer-running .lod{opacity:0;pointer-events:none}
     <section class="sx-page" data-page="timer" hidden>
       <div class="sx-card">
         <div class="sx-row"><label class="sx-txt" for="sxFocus"><span>Focus</span></label><span class="sx-num"><input type="number" id="sxFocus" data-mirror="focusLen" min="1" max="90"> min</span></div>
-        <div class="sx-row"><label class="sx-txt" for="sxShort"><span>Short break</span></label><span class="sx-num"><input type="number" id="sxShort" data-mirror="shortLen" min="1" max="30"> min</span></div>
-        <div class="sx-row"><label class="sx-txt" for="sxLong"><span>Long break</span></label><span class="sx-num"><input type="number" id="sxLong" data-mirror="longLen" min="1" max="60"> min</span></div>
-        <div class="sx-row"><label class="sx-txt" for="sxRounds"><span>Focus sessions before a long break</span></label><span class="sx-num"><input type="number" id="sxRounds" data-mirror="roundsLen" min="1" max="12"></span></div>
+        <div class="sx-row"><label class="sx-txt" for="sxShort"><span>Break</span><small>Make one break longer or shorter with &minus;/+ while it runs</small></label><span class="sx-num"><input type="number" id="sxShort" data-mirror="shortLen" min="1" max="30"> min</span></div>
       </div>
       <div class="sx-card">
         <div class="sx-row"><div class="sx-txt"><span>Task name on the floating timer</span></div><span class="sx-ctl" id="optPipTask"></span></div>
@@ -1977,7 +1991,7 @@ body.timer-running .lod{opacity:0;pointer-events:none}
     <details class="sp-feat">
       <summary>See everything built so far</summary>
       <ul class="sp-featlist">
-        <li><b>Timer:</b> focus, short and long breaks, sessions per set, all adjustable</li>
+        <li><b>Timer:</b> Focus and Break, lengths in Settings; on a break, &minus; 1 min and + 1 min change that break</li>
         <li><b>Floating mini timer:</b> a small always-on-top window (Chrome or Edge)</li>
         <li><b>Learning:</b> the Learn button at the top of the task list sets up a 25-minute session on the next step of your practice project; finishing the session marks today&rsquo;s learning done, and the arrow beside it opens your links and steps</li>
         <li><b>Today and Later:</b> two task lists, with counts on the tabs. Today is the list for the day; Later holds everything else</li>
@@ -2118,6 +2132,7 @@ body.photo-mode .learn-body{background:rgba(18,16,14,.94);color:#f6f2e8}
 .learn-inl{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .learn-steps input{margin:2px 0 0;flex:none;accent-color:var(--accent,var(--focus))}
 .learn-steps input:checked+span{opacity:.6;text-decoration:line-through}
+.learn-len{font-size:11px;color:color-mix(in srgb,var(--muted) 80%,var(--ink))}
 html[data-showlearn=off] .learn{display:none!important}
 @media (max-width:520px){ .lg-long{display:none} .learn-go{padding-left:12px} }
 html[data-layout=rail] .lg-long{display:none}
@@ -2153,13 +2168,14 @@ html[data-layout=rail] .lg-long{display:none}
   startBtn.addEventListener('click', start);
   document.addEventListener('click', function (e) { if (!box.contains(e.target)) setOpen(false); });
   box.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('is-open')) { e.stopPropagation(); setOpen(false); tog.focus(); } });
-  var boxes = box.querySelectorAll('#learnSteps input'), cnt = document.getElementById('learnCount');
+  var boxes = box.querySelectorAll('.learn-steps input[data-set]');
   function paintSteps() {
-    var st = api() ? api().steps() : [], n = 0;
-    boxes.forEach(function (b) { var on = !!st[+b.dataset.i]; b.checked = on; if (on) n++; });
-    cnt.textContent = n + '/5';
+    var n = { pl: 0, kl: 0 }, of = { pl: 0, kl: 0 };
+    boxes.forEach(function (b) { var set = b.dataset.set, on = api() ? !!api().steps(set)[+b.dataset.i] : false; b.checked = on; of[set]++; if (on) n[set]++; });
+    document.getElementById('plCount').textContent = n.pl + '/' + of.pl;
+    document.getElementById('learnCount').textContent = n.kl + '/' + of.kl;
   }
-  boxes.forEach(function (b) { b.addEventListener('change', function () { if (api()) api().setStep(+b.dataset.i, b.checked); paintSteps(); refresh(); }); });
+  boxes.forEach(function (b) { b.addEventListener('change', function () { if (api()) api().setStep(b.dataset.set, +b.dataset.i, b.checked); paintSteps(); refresh(); }); });
   window.__learnPaint = paintSteps;
   doneBtn.addEventListener('click', function () { var a = api(); if (!a) return; if (a.pending()) a.done(); else a.undo(); refresh(); });
   window.__learnRefresh = refresh;
@@ -2220,7 +2236,7 @@ html[data-layout=rail] .lg-long{display:none}
 
 <script>
 (function () {
-  var APP_VERSION = 97;
+  var APP_VERSION = 98;
   var UPDATE_BASE = 'https://raw.githubusercontent.com/jay1zzzo/tomato-timer/main';
   var DEFAULTS = { focus: 25, short: 5, long: 15, rounds: 4 };
 
@@ -2277,6 +2293,8 @@ html[data-layout=rail] .lg-long{display:none}
   setTimeout(function () { updateSlPill(); }, 0);
   els.roundsLen.value = state.durations.rounds;
 
+  // Full length of the current session in seconds, including any break nudges.
+  function modeTotal() { return modeMinutes(state.mode) * 60 + (state.mode === 'focus' ? 0 : (state.adj || 0)); }
   function modeMinutes(mode) {
     if (mode === 'focus') return state.durations.focus;
     if (mode === 'short') return state.durations.short;
@@ -2286,8 +2304,7 @@ html[data-layout=rail] .lg-long{display:none}
   function statusText(mode, running) {
     var verb = running ? '' : 'Ready to ';
     if (mode === 'focus') return running ? 'Focusing' : 'Ready to focus';
-    if (mode === 'short') return running ? 'On a short break' : 'Ready for a short break';
-    return running ? 'On a long break' : 'Ready for a long break';
+    return running ? 'On a break' : 'Ready for a break';
   }
 
   function accentVar(mode) {
@@ -2327,7 +2344,7 @@ html[data-layout=rail] .lg-long{display:none}
         if (typeof raw.brk === 'string') cfg.brk = raw.brk;
         if (typeof raw.cal === 'string') cfg.cal = raw.cal;
         if (typeof raw.now === 'string') cfg.now = raw.now;
-        ['nowSize', 'nowFont', 'nowLines', 'nowStyle', 'uiStyle', 'skin', 'layout', 'backdrop', 'focusClean', 'panels', 'showCal', 'showFiles', 'showBoard', 'showLearn', 'showDeadlines', 'mode', 'look', 'lookAt', 'lookRev', 'lookDirty', 'remGone', 'density', 'text', 'font', 'pipTask', 'remPill', 'bgPause', 'autoFloat', 'startup', 'lineDay', 'learnDone', 'learnSteps', 'musicUrl', 'lenStyle', 'btnStyle', 'btnSize', 'timeFont', 'timeSize', 'timeWeight'].forEach(function (k) { if (typeof raw[k] === 'string') cfg[k] = raw[k]; });
+        ['nowSize', 'nowFont', 'nowLines', 'nowStyle', 'uiStyle', 'skin', 'layout', 'backdrop', 'focusClean', 'panels', 'showCal', 'showFiles', 'showBoard', 'showLearn', 'showDeadlines', 'mode', 'look', 'lookAt', 'lookRev', 'lookDirty', 'remGone', 'density', 'text', 'font', 'pipTask', 'remPill', 'bgPause', 'autoFloat', 'startup', 'lineDay', 'learnDone', 'learnSteps', 'plSteps', 'musicUrl', 'lenStyle', 'btnStyle', 'btnSize', 'timeFont', 'timeSize', 'timeWeight'].forEach(function (k) { if (typeof raw[k] === 'string') cfg[k] = raw[k]; });
         if (Array.isArray(raw.images)) {
           cfg.images = raw.images.filter(function (m) { return m && m.id && (m.idb || m.src); }).map(function (m) {
             return { id: String(m.id), src: m.src || '', idb: !!m.idb, on: m.on !== false, blur: Math.max(0, Math.min(24, +m.blur || 0)) };
@@ -3118,14 +3135,23 @@ html[data-layout=rail] .lg-long{display:none}
   window.__learnApi = {
     pending: function () { return cfg.learnDone !== dayKey(); },
     done: function () { cfg.learnDone = dayKey(); saveCfg(); },
-    steps: function () { var v = String(cfg.learnSteps || ''); return [0, 1, 2, 3, 4].map(function (i) { return v.charAt(i) === '1'; }); },
-    setStep: function (i, on) { var a = this.steps(); a[i] = !!on; cfg.learnSteps = a.map(function (x) { return x ? '1' : '0'; }).join(''); saveCfg(); },
+    // Two practice projects, ticked separately: PL-900 (plSteps, 6 modules) first, then the Klaviyo flow (learnSteps, 5 steps).
+    steps: function (set) { var v = String((set === 'pl' ? cfg.plSteps : cfg.learnSteps) || ''), n = document.querySelectorAll('.learn-steps input[data-set="' + (set === 'pl' ? 'pl' : 'kl') + '"]').length; var a = []; for (var i = 0; i < n; i++) a.push(v.charAt(i) === '1'); return a; },
+    setStep: function (set, i, on) { var a = this.steps(set); a[i] = !!on; var v = a.map(function (x) { return x ? '1' : '0'; }).join(''); if (set === 'pl') cfg.plSteps = v; else cfg.learnSteps = v; saveCfg(); },
     open: function (u) { openLink(u); },
     undo: function () { cfg.learnDone = ''; saveCfg(); },
     // The first step of the practice project that is not ticked yet (its words are in the page), or null.
+    // The first unticked step: PL-900 until it is finished, then the Klaviyo project. Its words and lesson link are in the page.
     nextStep: function () {
-      var i = this.steps().indexOf(false), b = i < 0 ? null : document.querySelector('#learnSteps input[data-i="' + i + '"]');
-      return b && b.nextElementSibling ? { i: i, text: b.nextElementSibling.textContent.trim() } : null;
+      var sets = ['pl', 'kl'];
+      for (var k = 0; k < sets.length; k++) {
+        var i = this.steps(sets[k]).indexOf(false), b = i < 0 ? null : document.querySelector('.learn-steps input[data-set="' + sets[k] + '"][data-i="' + i + '"]');
+        if (b && b.nextElementSibling) {
+          var sp = b.nextElementSibling.cloneNode(true), sm = sp.querySelector('small'); if (sm) sm.remove();
+          return { set: sets[k], i: i, text: (sets[k] === 'pl' ? 'PL-900: ' : '') + sp.textContent.trim(), href: b.dataset.href || '' };
+        }
+      }
+      return null;
     },
     start: function () { focusLearning(); }
   };
@@ -4380,7 +4406,7 @@ html[data-layout=rail] .lg-long{display:none}
     hostPost('state|' + els.time.textContent + '|' + (state.running ? '1' : '0') + '|' + accentHex(state.mode) + '|' + tag.replace(/\|/g, '/') + '|' + hostProgress());
   }
   function hostProgress() {
-    var total = modeMinutes(state.mode) * 60;
+    var total = modeTotal();
     return total > 0 ? Math.max(0, Math.min(100, Math.round((1 - state.secondsLeft / total) * 100))) : 0;
   }
   if (hostBridge) {
@@ -4409,8 +4435,7 @@ html[data-layout=rail] .lg-long{display:none}
 
   function pipModeLabel(mode) {
     if (mode === 'focus') return 'Focus';
-    if (mode === 'short') return 'Short break';
-    return 'Long break';
+    return 'Break';
   }
 
   function buildPipDocument(win) {
@@ -4526,7 +4551,7 @@ html[data-layout=rail] .lg-long{display:none}
     els.status.textContent = statusText(state.mode, state.running);
     document.body.classList.toggle('timer-running', !!state.running);
 
-    var total = modeMinutes(state.mode) * 60;
+    var total = modeTotal();
     var pct = total > 0 ? (state.secondsLeft / total) * 100 : 0;
     els.ring.style.strokeDashoffset = String(100 - pct);
     document.documentElement.style.setProperty('--pct', pct + '%');
@@ -4538,15 +4563,18 @@ html[data-layout=rail] .lg-long{display:none}
       btn.setAttribute('aria-pressed', btn.dataset.mode === state.mode ? 'true' : 'false');
     });
 
-    els.startBtn.textContent = state.running ? 'Pause' : (state.secondsLeft === modeMinutes(state.mode) * 60 ? 'Start' : 'Resume');
+    els.startBtn.textContent = state.running ? 'Pause' : (state.secondsLeft === modeTotal() ? 'Start' : 'Resume');
     document.title = state.running ? els.time.textContent + ' · ' + (state.mode === 'focus' ? 'Focus' : 'Break') : 'Ketchup';
 
     renderSeeds();
+    var less = document.getElementById('adjLess'); if (less) less.disabled = state.secondsLeft <= 60;
     syncPip();
   }
 
   function setMode(mode, resetTime) {
+    if (mode === 'long') mode = 'short';   // no long break any more: one kind of break
     state.mode = mode;
+    if (resetTime !== false) state.adj = 0;
     if (resetTime !== false) state.secondsLeft = modeMinutes(mode) * 60;
     updatePhotoMode();
     render();
@@ -4632,12 +4660,7 @@ html[data-layout=rail] .lg-long{display:none}
     if (finishingFocus && completed) goHome(true);
     if (finishingFocus) {
       state.round += 1;
-      if (state.round >= state.durations.rounds) {
-        state.round = 0;
-        setMode('long');
-      } else {
-        setMode('short');
-      }
+      setMode('short');
     } else {
       setMode('focus');
     }
@@ -6174,11 +6197,11 @@ html[data-layout=rail] .lg-long{display:none}
       actions.appendChild(uf);
       if (t.remId === LEARN_ID) {
         // The lesson for the step being worked on, one click away; nothing opens by itself.
-        var st = window.__learnApi.nextStep(), lk = document.querySelectorAll('#learn .learn-links a'), la = lk.length ? lk[st && st.i === 4 ? lk.length - 1 : Math.min(3, lk.length - 1)] : null;
-        if (la) {
+        var st = window.__learnApi.nextStep();
+        if (st && st.href) {
           var ol = el('button', 'now-btn quiet', 'Open lesson');
-          ol.type = 'button'; ol.title = 'Open ' + la.textContent.trim();
-          ol.addEventListener('click', function () { openLink(la.href); });
+          ol.type = 'button'; ol.title = 'Open the lesson for: ' + st.text;
+          ol.addEventListener('click', function () { openLink(st.href); });
           actions.appendChild(ol);
         }
       }
@@ -6263,9 +6286,21 @@ html[data-layout=rail] .lg-long{display:none}
   els.resetBtn.addEventListener('click', function () {
     state.running = false;
     stopTick();
+    state.adj = 0;
     state.secondsLeft = modeMinutes(state.mode) * 60;
     render();
   });
+
+  // On a break: one minute more or less, for this break only. Never below 1 minute left.
+  function nudgeBreak(sec) {
+    if (state.mode === 'focus') return;
+    if (sec < 0 && state.secondsLeft <= 60) return;
+    state.adj = (state.adj || 0) + sec;
+    state.secondsLeft = Math.max(60, state.secondsLeft + sec);
+    render();
+  }
+  document.getElementById('adjLess').addEventListener('click', function () { nudgeBreak(-60); });
+  document.getElementById('adjMore').addEventListener('click', function () { nudgeBreak(60); });
 
   els.skipBtn.addEventListener('click', function () {
     var wasRunning = state.running;
