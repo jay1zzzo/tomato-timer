@@ -12,8 +12,8 @@
 <script>
 /* Look (accent + Light / Dark / Match iPhone) is saved on this phone only. Applied before the page draws so it never flashes orange. */
 var LOOK_KEY = 'tomato-phone-look';
-var LOOKS = [['studio', 'Studio'], ['tomato', 'Tomato'], ['kitchen', 'Kitchen timer'], ['garden', 'Garden'], ['mono', 'Mono']];
-var LOOK_BG = { studio: ['#f2f3f5', '#17191c'], tomato: ['#d8432d', '#2b1410'], kitchen: ['#e4e8eb', '#13161a'], garden: ['#e7efe3', '#151c16'], mono: ['#ffffff', '#000000'] };
+var LOOKS = [['glass', 'Glass'], ['studio', 'Studio'], ['tomato', 'Tomato'], ['kitchen', 'Kitchen timer'], ['garden', 'Garden'], ['mono', 'Mono']];
+var LOOK_BG = { glass: ['#2456c9', '#0b1020'], studio: ['#f2f3f5', '#17191c'], tomato: ['#d8432d', '#2b1410'], kitchen: ['#e4e8eb', '#13161a'], garden: ['#e7efe3', '#151c16'], mono: ['#ffffff', '#000000'] };
 function readLook() {
   var look = { look: '', accent: 'tomato', mode: 'dark', at: 0 };
   try { var l = JSON.parse(localStorage.getItem(LOOK_KEY) || 'null'); if (l) { if (typeof l.look === 'string') look.look = l.look; if (l.accent) look.accent = l.accent; if (l.mode) look.mode = l.mode; look.at = +l.at || 0; look.rev = +l.rev || 0; look.dirty = l.dirty ? 1 : 0; } } catch (e) {}
@@ -181,6 +181,16 @@ applyLook();
   html[data-look=tomato][data-mode=dark] { --bg:#2b1410; --surface:rgba(255,220,210,.08); --ink:#ffe9e3; --muted:#d9a99d; --line:rgba(255,200,185,.2); --accent:#ff6a4d; --on-accent:#2b1410; --accent-ink:#ff8a72; --ok:#6fcf8f; --bad:#ff9a8a; --overdue:#ff5a4e; --soon:#ff9b3d; --sheet:#221110; }
   html[data-look=tomato]:not([data-mode=dark]) .sheet { --surface:#fbeae4; --ink:#3a1712; --muted:#8a574c; --line:#f0cfc5; --accent:#d8432d; --on-accent:#fff; --accent-ink:#b9321f; }
   html[data-look=tomato] body, html[data-look=garden] body { font-family: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  /* Glass: frosted see-through panels over a soft blue wallpaper, matching the computers' Glass look. */
+  html[data-look=glass] { --bg:#2456c9; --surface:rgba(255,255,255,.13); --ink:#ffffff; --muted:rgba(255,255,255,.82); --line:rgba(255,255,255,.3); --accent:#ffffff; --on-accent:#1b47b5; --accent-ink:#ffffff; --ok:#c6f5d6; --bad:#ffd9b0; --overdue:#e5372b; --soon:#e88a12; --sheet:rgba(28,62,160,.82); --wall:radial-gradient(120% 70% at 10% 0%, rgba(140,200,255,.55) 0%, transparent 60%), radial-gradient(120% 80% at 100% 100%, #1d9a8a 0%, transparent 55%), linear-gradient(165deg, #3a7be6 0%, #2456c9 45%, #18338f 100%); }
+  html[data-look=glass][data-mode=dark] { --bg:#0b1020; --surface:rgba(255,255,255,.08); --ink:#f2f5fb; --muted:#b6bfd2; --line:rgba(255,255,255,.16); --accent:#6cb2ff; --on-accent:#06162e; --accent-ink:#8cc4ff; --ok:#6fdcae; --bad:#ff9a8a; --overdue:#ff5a4e; --soon:#ff9b3d; --sheet:rgba(18,26,52,.86); --wall:radial-gradient(100% 60% at 12% 0%, rgba(70,120,255,.35) 0%, transparent 60%), radial-gradient(110% 80% at 100% 100%, rgba(40,170,150,.32) 0%, transparent 55%), linear-gradient(170deg, #121a36 0%, #0b1020 60%, #070a16 100%); }
+  html[data-look=glass] body { background: transparent; }
+  html[data-look=glass] body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: var(--wall); pointer-events: none; }
+  html[data-look=glass] :is(li:not(.uphead), .tabs, .dlbox, .tsheet, .setup) { -webkit-backdrop-filter: blur(22px) saturate(170%); backdrop-filter: blur(22px) saturate(170%); border-color: var(--line); }
+  html[data-look=glass] :is(li:not(.uphead), .tabs, .dlbox) { border-radius: 18px; }
+  html[data-look=glass] .tab { border-radius: 14px; }
+  html[data-look=glass] .tsheet { border-radius: 24px; }
+  html[data-look=glass] .addbar { box-shadow: 0 10px 28px rgba(8,20,70,.35); }
   html[data-look=kitchen] { --bg:#e4e8eb; --surface:#f3f5f7; --ink:#12161a; --muted:#56606a; --line:#c7ced5; --accent:#d3241c; --on-accent:#fff; --accent-ink:#b81d16; --ok:#17768a; --bad:#b81d16; --overdue:#b81d16; --soon:#c9660f; }
   html[data-look=kitchen][data-mode=dark] { --bg:#13161a; --surface:#1b2025; --ink:#f0f3f5; --muted:#9aa5b0; --line:#323a42; --accent:#ff4a3d; --on-accent:#150605; --accent-ink:#ff6a5f; --ok:#4fb9cd; --bad:#ff7a7a; --overdue:#ff4a3d; --soon:#ff9b3d; }
   html[data-look=kitchen] h1 { font-family: "DIN Condensed", "Avenir Next Condensed", "Arial Narrow", sans-serif; font-size: 38px; font-weight: 700; letter-spacing: 0; }
@@ -339,7 +349,7 @@ applyLook();
 </section>
 
 <details class="dlbox" id="dlBox" hidden><summary id="dlSum"><span>Deadlines</span><span id="dlN"></span><span class="dlbang" id="dlBang" hidden>!</span></summary><ul class="dllist" id="dlList"></ul></details>
-<div class="tabs" role="tablist"><button class="tab on" id="tabToday" type="button" role="tab">Today<span class="n" id="nToday"></span></button><button class="tab" id="tabLater" type="button" role="tab">Later<span class="n" id="nLater"></span></button><button class="tab" id="tabUp" type="button" role="tab">Upcoming<span class="n" id="nUp"></span></button></div>
+<div class="tabs" role="tablist"><button class="tab on" id="tabToday" type="button" role="tab">Today<span class="n" id="nToday"></span></button><button class="tab" id="tabLater" type="button" role="tab">Later<span class="n" id="nLater"></span></button></div>
 <button class="addbar" id="addOpen" type="button"><span class="plus" aria-hidden="true">+</span><span id="addLabel">Add</span></button>
 <ul id="list"></ul>
 <p class="empty" id="empty">Nothing on today&rsquo;s list. When someone gives you a task, type it above.</p>
@@ -634,22 +644,27 @@ applyLook();
     var today = dayKey();
     var all = state.tasks.filter(function (t) { return !(t.done && t.doneDay && t.doneDay < today); });
     var nT = all.filter(function (t) { return !isLater(t) && !t.done; }).length, nL = all.filter(function (t) { return isLater(t) && !t.done; }).length;
-    var nU = all.filter(function (t) { return dueOf(t) && !t.done; }).length;
-    $('nToday').textContent = nT ? ' ' + nT : ''; $('nLater').textContent = nL ? ' ' + nL : ''; $('nUp').textContent = nU ? ' ' + nU : '';
-    $('tabToday').className = 'tab' + (tab === 'today' ? ' on' : ''); $('tabLater').className = 'tab' + (tab === 'later' ? ' on' : ''); $('tabUp').className = 'tab' + (tab === 'upcoming' ? ' on' : '');
+    $('nToday').textContent = nT ? ' ' + nT : ''; $('nLater').textContent = nL ? ' ' + nL : '';
+    $('tabToday').className = 'tab' + (tab === 'today' ? ' on' : ''); $('tabLater').className = 'tab' + (tab === 'later' ? ' on' : '');
     $('addLabel').textContent = 'Add';
-    $('addOpen').setAttribute('aria-label', tab === 'later' ? 'Add something for later' : tab === 'upcoming' ? 'Add a call or deadline' : 'Add a task');
-    $('empty').textContent = tab === 'later' ? 'Nothing parked for later. Add anything you don’t want to think about today.' : tab === 'upcoming' ? 'Nothing dated yet. Add one with its date; it moves into Today on the day.' : 'Nothing on today’s list. When someone gives you a task, add it above.';
+    $('addOpen').setAttribute('aria-label', tab === 'later' ? 'Add something for later, or give it a date' : 'Add a task');
+    $('empty').textContent = tab === 'later' ? 'Nothing waiting. Park things here, or give a task a date and it comes back to Today on its day.' : false ? 'Nothing dated yet. Add one with its date; it moves into Today on the day.' : 'Nothing on today’s list. When someone gives you a task, add it above.';
     var items;
-    if (tab === 'upcoming') {
-      items = all.filter(function (t) { return dueOf(t) && !t.done; }).sort(function (a, b) { var x = a.due + (a.dueTime || ''), y = b.due + (b.dueTime || ''); return x < y ? -1 : x > y ? 1 : 0; });
-    } else {
-      items = all.filter(function (t) { return tab === 'later' ? isLater(t) : !isLater(t); });
-      items.sort(function (a, b) { return (a.done - b.done) || ((b.starred ? 1 : 0) - (a.starred ? 1 : 0)) || ((a.updated || 0) - (b.updated || 0)); });
-    }
+    items = all.filter(function (t) { return tab === 'later' ? isLater(t) : !isLater(t); });
+    var plain = function (a, b) { return (a.done - b.done) || ((b.starred ? 1 : 0) - (a.starred ? 1 : 0)) || ((a.updated || 0) - (b.updated || 0)); };
+    if (tab === 'later') {
+      // Later, like the computers: dated tasks first in date order (Tomorrow / Next 7 days / Later on), then undated, then done.
+      var byDue = function (a, b) { var x = dueOf(a) + (a.dueTime || ''), y = dueOf(b) + (b.dueTime || ''); return x < y ? -1 : x > y ? 1 : 0; };
+      var dated = items.filter(function (t) { return dueOf(t) && !t.done; }).sort(byDue);
+      var undated = items.filter(function (t) { return !dueOf(t) && !t.done; }).sort(plain);
+      var donel = items.filter(function (t) { return t.done; });
+      if (dated.length && undated.length) undated[0].__head = 1;
+      items = dated.concat(undated, donel);
+    } else items.sort(plain);
     var lastHead = '';
     items.forEach(function (t) {
-      if (tab === 'upcoming') {
+      if (tab === 'later' && t.__head) { delete t.__head; if (lastHead !== 'No date') { lastHead = 'No date'; var nh = document.createElement('li'); nh.className = 'uphead u-far'; nh.textContent = 'No date'; list.appendChild(nh); } }
+      if (tab === 'later' && dueOf(t) && !t.done) {
         var n = dueDays(t), g = n < 0 ? ['Overdue', 'overdue'] : n === 0 ? ['Today', 'soon'] : n === 1 ? ['Tomorrow', 'soon'] : n <= 7 ? ['Next 7 days', 'week'] : ['Later on', 'far'];
         if (g[0] !== lastHead) { lastHead = g[0]; var h = document.createElement('li'); h.className = 'uphead u-' + g[1]; h.textContent = g[0]; list.appendChild(h); }
       }
@@ -679,7 +694,7 @@ applyLook();
   }
 
   // --- Look: accent colour and Light / Dark / Match iPhone, saved on this phone ---
-  var LOOK_DOT = { studio: ['#e04e34', '#ff6a4d'], tomato: ['#ffffff', '#ff6a4d'], kitchen: ['#d3241c', '#ff4a3d'], garden: ['#3a7a49', '#86c490'], mono: ['#000000', '#ffffff'] };
+  var LOOK_DOT = { glass: ['#ffffff', '#6cb2ff'], studio: ['#e04e34', '#ff6a4d'], tomato: ['#ffffff', '#ff6a4d'], kitchen: ['#d3241c', '#ff4a3d'], garden: ['#3a7a49', '#86c490'], mono: ['#000000', '#ffffff'] };
   function writeLook(l) { try { localStorage.setItem(LOOK_KEY, JSON.stringify(l)); } catch (e) {} }
   // A change you make here is marked "to send" and goes out first in the next sync (see lookOnce).
   var lookLocalAt = 0;
@@ -945,7 +960,7 @@ applyLook();
       var it = { id: 'b' + newId(), type: 'i', fid: fid, x: 0.25, y: bdNextY(), rot: 0, size: 240 }; bd.items.push(it); bdChanged(it); }); });
   });
 
-  var PHONE_VERSION = 95;
+  var PHONE_VERSION = 98;
   $('ver').textContent = 'v' + PHONE_VERSION;
   // Self-update: an iPhone home-screen app can keep an old copy of this page for a while. On opening (and when you
   // come back to it) ask GitHub for the newest page, bypassing the saved copy; if it is a newer version, reload into it.
@@ -970,7 +985,6 @@ applyLook();
   });
   $('tabToday').addEventListener('click', function () { tab = 'today'; render(); });
   $('tabLater').addEventListener('click', function () { tab = 'later'; render(); });
-  $('tabUp').addEventListener('click', function () { tab = 'upcoming'; render(); });
   $('refresh').addEventListener('click', function () { if (syncOn()) doSync(); });
   $('disc').addEventListener('click', function () { sync.repo = ''; sync.token = ''; sync.lastOk = 0; saveSync(); render(); idleStatus(); });
   document.addEventListener('visibilitychange', function () { if (!document.hidden) schedule(300); });
