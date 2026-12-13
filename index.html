@@ -1165,7 +1165,7 @@
   html[data-look=kitchen] body.photo-mode .mode-btn[aria-pressed="true"]{background:rgba(255,255,255,.9);color:#12161a}
 
   /* ================= Today as a pop-up window (all layouts except Rail and HUD, which dock the list) ================= */
-  html:not([data-layout=rail]):not([data-layout=hud]) .drawer{top:50%;left:50%;right:auto;bottom:auto;width:min(600px,calc(100% - 32px));height:min(700px,calc(100% - 48px));border:1px solid var(--line);border-radius:16px;box-shadow:var(--drawer-edge);opacity:0;transform:translate(-50%,-48%) scale(.98);transition:opacity .2s ease,transform .2s ease,visibility 0s linear .2s;padding:22px 24px 18px}
+  html:not([data-layout=rail]):not([data-layout=hud]) .drawer{top:50%;left:50%;right:auto;bottom:auto;width:min(600px,calc(100% - 32px));height:calc(100% - 48px);border:1px solid var(--line);border-radius:16px;box-shadow:var(--drawer-edge);opacity:0;transform:translate(-50%,-48%) scale(.98);transition:opacity .2s ease,transform .2s ease,visibility 0s linear .2s;padding:22px 24px 18px}
   html:not([data-layout=rail]):not([data-layout=hud]) body.drawer-open .drawer{opacity:1;transform:translate(-50%,-50%);transition:opacity .2s ease,transform .2s ease,visibility 0s}
   html:not([data-layout=rail]):not([data-layout=hud]) .drawer-handle{top:14px;right:14px;transform:none;writing-mode:horizontal-tb;padding:8px 14px;gap:8px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink)}
   html:not([data-layout=rail]):not([data-layout=hud]) .drawer-handle .handle-count{text-combine-upright:none;min-width:20px;height:20px;padding:0 6px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;background:var(--accent,var(--focus));color:var(--on-accent,#fff)}
@@ -1781,7 +1781,6 @@ body.timer-running .lod{opacity:0;pointer-events:none}
   <details class="daily" id="dailyBox" open hidden><summary>Every day <span id="dailyN"></span></summary></details>
   <ul class="task-list" id="taskList"></ul>
   <p class="task-empty" id="taskEmpty">Nothing on today&rsquo;s list yet. Add the few things that would make today a good one.</p>
-  <p class="drawer-hint">Pick one with Focus. The rest stay out of sight until you switch. <span class="key-tip" tabindex="0" role="img" aria-label="Shortcuts: hover a task, then T top, B bottom, L later or today, S star" title="Hover a task, then press:&#10;T  send to top&#10;B  send to bottom&#10;L  move to Later / Today&#10;S  star">i</span></p>
   <button type="button" class="hist-link" id="histOpen">Past tasks <span class="hn" id="histN"></span></button>
   <section class="hist" id="hist" aria-label="Past tasks">
     <div class="hist-head">
@@ -2221,7 +2220,7 @@ html[data-layout=rail] .lg-long{display:none}
 
 <script>
 (function () {
-  var APP_VERSION = 96;
+  var APP_VERSION = 97;
   var UPDATE_BASE = 'https://raw.githubusercontent.com/jay1zzzo/tomato-timer/main';
   var DEFAULTS = { focus: 25, short: 5, long: 15, rounds: 4 };
 
