@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <title>Ketchup</title>
 <!-- Ketchup was called Tomato Timer. Keep this line: apps already installed only accept an update if the page contains the words "Tomato Timer". -->
-<script>try{var __l=JSON.parse(localStorage.getItem('tomato-timer-lab-look')||'{}');if(__l&&__l.uiStyle==='sharp')document.documentElement.setAttribute('data-style','sharp');if(__l&&__l.skin&&__l.skin!=='tomato')document.documentElement.setAttribute('data-skin',__l.skin);if(__l&&__l.layout&&__l.layout!=='centred')document.documentElement.setAttribute('data-layout',__l.layout);if(__l){var __d=document.documentElement;if(__l.panels==='workspace')__d.setAttribute('data-panels','workspace');if(__l.density==='compact')__d.setAttribute('data-density','compact');if(__l.text==='large')__d.setAttribute('data-text','large');if(__l.font&&__l.font!=='plex')__d.setAttribute('data-font',__l.font);}var __D=document.documentElement;__D.setAttribute('data-showcal',__l&&__l.showCal==='on'?'on':'off');__D.setAttribute('data-showfiles',__l&&__l.showFiles==='on'?'on':'off');__D.setAttribute('data-showboard',__l&&__l.showBoard==='off'?'off':'on');__D.setAttribute('data-showlearn',__l&&__l.showLearn==='off'?'off':'on');if(__l&&['studio','tomato','kitchen','garden','mono'].indexOf(__l.look)>=0){__D.setAttribute('data-look',__l.look);__D.removeAttribute('data-layout');__D.removeAttribute('data-skin');__D.removeAttribute('data-font');__D.removeAttribute('data-style');var __k=__l.mode;if(__k!=='light'&&__k!=='dark')__k='auto';__D.setAttribute('data-theme',(__k==='dark'||(__k==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))?'dark':'light');}else{var __s=(__l&&__l.skin)||'tomato',__m=__l&&__l.mode;if(['tomato','sage','harbour','mono'].indexOf(__s)>=0){if(__m!=='light'&&__m!=='dark'&&__m!=='auto')__m=__s==='tomato'?'auto':'light';__D.setAttribute('data-theme',(__m==='dark'||(__m==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))?'dark':'light');}}}catch(e){}</script>
+<script>try{var __l=JSON.parse(localStorage.getItem('tomato-timer-lab-look')||'{}');if(__l&&__l.uiStyle==='sharp')document.documentElement.setAttribute('data-style','sharp');if(__l&&__l.skin&&__l.skin!=='tomato')document.documentElement.setAttribute('data-skin',__l.skin);if(__l&&__l.layout&&__l.layout!=='centred')document.documentElement.setAttribute('data-layout',__l.layout);if(__l){var __d=document.documentElement;if(__l.panels==='workspace')__d.setAttribute('data-panels','workspace');if(__l.density==='compact')__d.setAttribute('data-density','compact');if(__l.text==='large')__d.setAttribute('data-text','large');if(__l.font&&__l.font!=='plex')__d.setAttribute('data-font',__l.font);}var __D=document.documentElement;__D.setAttribute('data-showcal',__l&&__l.showCal==='on'?'on':'off');__D.setAttribute('data-showfiles',__l&&__l.showFiles==='on'?'on':'off');__D.setAttribute('data-showboard',__l&&__l.showBoard==='off'?'off':'on');__D.setAttribute('data-showlearn',__l&&__l.showLearn==='off'?'off':'on');if(__l&&['studio','tomato','kitchen','garden','mono','glass'].indexOf(__l.look)>=0){__D.setAttribute('data-look',__l.look);__D.removeAttribute('data-layout');__D.removeAttribute('data-skin');__D.removeAttribute('data-font');__D.removeAttribute('data-style');var __k=__l.mode;if(__k!=='light'&&__k!=='dark')__k='auto';__D.setAttribute('data-theme',(__k==='dark'||(__k==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))?'dark':'light');}else{var __s=(__l&&__l.skin)||'tomato',__m=__l&&__l.mode;if(['tomato','sage','harbour','mono'].indexOf(__s)>=0){if(__m!=='light'&&__m!=='dark'&&__m!=='auto')__m=__s==='tomato'?'auto':'light';__D.setAttribute('data-theme',(__m==='dark'||(__m==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))?'dark':'light');}}}catch(e){}</script>
 <meta name="theme-color" content="#c8432b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ketchup">
@@ -11,7 +11,7 @@
   /* Corner style: Rounded (default) or Sharp. Every radius reads from these. */
   :root{--r3:3px;--r4:4px;--r6:6px;--r7:7px;--r8:8px;--r9:9px;--r10:10px;--r12:12px;--r14:14px;--r18:18px;--r22:22px;--r99:99px;--r999:999px;}
   html[data-style=sharp]{--r3:0px;--r4:0px;--r6:0px;--r7:0px;--r8:0px;--r9:0px;--r10:0px;--r12:0px;--r14:0px;--r18:0px;--r22:0px;--r99:0px;--r999:0px;}
-  html[data-style=sharp] :is(.sw,.cog-btn,.cal-tick,.rem-tick,.now-done .tk,.pdot,.seed,.launch button,.key-tip,.learn-dot){border-radius:0}
+  html[data-style=sharp] :is(.sw,.cog-btn,.cal-tick,.rem-tick,.now-done .tk,.pdot,.seed,.launch button,.key-tip){border-radius:0}
 
   @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
 
@@ -109,7 +109,6 @@
     html[data-layout=rail] .drawer{transform:none!important;visibility:visible!important;width:360px;box-shadow:none;z-index:13;padding-top:28px;backdrop-filter:none}
     html[data-layout=rail] :is(.drawer-handle,.drawer-backdrop,.drawer-close){display:none!important}
     html[data-layout=rail] :is(.rem-pill,.rem-pop){right:374px}
-    html[data-layout=rail] .learn{left:88px;top:auto;bottom:14px;width:210px}
     html[data-layout=rail] .launch{flex-direction:column;left:21px;bottom:14px;color:var(--bg)}
     html[data-layout=rail] .launch button{border-color:color-mix(in srgb,var(--bg) 40%,transparent);opacity:.75}
 
@@ -131,6 +130,10 @@
     html[data-layout=hud] body:not(.drawer-open) .task-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;flex:1 1 100%;margin:0;padding:0;list-style:none}
     html[data-layout=hud] body:not(.drawer-open) .task-list>:nth-child(n+4){display:none}
     html[data-layout=hud] body:not(.drawer-open) .task-list>li{border:1px solid var(--line);background:var(--surface);padding:12px 14px}
+    /* The strip only has room for the Deadlines heading (count and red !); clicking it opens the list, where the box is whole. */
+    html[data-layout=hud] body:not(.drawer-open) .dl-box{margin:0;align-self:flex-start;flex:none;min-height:0;max-height:none}
+    html[data-layout=hud] body:not(.drawer-open) .dl-box>:not(summary){display:none!important}
+    html[data-layout=hud] body:not(.drawer-open) .dl-box summary::after{display:none}
   }
 
   /* Narrower windows: Rail slims down; below 700px it becomes a bottom tab bar. HUD works at any width. */
@@ -138,7 +141,7 @@
     html[data-layout=rail] body{padding-right:320px}
     html[data-layout=rail] .drawer{width:300px}
     html[data-layout=rail] :is(.rem-pill,.rem-pop){right:314px}
-    html[data-layout=rail] :is(.learn,.launch){display:none}
+    html[data-layout=rail] .launch{display:none}
   }
   @media (max-width: 699px) {
     html[data-layout=rail] body{padding-bottom:84px}
@@ -148,7 +151,7 @@
     html[data-layout=rail] .fl-handle{left:25vw}
     html[data-layout=rail] .drawer-handle{left:50vw;right:auto}
     html[data-layout=rail] .cog-btn{left:75vw}
-    html[data-layout=rail] :is(.learn,.launch){display:none}
+    html[data-layout=rail] .launch{display:none}
     html[data-layout=rail] :is(.cal-handle,.fl-handle,.drawer-handle):hover{color:var(--bg)}
   }
   @media (max-width: 999px) {
@@ -164,6 +167,10 @@
     html[data-layout=hud] body:not(.drawer-open) .drawer{top:auto;left:16px;right:16px;bottom:12px;width:auto;transform:none!important;visibility:visible!important;flex-direction:row;flex-wrap:wrap;gap:10px;padding:0;background:transparent;border:0;box-shadow:none;backdrop-filter:none;z-index:13}
     html[data-layout=hud] body:not(.drawer-open) :is(.drawer-backdrop,.drawer-head,.drawer-tabs,.drawer-hint,.hist-link,.task-empty,details.settings,.learn){display:none!important}
     html[data-layout=hud] body:not(.drawer-open) .task-add{flex:0 0 100%}
+    /* the deadlines box: heading only in the strip, as on wider windows (a click opens the list with the whole box) */
+    html[data-layout=hud] body:not(.drawer-open) .dl-box{margin:0;align-self:flex-start;flex:none;min-height:0;max-height:none}
+    html[data-layout=hud] body:not(.drawer-open) .dl-box>:not(summary){display:none!important}
+    html[data-layout=hud] body:not(.drawer-open) .dl-box summary::after{display:none}
     html[data-layout=hud] body:not(.drawer-open) .task-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;flex:1 1 100%;margin:0;padding:0;list-style:none}
     html[data-layout=hud] body:not(.drawer-open) .task-list>:nth-child(n+4){display:none}
     html[data-layout=hud] body:not(.drawer-open) .task-list>li{border:1px solid var(--line);background:var(--surface);padding:10px 12px}
@@ -209,8 +216,8 @@
   html[data-layout=compact] .dial{width:200px;height:200px}
   html[data-layout=compact] .time{font-size:min(var(--time-size,64px),44px)}
   html[data-layout=compact] .app{gap:10px}
-  html[data-layout=compact] :is(.pip-btn,.lod,#learn,.seeds){display:none}
-  html[data-layout=minimal] :is(.learn,#learn,.lod,.pip-btn,.launch,details.settings,.seeds){display:none!important}
+  html[data-layout=compact] :is(.pip-btn,.lod,.seeds){display:none}
+  html[data-layout=minimal] :is(.lod,.pip-btn,.launch,details.settings,.seeds){display:none!important}
   .theme-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:8px 0 6px}
   .theme-card{appearance:none;font:inherit;text-align:left;cursor:pointer;padding:9px 10px;border:1px solid var(--line);border-radius:var(--r9);background:var(--surface);color:var(--ink);display:flex;flex-direction:column;gap:6px}
   .theme-card.is-on{border-color:var(--accent,var(--focus));box-shadow:0 0 0 1px var(--accent,var(--focus))}
@@ -672,8 +679,8 @@
   body[data-nowstyle="banner"] .now-title { transform-origin: left center; }
   /* While a focus session is running, everything except the task and the time steps back.
      Point at anything and it comes back to full strength. */
-  html[data-timer=focus] body.focusing.timer-running :is(.mode-row,.controls,.seeds,.now-eyebrow,.now-actions,.now-edit,.drawer-handle,.pip-btn,.cog-btn,.learn,.launch,.lod,details.settings,.cal-handle,.fl-handle,.board-credit,.dial svg,.label){opacity:.32;transition:opacity .6s ease}
-  html[data-timer=focus] body.focusing.timer-running :is(.mode-row,.controls,.seeds,.now-actions,.now-edit,.drawer-handle,.pip-btn,.cog-btn,.learn,.launch,.lod,details.settings,.cal-handle,.fl-handle):is(:hover,:focus-within){opacity:1;transition-duration:.2s}
+  html[data-timer=focus] body.focusing.timer-running :is(.mode-row,.controls,.seeds,.now-eyebrow,.now-actions,.now-edit,.drawer-handle,.pip-btn,.cog-btn,.launch,.lod,details.settings,.cal-handle,.fl-handle,.board-credit,.dial svg,.label){opacity:.32;transition:opacity .6s ease}
+  html[data-timer=focus] body.focusing.timer-running :is(.mode-row,.controls,.seeds,.now-actions,.now-edit,.drawer-handle,.pip-btn,.cog-btn,.launch,.lod,details.settings,.cal-handle,.fl-handle):is(:hover,:focus-within){opacity:1;transition-duration:.2s}
   html[data-timer=focus] body.focusing.timer-running .now.has-task:hover :is(.now-eyebrow,.now-actions,.now-edit){opacity:1;transition-duration:.2s}
   @media (prefers-reduced-motion: reduce) { .now-title { transition: none; } .now.has-task:hover .now-title { transform: none; } }
   .now-editinput {
@@ -848,7 +855,7 @@
     list-style: none;
     margin: 0;
     padding: 0;
-    flex: 1;
+    flex: 1 1 88px;   /* takes all the room left over; the 88px (about one task) is what it holds on to when the deadlines box has to shrink */
     min-height: 0;
     overflow-y: auto;
   }
@@ -910,6 +917,7 @@
     transition: background 0.15s ease;
   }
   .task-focus:hover { background: color-mix(in srgb, var(--accent, var(--focus)) 14%, transparent); }
+  .task-focus.is-on, .task-focus.is-on:hover { background: var(--accent, var(--focus)); color: var(--on-accent, #1b0f0b); }
   .task-del {
     appearance: none;
     width: 28px; height: 28px;
@@ -1068,6 +1076,69 @@
   html[data-look=mono] .mode-btn[aria-pressed="true"]{border-bottom-color:var(--ink);color:var(--ink)}
   html[data-look=mono] .sx-switch::after{border-radius:0}
   html[data-look=mono] .sx-switch,html[data-look=mono] .spanel,html[data-look=mono] .sx-card,html[data-look=mono] .sx-nav,html[data-look=mono] .sx-look,html[data-look=mono] .sx-modes,html[data-look=mono] .sx-mode,html[data-look=mono] .sp-close{border-radius:0}
+
+  /* Glass: frosted, see-through panels over a soft colour field. Blues and violet while you focus; the window turns sea-green on a break. No orange anywhere in this look. */
+  html[data-look=glass]{--bg:#2a5fd0;--surface:rgba(255,255,255,.08);--ink:#ffffff;--muted:rgba(255,255,255,.82);--line:rgba(255,255,255,.26);--focus:#ffffff;--break:#ffffff;--focus-dim:rgba(255,255,255,.18);--break-dim:rgba(255,255,255,.18);--seed-off:rgba(255,255,255,.3);--drawer:rgba(16,28,74,.26);--shadow:none;--drawer-edge:0 30px 80px rgba(8,20,70,.4);--on-accent:#1b47b5;--pip-focus:#3d7bea;--pip-break:#2fa58e;color-scheme:dark;
+    --glass-edge:rgba(255,255,255,.42);--glass-hi:rgba(255,255,255,.6);--glass-solid:#1f3f96;--glass-drop:rgba(8,20,70,.28);--veil:rgba(10,26,84,.08);--pill:rgba(255,255,255,.12);--pill-on:#ffffff;--pill-on-ink:#1b47b5;
+    --lens-a:rgba(255,255,255,.22);--lens-b:rgba(255,255,255,.03);--lens-shade:rgba(8,20,70,.22);--lens-drop:rgba(8,20,70,.4);
+    --glow:rgba(160,120,255,.65);--crest:rgba(150,215,255,.55);--band:rgba(140,205,255,.3);--w1a:#12266f;--w1b:#1a3596;--w2a:#4a93f5;--w2b:#2c66d8;--wall:linear-gradient(165deg,#2f6fe0 0%,#2a5cd0 45%,#1c2f8f 100%)}
+  html[data-look=glass][data-theme=dark]{--bg:#0b1020;--surface:rgba(255,255,255,.09);--ink:#f2f5fb;--muted:#b6bfd2;--line:rgba(255,255,255,.15);--focus:#6cb2ff;--break:#5fd6bd;--focus-dim:#6cb2ff26;--break-dim:#5fd6bd26;--seed-off:rgba(255,255,255,.22);--drawer:rgba(12,18,40,.3);--shadow:none;--drawer-edge:0 30px 90px rgba(0,0,0,.55);--on-accent:#06162e;--pip-focus:#6cb2ff;--pip-break:#5fd6bd;color-scheme:dark;
+    --glass-edge:rgba(255,255,255,.17);--glass-hi:rgba(255,255,255,.22);--glass-solid:#171d2e;--glass-drop:rgba(0,0,0,.32);--veil:rgba(4,8,20,.18);--pill:rgba(255,255,255,.09);--pill-on:rgba(255,255,255,.18);--pill-on-ink:#ffffff;
+    --lens-a:rgba(255,255,255,.16);--lens-b:rgba(255,255,255,.04);--lens-shade:rgba(0,0,0,.22);--lens-drop:rgba(0,0,0,.5);
+    --glow:rgba(124,92,255,.5);--crest:rgba(70,130,255,.5);--band:rgba(80,120,240,.3);--w1a:#070d26;--w1b:#0c173e;--w2a:#22489e;--w2b:#152c6a;--wall:linear-gradient(165deg,#101a3e 0%,#0b1026 55%,#141033 100%)}
+  html[data-look=glass][data-timer=break]:not([data-theme=dark]){--bg:#0f7f72;--glow:rgba(90,170,255,.45);--crest:rgba(120,230,190,.4);--band:rgba(120,230,200,.3);--w1a:#084a52;--w1b:#0b5c60;--w2a:#22a890;--w2b:#128577;--wall:linear-gradient(165deg,#1a9a84 0%,#0e6f7e 45%,#124a86 100%);--on-accent:#0d6457;--pill-on-ink:#0d6457;--drawer:rgba(4,40,48,.26);--glass-solid:#0f5d63;--veil:rgba(4,44,52,.08)}
+  html[data-look=glass][data-theme=dark][data-timer=break]{--glow:rgba(60,200,160,.42);--crest:rgba(40,170,150,.4);--band:rgba(40,150,140,.28);--w2a:#14524f;--w2b:#0f3d42}
+  html[data-look=glass]{background:radial-gradient(140% 90% at 12% 120%,var(--w1a) 0%,var(--w1b) 42%,transparent 46%),radial-gradient(120% 100% at 108% 96%,var(--w2a) 0%,var(--w2b) 40%,transparent 45%),radial-gradient(70% 55% at 18% 8%,var(--crest) 0%,transparent 62%),radial-gradient(85% 34% at 58% 44%,var(--band) 0%,transparent 70%),radial-gradient(50% 45% at 92% 6%,var(--glow) 0%,transparent 65%),var(--wall);background-attachment:fixed}
+  html[data-look=glass] body{background:transparent}
+  /* Inside the Mac app the window itself is see-through: the real desktop, blurred, is the backdrop, washed with
+     --win-tint at --win-alpha (read by syncWindowGlass and sent to the Mac shell). The painted waves are not drawn. */
+  html[data-look=glass]{--win-tint:#2456c9;--win-alpha:.38;--win-material:hud;--win-shade:dark}
+  html[data-look=glass][data-theme=dark]{--win-tint:#0a1030;--win-alpha:.46}
+  html[data-look=glass][data-timer=break]:not([data-theme=dark]){--win-tint:#0f7f72}
+  html[data-look=glass][data-theme=dark][data-timer=break]{--win-tint:#06262a}
+  html[data-look=glass][data-window=clear]{background:transparent;--veil:transparent}
+  /* the big panes: list, settings, calendar, files, reminders */
+  html[data-look=glass] :is(.drawer,.spanel,.cal,.fl,.rem-pop){background:linear-gradient(155deg,rgba(255,255,255,.1) 0%,rgba(255,255,255,.02) 38%,rgba(255,255,255,0) 100%),var(--drawer);-webkit-backdrop-filter:blur(14px) saturate(130%);backdrop-filter:blur(14px) saturate(130%);box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 0 0 1px rgba(255,255,255,.06),var(--drawer-edge)}
+  html[data-look=glass]:not([data-layout=rail]):not([data-layout=hud]) .drawer{border:1px solid var(--glass-edge);border-radius:26px}
+  html[data-look=glass] .spanel{border-color:var(--glass-edge);border-radius:26px}
+  html[data-look=glass] .hist{background:var(--glass-solid)}
+  html[data-look=glass] .drawer-backdrop{background:var(--veil)}
+  html[data-look=glass] .sx-backdrop{background:var(--veil);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  /* while the list is open the timer steps aside, so the glass shows the backdrop and not a clutter of controls.
+     The undo message and the board switch themselves to visible when they are shown, so this does not hold them back;
+     forcing them visible here would leave the unseen full-window board on top, swallowing every click. */
+  html[data-look=glass] body.drawer-open .app{visibility:hidden}
+  /* small floating controls */
+  html[data-look=glass] :is(.mode-row,.drawer-handle,.cog-btn,.pip-btn,.btn-ghost,.now-btn,.now-pick,.cal-handle,.fl-handle){background:var(--pill);-webkit-backdrop-filter:blur(10px) brightness(.9) saturate(120%);backdrop-filter:blur(10px) brightness(.9) saturate(120%);border:1px solid var(--glass-edge);box-shadow:inset 0 1px 0 var(--glass-hi),0 6px 18px var(--glass-drop)}
+  html[data-look=glass] .cog-btn{color:var(--ink)}
+  html[data-look=glass] .mode-btn[aria-pressed="true"]{background:var(--pill-on);color:var(--pill-on-ink);box-shadow:0 1px 3px var(--glass-drop)}
+  html[data-look=glass] :is(.task.is-done,.dl-row.is-ticking) .task-check{color:var(--on-accent)}
+  /* a white switch needs a coloured knob, and words set straight on the backdrop get a soft shadow so they hold up over its bright parts */
+  html[data-look=glass] .sx-switch[aria-checked=true]::after{background:var(--on-accent)}
+  html[data-look=glass] :is(.label,.mode-btn:not([aria-pressed="true"]),.now-eyebrow,.now-title,.now-btn,.now-pick,.drawer-handle){text-shadow:0 1px 6px rgba(6,16,60,.45)}
+  html[data-look=glass] .btn-primary{border-radius:999px;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 26px color-mix(in srgb,var(--accent,var(--focus)) 36%,transparent)}
+  /* the timer sits in a glass lens */
+  html[data-look=glass] .dial{width:292px;height:292px;border-radius:50%;background:radial-gradient(120% 120% at 28% 18%,var(--lens-a),var(--lens-b) 62%);-webkit-backdrop-filter:blur(8px) brightness(.92) saturate(120%);backdrop-filter:blur(8px) brightness(.92) saturate(120%);box-shadow:inset 0 1.5px 0 var(--glass-hi),inset 0 -18px 36px var(--lens-shade),0 26px 60px var(--lens-drop)}
+  html[data-look=glass] .dial svg{inset:12px;width:calc(100% - 24px);height:calc(100% - 24px)}
+  html[data-look=glass] :is(.dial-track,.dial-progress){stroke-width:2.2}
+  html[data-look=glass] .time{font-family:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-size:70px;font-weight:500;letter-spacing:-.02em}
+  @media (max-width:400px){html[data-look=glass] .dial{width:248px;height:248px}html[data-look=glass] .time{font-size:58px}}
+  /* list rows are soft cards */
+  html[data-look=glass] .task{background:var(--surface);border:1px solid var(--glass-edge);border-radius:14px;padding:11px 10px 11px 12px;margin-bottom:8px}
+  html[data-look=glass] :is(.task-add input,.dl-box){border-radius:14px}
+  html[data-look=glass] .dl-box{margin-bottom:0}   /* the panel's own spacing is enough here, and the task list gets the room */
+  html[data-look=glass] .task-add button[type=submit]{color:var(--on-accent);border-radius:14px}
+  /* deadline chips: yellow for soon, red for overdue (the app's orange is not used in this look) */
+  html[data-look=glass] .task-due.u-soon{color:#2a2100;background:#ffd60a;border-color:#ffd60a}
+  html[data-look=glass] :is(.task-due.u-overdue,.dl-bang){color:#fff;background:#d92b3a;border-color:#d92b3a}
+  html[data-look=glass] .up-head.u-soon{color:#ffd60a}
+  html[data-look=glass] .up-head.u-overdue{color:#ff9a9f}
+  /* photos behind the glass are dark, so use the dark side on top of them */
+  html[data-look=glass] body.photo-mode{--focus:#6cb2ff;--break:#5fd6bd;--on-accent:#06162e;--accent:var(--focus);--focus-dim:#6cb2ff26;--break-dim:#5fd6bd26;--glass-edge:rgba(255,255,255,.17);--glass-hi:rgba(255,255,255,.22);--glass-solid:#171d2e;--glass-drop:rgba(0,0,0,.32);--veil:rgba(4,8,20,.3);--pill:rgba(255,255,255,.09);--pill-on:rgba(255,255,255,.18);--pill-on-ink:#ffffff;--lens-a:rgba(255,255,255,.16);--lens-b:rgba(255,255,255,.04);--lens-shade:rgba(0,0,0,.22);--lens-drop:rgba(0,0,0,.5)}
+  /* the calendar's accent follows the look (no orange here), unless you picked a calendar colour yourself */
+  html[data-look=glass]:not([style*="--cal-user"]) .cal{--cal:var(--focus);--cal-dim:var(--focus-dim);--cal-on:var(--on-accent)}
+  /* for people who have "Reduce transparency" on: solid panes (the light-side break has its own line because its see-through pane is set by a stronger rule) */
+  @media (prefers-reduced-transparency:reduce){html[data-look=glass]{--drawer:#1f3f96;--surface:#3257b0;--pill:#1f3f96}html[data-look=glass][data-theme=dark]{--drawer:#171d2e;--surface:#20273a;--pill:#20273a}html[data-look=glass][data-timer=break]:not([data-theme=dark]){--drawer:#0f5d63;--surface:#127a76;--pill:#0f5d63}}
 
   /* Options that only make sense for Classic are hidden while a look is on (their saved values are kept). */
   html[data-look] [data-classic]{display:none!important}
@@ -1236,29 +1307,74 @@
   .sw-custom { width: 34px; height: 28px; border: 1px solid var(--line); border-radius: var(--r8); background: transparent; padding: 1px; cursor: pointer; }
   .sp-input { width: 100%; font-family: inherit; font-size: 13.5px; padding: 10px 12px; border-radius: var(--r10); border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
   .sp-input:focus-visible { outline: 2px solid var(--accent, var(--focus)); outline-offset: 1px; }
-  /* Deadlines: a read-only list from deadlines.json (calls, interviews, closing dates), collapsed by default. */
-  .dl-box { margin: 0 0 10px; border: 1px solid var(--line); border-radius: var(--r12); background: var(--surface); }
+  /* Deadlines: the dated things the notes keep (calls, interviews, closing dates), soonest first.
+     Tick = finished, cross = off this device's list. The list itself is never written by the app. */
+  .dl-box { --dl-head: 37px; --dl-muted: color-mix(in srgb, var(--muted) 80%, var(--ink)); margin: 0 0 10px; border: 1px solid var(--line); border-radius: var(--r12); background: var(--surface);
+    /* It never crowds the task list out: past half the panel it stops growing, and when room is short it is the box
+       that gives way (down to its heading and one row) and scrolls inside itself. */
+    flex: 0 3 auto; min-height: var(--dl-head); max-height: min(50%, 360px); overflow: hidden auto; overscroll-behavior: contain; }
+  .dl-box[open] { min-height: calc(var(--dl-head) + 36px); }
   .dl-box[hidden] { display: none; }
-  .dl-box summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 7px; padding: 9px 12px; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); border-radius: var(--r12); }
+  .dl-box summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 7px; box-sizing: border-box; min-height: var(--dl-head); padding: 9px 12px; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--dl-muted); border-radius: var(--r12); }
+  /* Where the browser can do it, the heading stays put and only the rows under it scroll. */
+  @supports selector(::details-content) {
+    .dl-box { display: flex; flex-direction: column; overflow: hidden; }
+    .dl-box > summary { flex: none; }
+    .dl-box::details-content { flex: 0 1 auto; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; }
+  }
   .dl-box summary::-webkit-details-marker { display: none; }
   .dl-box summary::after { content: ''; margin-left: auto; width: 6px; height: 6px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform .15s; }
   .dl-box[open] summary::after { transform: rotate(45deg); }
   .dl-box summary:hover { color: var(--ink); }
-  .dl-box summary:focus-visible { outline: 2px solid var(--accent, var(--focus)); outline-offset: 1px; }
+  .dl-box summary:focus-visible { outline: 2px solid var(--accent, var(--focus)); outline-offset: -2px; }
   .dl-n { font-family: "IBM Plex Mono", monospace; letter-spacing: 0; }
   .dl-bang { display: inline-flex; align-items: center; justify-content: center; width: 17px; height: 17px; border-radius: 50%; background: #c83a32; color: #fff; font-size: 11px; font-weight: 800; letter-spacing: 0; }
   .dl-bang[hidden] { display: none; }
-  .dl-list { list-style: none; margin: 0; padding: 2px 12px 10px; display: flex; flex-direction: column; gap: 6px; }
-  .dl-list li { display: flex; gap: 8px; align-items: baseline; font-size: 13px; line-height: 1.4; color: var(--ink); }
-  .dl-list .task-due { flex: 0 0 auto; }
-  .dl-title { min-width: 0; overflow-wrap: anywhere; }
+  .dl-list { list-style: none; margin: 0; padding: 2px 6px 4px 12px; }
+  :is(.dl-list, .dl-foot, .dl-cleared, .dl-clear)[hidden] { display: none; }
+  .dl-row { display: flex; align-items: flex-start; gap: 9px; padding: 4px 0; font-size: 13px; line-height: 1.45; color: var(--ink); }
+  .dl-row .task-check { width: 20px; height: 20px; margin-top: 0; }
+  .dl-main { flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; row-gap: 2px; padding-top: 1px; }
+  .dl-main .task-due { flex: 0 0 auto; }
+  .dl-title { flex: 1 1 11em; min-width: 0; overflow-wrap: anywhere; }
+  .dl-off { flex: none; appearance: none; width: 24px; height: 24px; margin: -2px 0 0; padding: 0; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: transparent; color: var(--dl-muted); cursor: pointer; transition: background .12s ease, color .12s ease; }
+  .dl-off svg { width: 11px; height: 11px; }
+  .dl-off:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 14%, transparent); }
+  /* More than a week past: still listed, but it stops shouting. */
+  .dl-row.is-old .dl-title, .dl-box .task-due:is(.u-old, .u-far) { color: var(--dl-muted); }
+  /* The short pause after a tick, when clicking it again takes it back, and the row folding away afterwards. */
+  .dl-row.is-ticking .task-check { background: var(--break); border-color: var(--break); color: #fff; }
+  .dl-row.is-ticking .dl-title { color: var(--dl-muted); text-decoration: line-through; }
+  .dl-row.is-leaving { overflow: hidden; padding-top: 0; padding-bottom: 0; opacity: 0; pointer-events: none; transition: height .18s ease, padding .18s ease, opacity .12s ease; }
+  .dl-clear { margin: 0; padding: 0 12px 8px; font-size: 13px; color: var(--dl-muted); }
+  .dl-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; padding: 0 12px 8px; }
+  .dl-link { appearance: none; font: inherit; font-size: 12px; font-weight: 600; color: var(--dl-muted); background: none; border: 0; border-radius: 4px; padding: 3px 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  .dl-link:hover { color: var(--ink); text-decoration-color: currentColor; }
+  .dl-link.dl-end { margin-left: auto; }
+  .dl-link[aria-expanded]::after { content: ''; display: inline-block; width: 5px; height: 5px; margin: 0 2px 2px 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); transition: transform .15s; }
+  .dl-link[aria-expanded=true]::after { transform: rotate(-135deg); margin-bottom: -1px; }
+  :is(.dl-link, .dl-off, .dl-tick):focus-visible { outline: 2px solid var(--accent, var(--focus)); outline-offset: 2px; }
+  .dl-cleared { list-style: none; margin: 0 12px; padding: 6px 0 9px; border-top: 1px solid var(--line); }
+  .dl-was { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; padding: 3px 0; font-size: 12.5px; line-height: 1.45; color: var(--dl-muted); }
+  .dl-state { flex: none; font-weight: 600; }
+  .dl-was .dl-title { flex: 1 1 9em; }
+  .dl-was.is-done .dl-title { text-decoration: line-through; }
+  .dl-note { padding: 5px 0 0; font-size: 11.5px; line-height: 1.45; color: var(--dl-muted); }
+  @media (hover: none) {
+    .dl-row { padding: 9px 0; }
+    .dl-row .task-check, .dl-off { position: relative; }
+    .dl-row .task-check::before { content: ''; position: absolute; inset: -12px; }
+    .dl-off::before { content: ''; position: absolute; inset: -10px; }
+    .dl-link { padding: 11px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .dl-row.is-leaving, .dl-off, .dl-link[aria-expanded]::after { transition: none; } }
   .drawer-tabs { display: flex; gap: 6px; margin: 0 0 12px; padding: 4px; border: 1px solid var(--line); border-radius: var(--r12); background: var(--surface); }
   .dtab { flex: 1; appearance: none; font-family: inherit; font-size: 13.5px; font-weight: 700; padding: 9px 10px; border-radius: var(--r9); border: none; background: transparent; color: var(--muted); cursor: pointer; }
   .dtab.is-on { background: var(--accent, var(--focus)); color: var(--on-accent, #fff9f5); }
   .dtab-n { font-family: "IBM Plex Mono", monospace; font-weight: 600; opacity: .85; margin-left: 2px; }
   .task-later { appearance: none; font-family: inherit; font-size: 11.5px; font-weight: 600; padding: 6px 9px; border-radius: var(--r8); border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }
   .task-later:hover { color: var(--ink); border-color: var(--muted); }
-  /* Optional dates: chip on a task, the add/edit date row, and the Upcoming tab's groups. */
+  /* Optional dates: chip on a task, the add/edit date row, and the date groups in Later. */
   .task-add .add-date { display: flex; align-items: center; justify-content: center; }
   .task-add .add-date.on { color: var(--accent, var(--focus)); border-color: var(--accent, var(--focus)); }
   .task-when { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin: 8px 0 0; }
@@ -1277,6 +1393,12 @@
   .task-dateb { padding: 5px 8px; display: inline-flex; align-items: center; }
   .up-head { list-style: none; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding: 14px 2px 4px; border-bottom: 1px solid var(--line); }
   .up-head:first-child { padding-top: 2px; }
+  /* Later's date groups sit inside a short list: tighter headings there. */
+  .task-list .up-head { padding: 8px 2px 3px; }
+  .task-list .up-head:first-child { padding-top: 0; }
+  .dtab:focus-visible { outline: 2px solid var(--accent, var(--focus)); outline-offset: 2px; }
+  .add-note { margin: -4px 2px 10px; font-size: 12.5px; color: color-mix(in srgb, var(--muted) 80%, var(--ink)); }
+  .add-note[hidden] { display: none; }
   .up-head.u-overdue { color: #c83a32; }
   .up-head.u-soon { color: #e07a1f; }
   .task.is-done .task-later { display: none; }
@@ -1520,9 +1642,9 @@
     <span>Float on top</span>
   </button>
   <style>
-.undo-toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);z-index:60;display:flex;align-items:center;gap:14px;padding:9px 10px 9px 16px;border:1px solid var(--line);border-radius:var(--r999);background:rgba(20,18,16,.92);color:var(--ink);font-size:12.5px;opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
+.undo-toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);z-index:60;display:flex;align-items:center;gap:14px;padding:9px 10px 9px 16px;border:1px solid var(--line);border-radius:var(--r999);background:rgba(20,18,16,.92);color:#f4f1ea;font-size:12.5px;opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
 .undo-toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
-.undo-toast button{font:inherit;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:11.5px;color:var(--focus);background:none;border:0;cursor:pointer;padding:4px 8px;border-radius:var(--r999)}
+.undo-toast button{font:inherit;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:11.5px;color:color-mix(in srgb,var(--focus) 25%,#fff);background:none;border:0;cursor:pointer;padding:4px 8px;border-radius:var(--r999)}
 .undo-toast button:hover{background:rgba(255,255,255,.08)}
 </style>
 <style>
@@ -1606,15 +1728,42 @@ body.timer-running .lod{opacity:0;pointer-events:none}
       <h2>Today</h2>
       <div class="drawer-date" id="drawerDate"></div>
     </div>
+    <div class="learn" id="learn" role="group" aria-label="Learning">
+      <button type="button" class="learn-go" id="learnGo"><span class="lg-check"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span id="learnGoTxt">Learn<span class="lg-long"> 25 min</span></span></button><button type="button" class="learn-tog" id="learnTog" aria-expanded="false" aria-controls="learnBody" aria-label="Learning links and practice" title="Links and practice"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="learn-body" id="learnBody">
+        <div class="learn-h">Learning</div>
+        <p class="learn-sub">25 minutes a day. A finished focus session counts.</p>
+        <p class="learn-next" id="learnNext"></p>
+        <div class="learn-acts">
+          <button type="button" class="learn-start" id="learnStart">Start 25 minutes</button>
+          <button type="button" class="learn-did" id="learnDone">I&rsquo;ve done my 25 minutes</button>
+        </div>
+    <div class="learn-links">
+          <a href="https://www.freecodecamp.org/learn/" target="_blank" rel="noopener noreferrer">HTML &amp; CSS</a>
+          <a href="https://academy.hubspot.com/courses/email-marketing-certification-en" target="_blank" rel="noopener noreferrer">Email Marketing</a>
+          <a href="https://academy.hubspot.com/lessons/setting-up-your-crm" target="_blank" rel="noopener noreferrer">CRM Practice</a>
+          <a href="https://academy.klaviyo.com/en-us/courses/getting-started-with-flows" target="_blank" rel="noopener noreferrer">Klaviyo Flows</a>
+          <a href="https://www.figma.com/make/R5SGddQnVzm5hvXXLsXvsh/Personal-Portfolio-Website?p=f&amp;t=BlozdoClLEge4Kpr-0&amp;preview-route=%2F%23about" target="_blank" rel="noopener noreferrer">Portfolio</a>
+        </div>
+    <details class="learn-pb" id="learnPb">
+          <summary>Practise &amp; build</summary>
+          <details class="learn-task" id="learnTask">
+            <summary><span>Build and test a 3-email welcome flow in Klaviyo.</span><em id="learnCount">0/5</em></summary>
+            <div class="learn-steps" id="learnSteps"><label><input type="checkbox" data-i="0"><span>Complete the introductory flows lesson.</span></label><label><input type="checkbox" data-i="1"><span>Create three emails for a personal concept brand.</span></label><label><input type="checkbox" data-i="2"><span>Set up the subscription trigger and delays.</span></label><label><input type="checkbox" data-i="3"><span>Test with my own email address.</span></label><label><input type="checkbox" data-i="4"><span>Save screenshots and test results for my <a class="learn-inl" href="https://www.figma.com/make/R5SGddQnVzm5hvXXLsXvsh/Personal-Portfolio-Website?p=f&amp;t=BlozdoClLEge4Kpr-0&amp;preview-route=%2F%23about" target="_blank" rel="noopener noreferrer">portfolio</a>.</span></label></div>
+          </details>
+        </details>
+      </div>
+      <span class="sr-only" id="learnLive" aria-live="polite"></span>
+    </div>
     <button class="drawer-close" id="drawerClose" type="button" aria-label="Close task list">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
   </div>
-  <details class="dl-box" id="dlBox" hidden><summary><span>Deadlines</span><span class="dl-n" id="dlN"></span><span class="dl-bang" id="dlBang" hidden>!</span></summary><ul class="dl-list" id="dlList"></ul></details>
+  <details class="dl-box" id="dlBox" hidden><summary><span>Deadlines</span><span class="dl-n" id="dlN"></span><span class="dl-bang" id="dlBang" hidden>!</span></summary><ul class="dl-list" id="dlList"></ul><p class="dl-clear" id="dlClear" hidden>All clear.</p><div class="dl-foot" id="dlFoot" hidden></div><ul class="dl-cleared" id="dlCleared" hidden></ul></details>
+  <span class="sr-only" id="dlLive" aria-live="polite"></span>
   <div class="drawer-tabs" role="tablist" aria-label="Task list">
-    <button type="button" class="dtab is-on" role="tab" id="tabToday" aria-selected="true">Today <span class="dtab-n" id="tabTodayN"></span></button>
-    <button type="button" class="dtab" role="tab" id="tabLater" aria-selected="false">Later <span class="dtab-n" id="tabLaterN"></span></button>
-    <button type="button" class="dtab" role="tab" id="tabUp" aria-selected="false">Upcoming <span class="dtab-n" id="tabUpN"></span></button>
+    <button type="button" class="dtab is-on" role="tab" id="tabToday" aria-selected="true" aria-controls="taskList" tabindex="0">Today <span class="dtab-n" id="tabTodayN"></span></button>
+    <button type="button" class="dtab" role="tab" id="tabLater" aria-selected="false" aria-controls="taskList" tabindex="-1">Later <span class="dtab-n" id="tabLaterN"></span></button>
   </div>
   <form class="task-add" id="taskForm" autocomplete="off">
     <label class="sr-only" for="taskInput">New task</label>
@@ -1628,6 +1777,7 @@ body.timer-running .lod{opacity:0;pointer-events:none}
     <input type="time" id="addDueTime" aria-label="Time (optional)">
     <button type="button" class="when-clear" id="addDueClear">No date</button>
   </div>
+  <p class="add-note" id="addNote" aria-live="polite" hidden></p>
   <details class="daily" id="dailyBox" open hidden><summary>Every day <span id="dailyN"></span></summary></details>
   <ul class="task-list" id="taskList"></ul>
   <p class="task-empty" id="taskEmpty">Nothing on today&rsquo;s list yet. Add the few things that would make today a good one.</p>
@@ -1683,7 +1833,8 @@ body.timer-running .lod{opacity:0;pointer-events:none}
         <div class="sx-row"><div class="sx-txt"><span>Content calendar</span><small>Hidden keeps everything, still synced</small></div><span class="sx-ctl" id="optShowCal"></span></div>
         <div class="sx-row"><div class="sx-txt"><span>Files</span><small>Hidden keeps everything, still synced</small></div><span class="sx-ctl" id="optShowFiles"></span></div>
         <div class="sx-row"><div class="sx-txt"><span>Motivation board</span><small>The quote button at the bottom left</small></div><span class="sx-ctl" id="optShowBoard"></span></div>
-        <div class="sx-row"><div class="sx-txt"><span>Learning</span><small>The small Learning button at the top left</small></div><span class="sx-ctl" id="optShowLearn"></span></div>
+        <div class="sx-row"><div class="sx-txt"><span>Learning</span><small>The Learning button at the top of the task list</small></div><span class="sx-ctl" id="optShowLearn"></span></div>
+        <div class="sx-row"><div class="sx-txt"><span>Deadlines</span><small id="dlOptNote">The dates box at the top of the list</small></div><span class="sx-ctl" id="optShowDeadlines"></span></div>
       </div>
       <div class="sx-label"><label for="musicUrl">Focus music link</label></div>
       <div class="sx-card sx-pad">
@@ -1829,9 +1980,10 @@ body.timer-running .lod{opacity:0;pointer-events:none}
       <ul class="sp-featlist">
         <li><b>Timer:</b> focus, short and long breaks, sessions per set, all adjustable</li>
         <li><b>Floating mini timer:</b> a small always-on-top window (Chrome or Edge)</li>
-        <li><b>Today, Later and Upcoming:</b> task lists, with counts on the tabs</li>
-        <li><b>Dates:</b> give any task an optional date and time; the Upcoming tab lists them soonest first (red overdue, orange today or tomorrow), and a dated task in Later moves into Today on its day</li>
-        <li><b>Deadlines:</b> a read-only list above the tabs (calls, interviews, closing dates) kept by my workspace, collapsed until you open it; a red ! means one is overdue or within 2 days</li>
+        <li><b>Learning:</b> the Learn button at the top of the task list sets up a 25-minute session on the next step of your practice project; finishing the session marks today&rsquo;s learning done, and the arrow beside it opens your links and steps</li>
+        <li><b>Today and Later:</b> two task lists, with counts on the tabs. Today is the list for the day; Later holds everything else</li>
+        <li><b>Dates:</b> give any task an optional date and time; a task dated in the future waits in Later under Tomorrow, Next 7 days or Later on, soonest first, and moves into Today by itself on its day (red when overdue, orange today or tomorrow)</li>
+        <li><b>Deadlines:</b> a list above the tabs (calls, interviews, closing dates) kept by my workspace, soonest first; a red ! means one is due within 2 days, overdue, or flagged urgent. Tick one when it is finished: it lands in your done list, which is how the workspace learns. The cross takes it off this device's list only. Anything more than a week past goes grey and stops lighting the !. If the box is too long for the window it scrolls inside itself, so the task list keeps its room. Undo, or "Finished and taken off" at the bottom of the box, puts things back; Settings can switch the whole box off</li>
         <li><b>Star:</b> pins a task to the top of its list</li>
         <li><b>Reorder:</b> drag the dots, or use the up and down arrow keys</li>
         <li><b>Shortcuts:</b> hover a task, then T = top, B = bottom, L = later or today, S = star</li>
@@ -1845,7 +1997,7 @@ body.timer-running .lod{opacity:0;pointer-events:none}
         <li><b>Photo slideshow:</b> backgrounds with timing, fade and darkness controls</li>
         <li><b>Settings window:</b> Cmd + comma opens it; General, Timer, Tasks, Appearance, Sync and About</li>
         <li><b>Looks:</b> five complete appearances (Studio, Tomato, Kitchen timer, Garden, Mono) with Light, Dark or Match Mac, plus Classic with all its old options</li>
-        <li><b>Today window:</b> the Today button (top right) opens your tasks in a window; things you do every day sit at the top</li>
+        <li><b>Today window:</b> Ketchup opens on your tasks for today, and comes back to them when you leave a task or a focus session ends; the Today button (top right) brings them up from the timer; things you do every day sit at the top</li>
         <li><b>Sync:</b> tasks, calendar, board and files stay the same on every computer via a private GitHub repo</li>
         <li><b>Phone page:</b> quick add for today&rsquo;s tasks from your iPhone; the look you pick follows you between Mac, PC and phone</li>
         <li><b>Updates:</b> checks for a new version when it opens, one click to update</li>
@@ -1918,94 +2070,101 @@ body.timer-running .lod{opacity:0;pointer-events:none}
   <div class="cal-view-bar"><span id="calViewName"></span><button class="cal-act" id="calViewClose" type="button" style="color:#f6f2e8">Close</button></div>
   <div class="cal-view-body" id="calViewBody"></div>
 </div>
-<div class="learn" id="learn" aria-label="Learning shortcuts">
-  <button type="button" class="learn-tog" id="learnTog" aria-expanded="false" aria-controls="learnBody">Learning<i class="learn-dot" id="learnDot" hidden></i></button>
-  <div class="learn-body" id="learnBody">
-    <div class="learn-h">Learning</div>
-    <div class="learn-links">
-      <a href="https://www.freecodecamp.org/learn/" target="_blank" rel="noopener noreferrer">HTML &amp; CSS</a>
-      <a href="https://academy.hubspot.com/courses/email-marketing-certification-en" target="_blank" rel="noopener noreferrer">Email Marketing</a>
-      <a href="https://academy.hubspot.com/lessons/setting-up-your-crm" target="_blank" rel="noopener noreferrer">CRM Practice</a>
-      <a href="https://academy.klaviyo.com/en-us/courses/getting-started-with-flows" target="_blank" rel="noopener noreferrer">Klaviyo Flows</a>
-      <a href="https://www.figma.com/make/R5SGddQnVzm5hvXXLsXvsh/Personal-Portfolio-Website?p=f&amp;t=BlozdoClLEge4Kpr-0&amp;preview-route=%2F%23about" target="_blank" rel="noopener noreferrer">Portfolio</a>
-    </div>
-    <div class="learn-note" id="learnNote">
-      <span>Make time for 25 minutes of learning today.</span>
-      <button type="button" id="learnDone">Done today &#10003;</button>
-    </div>
-    <details class="learn-pb" id="learnPb">
-      <summary>Practise &amp; build</summary>
-      <details class="learn-task" id="learnTask">
-        <summary><span>Build and test a 3-email welcome flow in Klaviyo.</span><em id="learnCount">0/5</em></summary>
-        <div class="learn-steps" id="learnSteps"><label><input type="checkbox" data-i="0"><span>Complete the introductory flows lesson.</span></label><label><input type="checkbox" data-i="1"><span>Create three emails for a personal concept brand.</span></label><label><input type="checkbox" data-i="2"><span>Set up the subscription trigger and delays.</span></label><label><input type="checkbox" data-i="3"><span>Test with my own email address.</span></label><label><input type="checkbox" data-i="4"><span>Save screenshots and test results for my <a class="learn-inl" href="https://www.figma.com/make/R5SGddQnVzm5hvXXLsXvsh/Personal-Portfolio-Website?p=f&amp;t=BlozdoClLEge4Kpr-0&amp;preview-route=%2F%23about" target="_blank" rel="noopener noreferrer">portfolio</a>.</span></label></div>
-      </details>
-    </details>
-  </div>
-</div>
 <style>
-.learn{position:fixed;left:14px;top:74px;z-index:14;width:230px;font:500 11px/1.35 system-ui,-apple-system,sans-serif;color:inherit}
-.learn-h{font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.5;margin:0 0 5px 1px}
-.learn-links{display:flex;flex-wrap:wrap;gap:5px}
-.learn-links a{font-size:10.5px;font-weight:600;color:inherit;text-decoration:none;padding:4px 9px;border-radius:var(--r999);border:1px solid rgba(128,128,128,.35);background:rgba(255,255,255,.08);opacity:.62;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:opacity .15s,border-color .15s;white-space:nowrap}
-.learn-links a:hover,.learn-links a:focus-visible{opacity:1;border-color:var(--accent,var(--focus,#ff6b4a))}
-.learn-note{margin-top:8px;display:flex;flex-direction:column;align-items:flex-start;gap:5px;opacity:.7}
-.learn-note[hidden]{display:none}
-.learn-note button{font:600 10px/1 system-ui,sans-serif;color:inherit;background:transparent;border:1px solid rgba(128,128,128,.35);border-radius:var(--r999);padding:4px 9px;cursor:pointer;opacity:.85}
-.learn-note button:hover,.learn-note button:focus-visible{opacity:1;border-color:var(--accent,var(--focus,#ff6b4a))}
-.learn-pb{margin-top:9px}
-.learn-pb>summary,.learn-task>summary{cursor:pointer;list-style:none;opacity:.7}
+/* Learning: a button in the heading of the task list, where the eye lands when the app opens. Filled until today's
+   25 minutes are done, then a quiet outline with a tick. The arrow opens the links and the practice steps. */
+.drawer-head{position:relative}
+.learn{margin-left:auto;display:inline-flex;align-items:stretch;flex:none;font:500 12px/1.35 system-ui,-apple-system,sans-serif;color:inherit}
+.learn-go,.learn-tog{appearance:none;font:700 13px/1 system-ui,-apple-system,sans-serif;min-height:34px;border:1px solid transparent;background:var(--accent,var(--focus));color:var(--on-accent,#fff9f5);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.learn-go{padding:0 10px 0 14px;border-radius:var(--r999) 0 0 var(--r999)}
+.learn-tog{padding:0 11px 0 8px;border-radius:0 var(--r999) var(--r999) 0;border-left-color:color-mix(in srgb,var(--on-accent,#fff) 30%,transparent)}
+.learn-go:hover,.learn-tog:hover{filter:brightness(1.08)}
+.learn-go:focus-visible,.learn-tog:focus-visible{outline:2px solid var(--accent,var(--focus));outline-offset:2px;position:relative;z-index:1}
+.lg-check{display:none}
+.learn.is-done .lg-check{display:inline-flex}
+.learn.is-done :is(.learn-go,.learn-tog){background:transparent;border-color:var(--line);color:color-mix(in srgb,var(--muted) 80%,var(--ink))}
+.learn.is-done .learn-tog{border-left-color:transparent;margin-left:-1px}
+.learn.is-done :is(.learn-go,.learn-tog):hover{filter:none;color:var(--ink)}
+.learn-tog svg{transition:transform .15s}
+.learn.is-open .learn-tog svg{transform:rotate(180deg)}
+.learn-body{display:none;position:absolute;z-index:6;top:calc(100% + 6px);right:0;width:min(300px,100%);box-sizing:border-box;max-height:min(430px,calc(100vh - 150px));overflow-y:auto;overscroll-behavior:contain;padding:14px;border-radius:var(--r12);border:1px solid var(--line,rgba(128,128,128,.3));background:var(--drawer,rgba(18,16,14,.95));color:var(--ink,inherit);box-shadow:0 12px 30px rgba(0,0,0,.28)}
+.learn.is-open .learn-body{display:block}
+html[data-look] .learn-body{background:color-mix(in srgb,var(--drawer) 86%,var(--bg,#000))}
+html[data-look=glass] .learn-body{background:color-mix(in srgb,var(--win-tint,#0a1030) 82%,#05081c);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+body.photo-mode .learn-body{background:rgba(18,16,14,.94);color:#f6f2e8}
+.learn-h{font-size:15px;font-weight:700;margin:0 0 2px}
+.learn-sub,.learn-next{margin:0;font-size:12.5px;color:color-mix(in srgb,var(--muted) 80%,var(--ink))}
+.learn-next{margin-top:8px;color:inherit;font-weight:600}
+.learn-next:empty{display:none}
+.learn-acts{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin:10px 0 12px}
+.learn-start{appearance:none;font:700 13px/1 system-ui,-apple-system,sans-serif;padding:10px 12px;border-radius:var(--r9);border:none;background:var(--accent,var(--focus));color:var(--on-accent,#fff9f5);cursor:pointer}
+.learn-did{appearance:none;font:600 12px/1 system-ui,-apple-system,sans-serif;padding:8px 12px;border-radius:var(--r9);border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}
+.learn-start:hover{filter:brightness(1.08)}
+.learn-did:hover{border-color:var(--muted)}
+:is(.learn-start,.learn-did):focus-visible{outline:2px solid var(--accent,var(--focus));outline-offset:2px}
+.learn-links{display:flex;flex-wrap:wrap;gap:6px}
+.learn-links a{font-size:12px;font-weight:600;color:inherit;text-decoration:none;padding:5px 10px;border-radius:var(--r999);border:1px solid var(--line,rgba(128,128,128,.35));white-space:nowrap}
+.learn-links a:hover,.learn-links a:focus-visible{border-color:var(--accent,var(--focus))}
+.learn-pb{margin-top:12px}
+.learn-pb>summary,.learn-task>summary{cursor:pointer;list-style:none}
 .learn-pb>summary::-webkit-details-marker,.learn-task>summary::-webkit-details-marker{display:none}
-.learn-pb>summary{font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.learn-pb>summary{font-size:12px;font-weight:700;color:color-mix(in srgb,var(--muted) 80%,var(--ink))}
 .learn-pb>summary::before,.learn-task>summary::before{content:"\25B8";display:inline-block;margin-right:5px;transition:transform .15s}
 .learn-pb[open]>summary::before,.learn-task[open]>summary::before{transform:rotate(90deg)}
-.learn-pb>summary:hover,.learn-task>summary:hover{opacity:1}
 .learn-task{margin-top:6px}
-.learn-task>summary{display:flex;gap:6px;align-items:baseline;font-size:11px;line-height:1.35}
-.learn-task>summary em{font-style:normal;opacity:.6;font-size:10px;white-space:nowrap;margin-left:auto}
-.learn-steps{margin:6px 0 0 12px;max-height:90px;overflow-y:auto;display:flex;flex-direction:column;gap:5px}
-.learn-steps label{display:flex;gap:7px;align-items:flex-start;font-size:10.5px;line-height:1.35;opacity:.8;cursor:pointer}
+.learn-task>summary{display:flex;gap:6px;align-items:baseline;font-size:12.5px;line-height:1.35}
+.learn-task>summary em{font-style:normal;font-size:11.5px;white-space:nowrap;margin-left:auto;color:color-mix(in srgb,var(--muted) 80%,var(--ink))}
+.learn-steps{margin:8px 0 0 12px;display:flex;flex-direction:column;gap:7px}
+.learn-steps label{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.35;cursor:pointer}
 .learn-inl{color:inherit;text-decoration:underline;text-underline-offset:2px}
-.learn-steps input{margin:2px 0 0;flex:none;accent-color:var(--accent,var(--focus,#ff6b4a))}
-.learn-steps input:checked+span{opacity:.55;text-decoration:line-through}
-/* Learning sits behind one small button (with a dot until today's 25 minutes are done); the full section opens on click. */
-.learn{width:auto}
-.learn-tog{display:inline-flex;align-items:center;gap:6px;font:600 11px/1 system-ui,sans-serif;color:inherit;padding:7px 11px;border-radius:var(--r999);border:1px solid var(--line,rgba(128,128,128,.35));background:var(--surface,rgba(255,255,255,.10));opacity:.8;cursor:pointer}
-.learn-tog:hover,.learn-tog:focus-visible,.learn.is-open .learn-tog{opacity:1}
-.learn-tog:focus-visible{outline:2px solid var(--accent,var(--focus,#ff6b4a));outline-offset:2px}
-.learn-dot{width:6px;height:6px;border-radius:50%;background:var(--accent,var(--focus,#ff6b4a));display:inline-block}
-.learn-dot[hidden]{display:none}
-.learn-body{display:none;position:absolute;top:34px;left:0;width:min(260px,calc(100vw - 24px));padding:12px;border-radius:var(--r12);border:1px solid var(--line,rgba(128,128,128,.3));background:var(--drawer,rgba(18,16,14,.95));color:var(--ink,inherit);box-shadow:0 12px 30px rgba(0,0,0,.28)}
-body.photo-mode .learn-body{background:rgba(18,16,14,.92);color:#f6f2e8;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.learn.is-open .learn-body{display:block}
-.learn-h{display:none}
+.learn-steps input{margin:2px 0 0;flex:none;accent-color:var(--accent,var(--focus))}
+.learn-steps input:checked+span{opacity:.6;text-decoration:line-through}
 html[data-showlearn=off] .learn{display:none!important}
-@media (max-width:900px){ .learn{top:118px;left:12px} }
+@media (max-width:520px){ .lg-long{display:none} .learn-go{padding-left:12px} }
+html[data-layout=rail] .lg-long{display:none}
+@media (prefers-reduced-motion:reduce){ .learn-tog svg,.learn-pb>summary::before,.learn-task>summary::before{transition:none} }
 </style>
 <script>
 (function () {
   var box = document.getElementById('learn'); if (!box) return;
-  var tog = document.getElementById('learnTog'), note = document.getElementById('learnNote'), dot = document.getElementById('learnDot');
+  var go = document.getElementById('learnGo'), goTxt = document.getElementById('learnGoTxt'), tog = document.getElementById('learnTog');
+  var startBtn = document.getElementById('learnStart'), doneBtn = document.getElementById('learnDone'), next = document.getElementById('learnNext'), live = document.getElementById('learnLive');
+  var wasPending = null;
+  function api() { return window.__learnApi; }
+  function setOpen(o) { box.classList.toggle('is-open', o); tog.setAttribute('aria-expanded', o ? 'true' : 'false'); }
   function refresh() {
-    var pending = cfgLearnPending();
-    note.hidden = !pending; dot.hidden = !pending;
+    var a = api(), pending = a ? a.pending() : true, step = a && a.nextStep ? a.nextStep() : null;
+    box.classList.toggle('is-done', !pending);
+    goTxt.innerHTML = pending ? 'Learn<span class="lg-long"> 25 min</span>' : '<span class="lg-long">Learning </span>done';
+    go.title = pending ? 'Set up a 25-minute learning session' : 'Today\u2019s learning is done';
+    startBtn.textContent = pending ? 'Start 25 minutes' : 'Start another 25 minutes';
+    doneBtn.textContent = pending ? 'I\u2019ve done my 25 minutes' : 'Done today. Undo';
+    next.textContent = step ? 'Next: ' + step.text : '';
+    if (wasPending === true && !pending) live.textContent = 'Learning done for today'; else if (pending) live.textContent = '';
+    wasPending = pending;
   }
-  function cfgLearnPending() { return window.__learnApi ? window.__learnApi.pending() : true; }
+  function start() { setOpen(false); if (api() && api().start) api().start(); }
   box.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a');
-    if (a) { e.preventDefault(); if (window.__learnApi) window.__learnApi.open(a.href); else window.open(a.href, '_blank', 'noopener'); }
+    if (a) { e.preventDefault(); if (api()) api().open(a.href); else window.open(a.href, '_blank', 'noopener'); }
   });
-  tog.addEventListener('click', function (e) { e.stopPropagation(); var o = box.classList.toggle('is-open'); tog.setAttribute('aria-expanded', o ? 'true' : 'false'); });
-  document.addEventListener('click', function (e) { if (!box.contains(e.target)) { box.classList.remove('is-open'); tog.setAttribute('aria-expanded', 'false'); } });
+  // Not done yet: one click sets up the session. Done: the button just opens the panel (links, steps, another round).
+  go.addEventListener('click', function (e) { e.stopPropagation(); if (api() && !api().pending()) setOpen(!box.classList.contains('is-open')); else start(); });
+  tog.addEventListener('click', function (e) { e.stopPropagation(); setOpen(!box.classList.contains('is-open')); });
+  startBtn.addEventListener('click', start);
+  document.addEventListener('click', function (e) { if (!box.contains(e.target)) setOpen(false); });
+  box.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('is-open')) { e.stopPropagation(); setOpen(false); tog.focus(); } });
   var boxes = box.querySelectorAll('#learnSteps input'), cnt = document.getElementById('learnCount');
   function paintSteps() {
-    var st = window.__learnApi ? window.__learnApi.steps() : [], n = 0;
+    var st = api() ? api().steps() : [], n = 0;
     boxes.forEach(function (b) { var on = !!st[+b.dataset.i]; b.checked = on; if (on) n++; });
     cnt.textContent = n + '/5';
   }
-  boxes.forEach(function (b) { b.addEventListener('change', function () { if (window.__learnApi) window.__learnApi.setStep(+b.dataset.i, b.checked); paintSteps(); }); });
+  boxes.forEach(function (b) { b.addEventListener('change', function () { if (api()) api().setStep(+b.dataset.i, b.checked); paintSteps(); refresh(); }); });
   window.__learnPaint = paintSteps;
-  document.getElementById('learnDone').addEventListener('click', function () { if (window.__learnApi) window.__learnApi.done(); refresh(); });
+  doneBtn.addEventListener('click', function () { var a = api(); if (!a) return; if (a.pending()) a.done(); else a.undo(); refresh(); });
   window.__learnRefresh = refresh;
+  window.__learnClose = function () { setOpen(false); };
   setInterval(refresh, 60000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) refresh(); });
 })();
@@ -2062,7 +2221,7 @@ html[data-showlearn=off] .learn{display:none!important}
 
 <script>
 (function () {
-  var APP_VERSION = 95;
+  var APP_VERSION = 96;
   var UPDATE_BASE = 'https://raw.githubusercontent.com/jay1zzzo/tomato-timer/main';
   var DEFAULTS = { focus: 25, short: 5, long: 15, rounds: 4 };
 
@@ -2149,7 +2308,7 @@ html[data-showlearn=off] .learn{display:none!important}
   function defaultImages() {
     return VISION_IMAGES.map(function (src, i) { return { id: 'b' + (i + 1), src: src, idb: false, on: true, blur: 0 }; });
   }
-  var cfg = { interval: 9, fade: 1.8, dark: 100, focus: '', brk: '', cal: '', now: '', nowSize: 'm', nowFont: 'default', nowLines: '5', nowStyle: 'box', uiStyle: 'round', skin: 'tomato', layout: 'centred', backdrop: 'photos', focusClean: 'on', panels: 'drawer', showCal: 'off', showFiles: 'off', showBoard: 'on', showLearn: 'on', mode: '', look: '', density: 'comfortable', text: 'standard', font: 'plex', pipTask: 'on', remPill: 'off', remGone: '', lookAt: '', lookRev: '', lookDirty: '', bgPause: 'off', autoFloat: 'on', startup: 'off', lineDay: 'on', learnDone: '', learnSteps: '', musicUrl: 'https://open.spotify.com/playlist/2sZYutAwhMODqCaS0mYj4Z', lenStyle: 'line', btnStyle: 'quiet', btnSize: 'm', timeFont: 'mono', timeSize: 'm', timeWeight: 'r', images: defaultImages() };
+  var cfg = { interval: 9, fade: 1.8, dark: 100, focus: '', brk: '', cal: '', now: '', nowSize: 'm', nowFont: 'default', nowLines: '5', nowStyle: 'box', uiStyle: 'round', skin: 'tomato', layout: 'centred', backdrop: 'photos', focusClean: 'on', panels: 'drawer', showCal: 'off', showFiles: 'off', showBoard: 'on', showLearn: 'on', showDeadlines: 'on', mode: '', look: '', density: 'comfortable', text: 'standard', font: 'plex', pipTask: 'on', remPill: 'off', remGone: '', lookAt: '', lookRev: '', lookDirty: '', bgPause: 'off', autoFloat: 'on', startup: 'off', lineDay: 'on', learnDone: '', learnSteps: '', musicUrl: 'https://open.spotify.com/playlist/2sZYutAwhMODqCaS0mYj4Z', lenStyle: 'line', btnStyle: 'quiet', btnSize: 'm', timeFont: 'mono', timeSize: 'm', timeWeight: 'r', images: defaultImages() };
   var photoURLs = {};   // id -> object URL for photos you added
   var bgLayers = [];    // [{id, el}]
   var bgIndex = 0;
@@ -2169,7 +2328,7 @@ html[data-showlearn=off] .learn{display:none!important}
         if (typeof raw.brk === 'string') cfg.brk = raw.brk;
         if (typeof raw.cal === 'string') cfg.cal = raw.cal;
         if (typeof raw.now === 'string') cfg.now = raw.now;
-        ['nowSize', 'nowFont', 'nowLines', 'nowStyle', 'uiStyle', 'skin', 'layout', 'backdrop', 'focusClean', 'panels', 'showCal', 'showFiles', 'showBoard', 'showLearn', 'mode', 'look', 'lookAt', 'lookRev', 'lookDirty', 'remGone', 'density', 'text', 'font', 'pipTask', 'remPill', 'bgPause', 'autoFloat', 'startup', 'lineDay', 'learnDone', 'learnSteps', 'musicUrl', 'lenStyle', 'btnStyle', 'btnSize', 'timeFont', 'timeSize', 'timeWeight'].forEach(function (k) { if (typeof raw[k] === 'string') cfg[k] = raw[k]; });
+        ['nowSize', 'nowFont', 'nowLines', 'nowStyle', 'uiStyle', 'skin', 'layout', 'backdrop', 'focusClean', 'panels', 'showCal', 'showFiles', 'showBoard', 'showLearn', 'showDeadlines', 'mode', 'look', 'lookAt', 'lookRev', 'lookDirty', 'remGone', 'density', 'text', 'font', 'pipTask', 'remPill', 'bgPause', 'autoFloat', 'startup', 'lineDay', 'learnDone', 'learnSteps', 'musicUrl', 'lenStyle', 'btnStyle', 'btnSize', 'timeFont', 'timeSize', 'timeWeight'].forEach(function (k) { if (typeof raw[k] === 'string') cfg[k] = raw[k]; });
         if (Array.isArray(raw.images)) {
           cfg.images = raw.images.filter(function (m) { return m && m.id && (m.idb || m.src); }).map(function (m) {
             return { id: String(m.id), src: m.src || '', idb: !!m.idb, on: m.on !== false, blur: Math.max(0, Math.min(24, +m.blur || 0)) };
@@ -2262,6 +2421,7 @@ html[data-showlearn=off] .learn{display:none!important}
     var on = (state.mode === 'focus' || settingsOpen) && cfg.backdrop !== 'colour';
     document.body.classList.toggle('photo-mode', on);
     if (on) startBgRotation(); else stopBgRotation();
+    syncWindowGlass();
   }
 
   // --- colours ---
@@ -2351,6 +2511,7 @@ html[data-showlearn=off] .learn{display:none!important}
       de.setAttribute('data-theme', lookIsDark() ? 'dark' : 'light');
     } else de.removeAttribute('data-look');
     placeReminders();
+    syncWindowGlass();
   }
   var THEMES = [['tomato','Tomato','Original',['#eef0ea','#e2e5db','#c8432b','#3f7a52'],'round','plex']].concat([['sage', 'Sage desk', 'Soft green, calm', ['#e4e9e1', '#eef2eb', '#536f59', '#8a6f4d'], 'round', 'plex'], ['charcoal', 'Charcoal focus', 'Dark, sharp', ['#171c19', '#202722', '#abc1db', '#9bc7a8'], 'sharp', 'technical'], ['slate', 'Slate workspace', 'Cool blue-grey', ['#e2e8ef', '#edf1f5', '#526b88', '#4d8a73'], 'sharp', 'clean'], ['editorial', 'Editorial', 'Warm paper, clay', ['#e9e3d8', '#f5f1e9', '#976858', '#5d7a4f'], 'round', 'humanist'], ['harbour', 'Harbour', 'Calm teal', ['#dfeaea', '#ecf3f3', '#326e72', '#6a8f5b'], 'round', 'humanist'], ['atelier', 'Atelier', 'Warm creative', ['#eee5d6', '#faf5eb', '#b0674a', '#6f7f55'], 'round', 'humanist'], ['midnight', 'Midnight', 'After-hours blue', ['#202a36', '#293542', '#bdc0ef', '#8fc0b0'], 'sharp', 'plex'], ['obsidian', 'Obsidian', 'Near-black, mint neon', ['#0b0c0f', '#14161b', '#5ef2c0', '#7aa2ff'], 'sharp', 'technical'], ['mono', 'Mono', 'Black and white, sharp', ['#f3f3f1', '#ffffff', '#0d0d0d', '#6a6a68'], 'sharp', 'clean'], ['aurora', 'Aurora', 'Violet glow, soft', ['#120f26', '#1d1838', '#a78bfa', '#34d399'], 'round', 'humanist'], ['ember', 'Ember', 'Warm dark, orange', ['#14100d', '#1e1814', '#ff8a3d', '#8fbf7f'], 'sharp', 'clean']]);
   function buildThemes() {
@@ -2365,7 +2526,7 @@ html[data-showlearn=off] .learn{display:none!important}
       g.appendChild(b);
     });
   }
-  function setOpt(key, val) { cfg[key] = val; saveCfg(); applyNow(); buildNowOpts(); if (key === 'pipTask') syncPip(); if (key === 'remPill') renderReminders(); if (key === 'bgPause') applyBgPause(); if (key === 'backdrop') updatePhotoMode(); }
+  function setOpt(key, val) { cfg[key] = val; saveCfg(); applyNow(); buildNowOpts(); if (key === 'pipTask') syncPip(); if (key === 'remPill') renderReminders(); if (key === 'bgPause') applyBgPause(); if (key === 'backdrop') updatePhotoMode(); if (key === 'showDeadlines') renderDeadlines(); }
   // An on/off setting drawn as a switch. It saves the same values as before ('on'/'off'), so old settings keep working.
   function buildSwitch(id, key, onVal, offVal, label) {
     var box = document.getElementById(id); if (!box) return;
@@ -2397,6 +2558,7 @@ html[data-showlearn=off] .learn{display:none!important}
     buildSwitch('optShowFiles', 'showFiles', 'on', 'off');
     buildSwitch('optShowBoard', 'showBoard', 'on', 'off');
     buildSwitch('optShowLearn', 'showLearn', 'on', 'off');
+    buildSwitch('optShowDeadlines', 'showDeadlines', 'on', 'off');
     buildSwitch('optFocusClean', 'focusClean', 'on', 'off');
     buildAccent();
     buildOpts('optDensity', 'density', [['comfortable', 'Comfortable'], ['compact', 'Compact']]);
@@ -2441,7 +2603,7 @@ html[data-showlearn=off] .learn{display:none!important}
   var MAIN_THEMES = ['tomato', 'sage', 'harbour', 'mono'];
   var LIGHT_SKINS = ['sage', 'slate', 'editorial', 'harbour', 'atelier', 'mono'];
   // Saved choice, or for settings saved before this existed: Tomato followed the Mac, the others were always light or dark.
-  var LOOKS = [['studio', 'Studio', 'Calm and neutral'], ['tomato', 'Tomato', 'One bold colour'], ['kitchen', 'Kitchen timer', 'A dial of ticks'], ['garden', 'Garden', 'Soft and green'], ['mono', 'Mono', 'Black and white']];
+  var LOOKS = [['studio', 'Studio', 'Calm and neutral'], ['tomato', 'Tomato', 'One bold colour'], ['kitchen', 'Kitchen timer', 'A dial of ticks'], ['garden', 'Garden', 'Soft and green'], ['mono', 'Mono', 'Black and white'], ['glass', 'Glass', 'Frosted and see-through']];
   function curLayout() { return !curLook() && ['compact', 'minimal', 'rail', 'hud'].indexOf(cfg.layout) >= 0 ? cfg.layout : 'centred'; }
   function curLook() { return LOOKS.some(function (l) { return l[0] === cfg.look; }) ? cfg.look : ''; }
   function lookMode() {
@@ -2458,14 +2620,15 @@ html[data-showlearn=off] .learn{display:none!important}
     tomato: [['#d8432d', '#ffffff', '#ffffff'], ['#2b1410', '#ffe9e3', '#ff6a4d']],
     kitchen: [['#e4e8eb', '#12161a', '#d3241c'], ['#13161a', '#f0f3f5', '#ff4a3d']],
     garden: [['#e7efe3', '#20301e', '#3a7a49'], ['#151c16', '#e3ede0', '#86c490']],
-    mono: [['#ffffff', '#000000', '#000000'], ['#000000', '#ffffff', '#ffffff']]
+    mono: [['#ffffff', '#000000', '#000000'], ['#000000', '#ffffff', '#ffffff']],
+    glass: [['linear-gradient(140deg,#3d7bea,#2a3fb5)', '#ffffff', '#ffffff'], ['linear-gradient(140deg,#16214a,#2a2a6a)', '#f2f5fb', '#6cb2ff']]
   };
   function lookFace(id, dark) {
     if (id === 'classic') return '<i class="sx-face" style="background:var(--surface);color:var(--muted)"><em style="font:600 15px ui-monospace,Menlo,monospace">25:00</em></i>';
     var c = LOOK_FACE[id][dark ? 1 : 0], bg = c[0], ink = c[1], acc = c[2];
     var ring = function (w, dash) { return '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="' + ink + '" stroke-opacity=".22" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/><circle cx="20" cy="20" r="17" fill="none" stroke="' + acc + '" stroke-width="' + (dash ? 1.2 : w) + '" stroke-dasharray="70 107" stroke-linecap="' + (id === 'garden' ? 'round' : 'butt') + '" transform="rotate(-90 20 20)"/></svg>'; };
-    var num = { studio: 'font:300 13px -apple-system,system-ui,sans-serif', tomato: 'font:800 21px ui-rounded,"SF Pro Rounded",system-ui,sans-serif', kitchen: 'font:700 17px "DIN Condensed","Avenir Next Condensed","Arial Narrow",sans-serif', garden: 'font:600 12px ui-rounded,"SF Pro Rounded",system-ui,sans-serif', mono: 'font:200 25px -apple-system,system-ui,sans-serif;letter-spacing:-.05em' }[id];
-    var art = id === 'studio' ? ring(1.2) : id === 'kitchen' ? ring(3, '.5 1.28') : id === 'garden' ? ring(4) : '';
+    var num = { studio: 'font:300 13px -apple-system,system-ui,sans-serif', tomato: 'font:800 21px ui-rounded,"SF Pro Rounded",system-ui,sans-serif', kitchen: 'font:700 17px "DIN Condensed","Avenir Next Condensed","Arial Narrow",sans-serif', garden: 'font:600 12px ui-rounded,"SF Pro Rounded",system-ui,sans-serif', mono: 'font:200 25px -apple-system,system-ui,sans-serif;letter-spacing:-.05em', glass: 'font:500 12px ui-rounded,"SF Pro Rounded",system-ui,sans-serif' }[id];
+    var art = id === 'studio' ? ring(1.2) : id === 'kitchen' ? ring(3, '.5 1.28') : id === 'garden' ? ring(4) : id === 'glass' ? ring(2) : '';
     var bar = id === 'tomato' ? '<b style="height:4px;border-radius:2px;background:linear-gradient(90deg,' + ink + ' 62%,rgba(255,255,255,.3) 62%)"></b>' : id === 'mono' ? '<b style="height:1px;background:linear-gradient(90deg,' + ink + ' 62%,' + ink + '33 62%)"></b>' : '';
     return '<i class="sx-face' + (bar ? ' sx-face-bar' : '') + '" style="background:' + bg + ';color:' + ink + '">' + art + '<em style="' + num + '">25:00</em>' + bar + '</i>';
   }
@@ -2958,7 +3121,14 @@ html[data-showlearn=off] .learn{display:none!important}
     done: function () { cfg.learnDone = dayKey(); saveCfg(); },
     steps: function () { var v = String(cfg.learnSteps || ''); return [0, 1, 2, 3, 4].map(function (i) { return v.charAt(i) === '1'; }); },
     setStep: function (i, on) { var a = this.steps(); a[i] = !!on; cfg.learnSteps = a.map(function (x) { return x ? '1' : '0'; }).join(''); saveCfg(); },
-    open: function (u) { openLink(u); }
+    open: function (u) { openLink(u); },
+    undo: function () { cfg.learnDone = ''; saveCfg(); },
+    // The first step of the practice project that is not ticked yet (its words are in the page), or null.
+    nextStep: function () {
+      var i = this.steps().indexOf(false), b = i < 0 ? null : document.querySelector('#learnSteps input[data-i="' + i + '"]');
+      return b && b.nextElementSibling ? { i: i, text: b.nextElementSibling.textContent.trim() } : null;
+    },
+    start: function () { focusLearning(); }
   };
   if (window.__learnRefresh) window.__learnRefresh();
   if (window.__learnPaint) window.__learnPaint();
@@ -4184,6 +4354,27 @@ html[data-showlearn=off] .learn{display:none!important}
   function hostPost(msg) {
     try { window.chrome.webview.postMessage(msg); } catch (e) {}
   }
+  // See-through window (Mac app only). A look that sets --win-tint asks the Mac shell to show the blurred desktop
+  // behind the page; the page then drops its own painted backdrop (html[data-window=clear]). The shell says it can
+  // with window.__nativeGlass, so older shells, the Windows app and browsers keep the painted backdrop.
+  var winGlassSent = '';
+  function syncWindowGlass() {
+    if (!hostBridge) return;
+    var de = document.documentElement, cs = getComputedStyle(de);
+    if (!window.__nativeGlass) { de.removeAttribute('data-window'); return; }   // no see-through window here (or not any more): paint the backdrop
+    var tint = cs.getPropertyValue('--win-tint').trim();
+    var on = !!curLook() && validHex(tint) && !document.body.classList.contains('photo-mode');
+    var msg = 'glass|off';
+    if (on) {
+      var a = Math.round(parseFloat(cs.getPropertyValue('--win-alpha')) * 100);
+      if (!(a >= 0 && a <= 100)) a = 40;
+      msg = 'glass|on|' + tint + '|' + a + '|' + (cs.getPropertyValue('--win-material').trim() || 'hud') + '|' + (cs.getPropertyValue('--win-shade').trim() === 'light' ? 'light' : 'dark');
+    }
+    if (on) de.setAttribute('data-window', 'clear'); else de.removeAttribute('data-window');
+    if (msg !== winGlassSent) { winGlassSent = msg; hostPost(msg); }
+  }
+  // The shell calls this after it changes window.__nativeGlass (the Mac's "Reduce transparency" switched on or off).
+  window.__glassResync = function () { winGlassSent = ''; syncWindowGlass(); };
   function hostSendState() {
     var ft = focusedTask();
     var tag = (state.mode === 'focus' && ft && cfg.pipTask !== 'off') ? ft.title : pipModeLabel(state.mode);
@@ -4439,6 +4630,7 @@ html[data-showlearn=off] .learn{display:none!important}
       finishingFocus ? 'Focus session done' : 'Break’s over',
       finishingFocus ? 'Time for a break.' : 'Ready to focus again.'
     );
+    if (finishingFocus && completed) goHome(true);
     if (finishingFocus) {
       state.round += 1;
       if (state.round >= state.durations.rounds) {
@@ -4525,12 +4717,9 @@ html[data-showlearn=off] .learn{display:none!important}
   // A dated task parked in Later shows in Today on its day (and stays there while overdue). Decided here, not saved.
   function pinnedToday(t) { var d = dueOf(t); return !!d && d <= dayKey(); }
   // Where a task shows. A dated task follows its date: today or earlier it is in Today; in the future it waits in
-  // Later (and Upcoming) until its day, unless it is starred, which keeps it in Today. Undated tasks use their list.
+  // Later until its day, unless it is starred, which keeps it in Today. Undated tasks use their list.
   function isLater(t) { var d = dueOf(t); if (d) return d > dayKey() && !t.starred; return t.later === true; }
-  function upcomingTasks() {
-    return tasksState.tasks.filter(function (t) { return dueOf(t) && !t.done; })
-      .sort(function (a, b) { return a.due < b.due ? -1 : a.due > b.due ? 1 : (a.dueTime || '') < (b.dueTime || '') ? -1 : (a.dueTime || '') > (b.dueTime || '') ? 1 : 0; });
-  }
+  function byDue(a, b) { return a.due < b.due ? -1 : a.due > b.due ? 1 : (a.dueTime || '') < (b.dueTime || '') ? -1 : (a.dueTime || '') > (b.dueTime || '') ? 1 : 0; }
   function isPast(t) { return t.done && t.doneDay && t.doneDay < dayKey(); }
   function todayTasks() { return tasksState.tasks.filter(function (t) { return !isLater(t) && !isPast(t); }); }
   function laterTasks() { return tasksState.tasks.filter(function (t) { return isLater(t) && !isPast(t); }); }
@@ -4568,6 +4757,7 @@ html[data-showlearn=off] .learn{display:none!important}
   function creditSession() {
     var t = focusedTask();
     if (!t) return;
+    if (t.remId === LEARN_ID) { learnFinished(); deleteTask(t.id, true); return; }   // a finished Learning session is today's learning done
     t.sessions = (t.sessions || 0) + 1;
     t.updated = Date.now();
     saveTasks();
@@ -4581,17 +4771,41 @@ html[data-showlearn=off] .learn{display:none!important}
     return n;
   }
 
-  function openDrawer() {
+  function openDrawer(quiet) {
     closeCal(); closeFl(); remClose();
+    if (window.__learnRefresh) window.__learnRefresh();
     drawerTab = 'today'; renderList();
     els.drawerDate.textContent = new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' });
     document.body.classList.add('drawer-open');
     els.drawerHandle.setAttribute('aria-expanded', 'true');
-    requestAnimationFrame(function () { els.taskInput.focus(); });
+    // quiet (start-up, a session ending by itself): show the list without taking the keyboard
+    if (quiet !== true) requestAnimationFrame(function () { els.taskInput.focus(); });
+  }
+
+  // True while something else has your attention, so the list must not barge in by itself.
+  function busyElsewhere() {
+    var b = document.body.classList, a = document.activeElement;
+    var board = document.getElementById('board'), pop = document.getElementById('remPop');
+    if (settingsOpen || taskDragging || b.contains('cal-open') || b.contains('fl-open')) return true;
+    if ((board && !board.hidden) || (pop && !pop.hidden)) return true;
+    return !!(a && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)));
+  }
+
+  // The Today list is home: the app opens on it and comes back to it when you leave focus or a focus session ends.
+  // Skipped where it makes no sense: "Minimal" is a deliberate timer-only layout, and Rail and HUD already keep the list on screen.
+  // auto = nobody clicked (start-up, session end): never interrupt, never move the keyboard, leave an open list as it is.
+  function goHome(auto) {
+    var l = curLayout();
+    if (l === 'minimal' || l === 'rail' || l === 'hud') return;
+    if (auto === true && (document.body.classList.contains('drawer-open') || busyElsewhere())) return;
+    closeHistory();
+    openDrawer(auto === true);
   }
 
   function closeDrawer() {
+    if (window.__learnClose) window.__learnClose();
     document.body.classList.remove('drawer-open');
+    if (drawerTab !== 'today') { drawerTab = 'today'; renderList(); }   // the HUD strip shows today's list
     els.drawerHandle.setAttribute('aria-expanded', 'false');
     if (document.activeElement && document.getElementById('drawer').contains(document.activeElement)) {
       document.activeElement.blur();
@@ -4605,14 +4819,23 @@ html[data-showlearn=off] .learn{display:none!important}
     var showing = !document.getElementById('addWhen').hidden;
     var due = showing ? document.getElementById('addDue').value : '', time = showing ? document.getElementById('addDueTime').value : '';
     var t = { id: newId(), title: title, done: false, day: dayKey(), sessions: 0, updated: Date.now(), later: drawerTab !== 'today', starred: newStar };
-    // Upcoming adds a dated task to Later, so it moves into Today on its day.
-    if (drawerTab === 'upcoming' && !due) { due = tomorrowKey(); }
     setDue(t, due, time);
     tasksState.tasks.push(t);
     setNewStar(false);
     resetAddWhen();
     saveTasks();
     renderTasks();
+    // The date decides the list. If that is not the tab you are on, say where the task went.
+    var there = isLater(t) ? 'later' : 'today';
+    if (there !== drawerTab) showAddNote(there === 'later' ? 'Added to Later. It moves to Today on ' + dlStamp(dueOf(t), '') + '.' : 'Added to Today.');
+  }
+  var addNoteTimer = null;
+  function showAddNote(msg) {
+    var n = document.getElementById('addNote');
+    if (!n) return;
+    clearTimeout(addNoteTimer);
+    n.textContent = msg || ''; n.hidden = !msg;
+    if (msg) addNoteTimer = setTimeout(function () { n.hidden = true; n.textContent = ''; }, 5000);
   }
 
   function setDone(id, done) {
@@ -4622,6 +4845,7 @@ html[data-showlearn=off] .learn{display:none!important}
     t.doneDay = done ? dayKey() : null;
     t.completedAt = done ? Date.now() : null;
     t.updated = Date.now();
+    if (done && t.remId === LEARN_ID) { learnFinished(); deleteTask(id, true); return; }
     if (done && t.remId) {
       var rp = calFind(t.remId);
       if (rp) { rp.doneDay = dayKey(); rp.updated = Date.now(); calSave(); }
@@ -4644,7 +4868,8 @@ html[data-showlearn=off] .learn{display:none!important}
     var u = undoStack.pop();
     var t = document.getElementById('undoToast');
     if (!u) { if (t) t.classList.remove('show'); return; }
-    if (u.kind === 'task') {
+    if (u.kind === 'dl') { if (!dlUndo(u)) return doUndo(); }
+    else if (u.kind === 'task') {
       u.item.updated = Date.now();
       tasksState.deleted = (tasksState.deleted || []).filter(function (d) { return d.id !== u.item.id; });
       tasksState.tasks.splice(Math.min(u.index, tasksState.tasks.length), 0, u.item);
@@ -4667,9 +4892,10 @@ html[data-showlearn=off] .learn{display:none!important}
     e.preventDefault(); doUndo();
   });
 
-  function deleteTask(id) {
+  // quiet: no "Task deleted" message and nothing to undo (used for the short-lived Learning task)
+  function deleteTask(id, quiet) {
     var idx = tasksState.tasks.findIndex(function (t) { return t.id === id; });
-    if (idx >= 0) { undoStack.push({ kind: 'task', item: tasksState.tasks[idx], index: idx }); if (undoStack.length > 10) undoStack.shift(); showUndo('Task deleted'); }
+    if (idx >= 0 && !quiet) { undoStack.push({ kind: 'task', item: tasksState.tasks[idx], index: idx }); if (undoStack.length > 10) undoStack.shift(); showUndo('Task deleted'); }
     tasksState.tasks = tasksState.tasks.filter(function (t) { return t.id !== id; });
     tasksState.deleted = (tasksState.deleted || []).concat([{ id: id, updated: Date.now() }]);
     if (tasksState.focusId === id) tasksState.focusId = null;
@@ -4706,8 +4932,9 @@ html[data-showlearn=off] .learn{display:none!important}
   function sendTask(id, where) {
     var t = findTask(id);
     if (!t || t.done) return;
+    if (isLater(t) && dueOf(t)) return;   // in Later a dated task's place is its date
     var pool = isLater(t) ? laterTasks() : todayTasks();
-    var grp = sortByOrd(pool.filter(function (x) { return !x.done && !!x.starred === !!t.starred && x.id !== id; }));
+    var grp = sortByOrd(pool.filter(function (x) { return !x.done && !!x.starred === !!t.starred && x.id !== id && !(isLater(x) && dueOf(x)); }));
     if (where === 'top') grp.unshift(t); else grp.push(t);
     var now = Date.now();
     grp.forEach(function (x, i) { if (x.ord !== (i + 1) * 10) { x.ord = (i + 1) * 10; x.updated = now; } });
@@ -4734,16 +4961,20 @@ html[data-showlearn=off] .learn{display:none!important}
   });
 
   function setTab(tab) {
-    if (tab !== drawerTab && (tab === 'upcoming' || drawerTab === 'upcoming')) { addWhenOpen = false; var d = document.getElementById('addDue'); if (d) { d.value = ''; document.getElementById('addDueTime').value = ''; } }
+    if (tab !== drawerTab) showAddNote('');
     drawerTab = tab;
     renderTasks();
   }
 
   function focusOn(id) {
+    var was = focusedTask();
+    if (was && was.id !== id && was.remId === LEARN_ID && !was.done) deleteTask(was.id, true);
     tasksState.focusId = id;
     saveTasks();
     closeDrawer();
     renderTasks();
+    // Going into focus should show a focus session, not a leftover break. A running timer is never touched.
+    if (!state.running && state.mode !== 'focus') setMode('focus');
   }
 
   // A reminder you start working on becomes a task in Today (tagged with the reminder). Leaving it unfinished drops the task again; the reminder stays.
@@ -4756,8 +4987,25 @@ html[data-showlearn=off] .learn{display:none!important}
     }
     focusOn(t.id);
   }
+  // Learning works the same way as a reminder you start: a task in Today while you are on it. It is taken away
+  // again when the session finishes (that is what marks the day's learning done) or when you leave it unfinished.
+  var LEARN_ID = 'learn';
+  function focusLearning() {
+    var t = null, step = window.__learnApi.nextStep(), title = 'Learning: ' + (step ? step.text : '25 minutes');
+    tasksState.tasks.forEach(function (x) { if (x.remId === LEARN_ID && !x.done) t = x; });
+    if (!t) {
+      t = { id: newId(), title: title, done: false, day: dayKey(), sessions: 0, updated: Date.now(), later: false, remId: LEARN_ID };
+      tasksState.tasks.push(t);
+    } else if (t.title !== title || t.later || dueOf(t)) { t.title = title; t.later = false; setDue(t, '', ''); t.updated = Date.now(); }
+    focusOn(t.id);
+  }
+  function learnFinished() {
+    window.__learnApi.done();
+    if (window.__learnRefresh) window.__learnRefresh();
+  }
   function dropFocus() {
     var t = focusedTask();
+    if (t && t.remId === LEARN_ID && !t.done) { deleteTask(t.id, true); return; }
     if (t && t.remId && !t.done) { deleteTask(t.id); return; }
     tasksState.focusId = null;
     saveTasks();
@@ -4771,8 +5019,9 @@ html[data-showlearn=off] .learn{display:none!important}
   function finishFocused() {
     var t = focusedTask();
     if (!t) return;
+    if (t.remId === LEARN_ID) { learnFinished(); deleteTask(t.id, true); goHome(); return; }   // Done on the Learning task: counted, nothing left in the list
     setDone(t.id, true);
-    if (openCount() > 0) openDrawer();
+    if (openCount() > 0) openDrawer(); else goHome();
   }
 
   // --- Sync tasks between computers through a private GitHub repo ---
@@ -5255,7 +5504,7 @@ html[data-showlearn=off] .learn{display:none!important}
 
   function buildTaskRow(t) {
     var li = el('li', 'task' + (t.done ? ' is-done' : '') + (t.starred && !t.done ? ' is-starred' : ''));
-    li.dataset.id = t.id; li.dataset.grp = t.done ? 'd' : (t.starred ? 's' : 'n');
+    li.dataset.id = t.id; li.dataset.grp = t.done ? 'd' : (drawerTab === 'later' && dueOf(t)) ? 'u' : (t.starred ? 's' : 'n');   // 'u': kept in date order, never dragged
     li.addEventListener('mouseenter', function () {
       hoverTaskId = t.id;
       // The add box grabs focus when the list opens; free it (only if empty) so the shortcut keys work.
@@ -5321,11 +5570,12 @@ html[data-showlearn=off] .learn{display:none!important}
     starBtn.innerHTML = STAR_SVG;
     starBtn.addEventListener('click', function () { toggleStar(t.id); });
 
-    var focusBtn = el('button', 'task-focus', isLater(t) ? (dueOf(t) ? 'Keep in Today' : 'Today') : 'Focus');
+    var isFoc = !isLater(t) && !t.done && tasksState.focusId === t.id;
+    var focusBtn = el('button', 'task-focus' + (isFoc ? ' is-on' : ''), isLater(t) ? (dueOf(t) ? 'Keep in Today' : 'Today') : (isFoc ? 'Focusing' : 'Focus'));
     if (isLater(t) && dueOf(t)) focusBtn.title = 'Stars it, so it stays in Today before its date';
     focusBtn.type = 'button';
-    focusBtn.setAttribute('aria-label', (isLater(t) ? 'Move to today: ' : 'Focus on: ') + t.title);
-    focusBtn.addEventListener('click', function () { if (isLater(t)) { if (dueOf(t)) toggleStar(t.id); else moveTask(t.id, false); } else focusOn(t.id); });
+    focusBtn.setAttribute('aria-label', (isLater(t) ? 'Move to today: ' : (isFoc ? 'Focusing now, back to the timer: ' : 'Focus on: ')) + t.title);
+    focusBtn.addEventListener('click', function () { if (isLater(t)) { if (dueOf(t)) toggleStar(t.id); else moveTask(t.id, false); } else if (isFoc) closeDrawer(); else focusOn(t.id); });
 
     var dateBtn = el('button', 'task-later task-dateb');
     dateBtn.type = 'button';
@@ -5348,7 +5598,7 @@ html[data-showlearn=off] .learn{display:none!important}
     del.innerHTML = TRASH_SVG;
     del.addEventListener('click', function () { deleteTask(t.id); });
 
-    if (!t.done && !editing && drawerTab !== 'upcoming') li.appendChild(buildGrip(li, t));
+    if (!t.done && !editing && !(drawerTab === 'later' && dueOf(t))) li.appendChild(buildGrip(li, t));
     li.appendChild(check);
     li.appendChild(main);
     if (!editing) {
@@ -5388,61 +5638,405 @@ html[data-showlearn=off] .learn{display:none!important}
   function syncAddWhen() {
     var w = document.getElementById('addWhen'), b = document.getElementById('addDate'), d = document.getElementById('addDue');
     if (!w) return;
-    var open = addWhenOpen || drawerTab === 'upcoming';
-    if (drawerTab === 'upcoming' && !d.value) d.value = tomorrowKey();
+    var open = addWhenOpen;
     w.hidden = !open;
     b.classList.toggle('on', open || !!d.value);
     b.setAttribute('aria-expanded', open ? 'true' : 'false');
     b.setAttribute('aria-pressed', d.value ? 'true' : 'false');
-    document.getElementById('addDueClear').hidden = drawerTab === 'upcoming';
   }
   function resetAddWhen() {
     addWhenOpen = false;
     document.getElementById('addDue').value = ''; document.getElementById('addDueTime').value = '';
     syncAddWhen();
   }
-  // Upcoming: every dated task that isn't done, soonest first, grouped with an urgency cue.
-  function renderUpcoming() {
-    var rows = upcomingTasks(), last = '';
-    var groupOf = function (t) { var n = dueDays(t); return n < 0 ? ['Overdue', 'overdue'] : n === 0 ? ['Today', 'soon'] : n === 1 ? ['Tomorrow', 'soon'] : n <= 7 ? ['Next 7 days', 'week'] : ['Later on', 'far']; };
-    rows.forEach(function (t) {
-      var g = groupOf(t);
-      if (g[0] !== last) { last = g[0]; els.taskList.appendChild(el('li', 'up-head u-' + g[1], g[0])); }
-      els.taskList.appendChild(buildTaskRow(t));
-    });
-    els.taskEmpty.hidden = rows.length > 0;
-    els.taskEmpty.textContent = 'Nothing dated yet. Give a task a date (the calendar button) and it shows here, then in Today on the day.';
-    els.taskInput.placeholder = 'A call or deadline, with its date';
-    ['tabToday', 'tabLater'].forEach(function (id) { var b = document.getElementById(id); b.className = 'dtab'; b.setAttribute('aria-selected', 'false'); });
-    var tn = openCount(), ln = laterTasks().filter(function (t) { return !t.done; }).length;
-    document.getElementById('tabTodayN').textContent = tn ? tn : '';
-    document.getElementById('tabLaterN').textContent = ln ? ln : '';
-  }
-
-  // Deadlines: read-only, from deadlines.json in the sync repo (written by the workspace, never by the app).
-  // The red ! shows when one is flagged urgent, overdue, or due within 2 days. Open/closed is remembered per device.
-  var DL_KEY = 'ketchup-deadlines', DL_OPEN_KEY = 'ketchup-deadlines-open', dlItems = null;
+  // Deadlines: the dated things the workspace notes keep (calls, interviews, closing dates), soonest first.
+  // The list itself is read-only here: it comes from deadlines.json in the sync repo and the app never writes to it.
+  // What you do with a deadline is kept apart, on this device only, under DL_TIDY_KEY:
+  //   tick  = finished. The matching open task is ticked, or a finished task is added; the notes read ticked tasks,
+  //           so that is how they learn, and it is also how another device knows.
+  //   cross = taken off this device's list. The notes still hold it; "Put back" returns it.
+  // The red ! shows when one is flagged urgent, up to a week overdue, or due within 2 days.
+  var DL_KEY = 'ketchup-deadlines', DL_OPEN_KEY = 'ketchup-deadlines-open', DL_TIDY_KEY = 'ketchup-deadlines-tidy', dlItems = null;
+  var DL_OLD_DAYS = 7;     // more than this many days past: greyed, out of the red !, and offered for clearing in one go
+  var DL_SHOW = 3;         // rows before "Show more" (anything urgent, overdue or due within 2 days always shows), so the task list under it keeps its room
+  var DL_HOLD_MS = 450;    // a tick can be taken back by clicking it again inside this pause
+  var DL_MATCH_DAYS = 14;  // how long a finished task with the same name and date keeps a deadline off the list on a device that did not tick it
+  var X_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   try { var dl0 = JSON.parse(localStorage.getItem(DL_KEY) || 'null'); if (dl0 && Array.isArray(dl0.items)) dlItems = dl0.items; } catch (e) {}
+  // dlTidy: { "<title>|<date>": { s: 'off' | 'done', at: when, t: task id (done), made: 1 if the tick added that task, u: 1 if it was urgent when taken off, gone: day the notes dropped it } }
+  var dlTidy = dlLoadTidy(), dlMore = false, dlShowCleared = false, dlPending = null, dlFocusAt = null, dlSig = '';
+  function dlLoadTidy() {
+    var out = {};
+    try {
+      var r = JSON.parse(localStorage.getItem(DL_TIDY_KEY) || 'null');
+      if (r && r.items && typeof r.items === 'object' && !Array.isArray(r.items)) Object.keys(r.items).forEach(function (k) {
+        var x = r.items[k];
+        if (x && (x.s === 'off' || (x.s === 'done' && typeof x.t === 'string'))) out[k] = x;
+      });
+    } catch (e) {}
+    return out;
+  }
+  function dlSaveTidy() {
+    var keys = Object.keys(dlTidy);
+    if (keys.length > 200) keys.sort(function (a, b) { return (dlTidy[a].at || 0) - (dlTidy[b].at || 0); }).slice(0, keys.length - 200).forEach(function (k) { delete dlTidy[k]; });
+    try { localStorage.setItem(DL_TIDY_KEY, JSON.stringify({ v: 1, items: dlTidy })); } catch (e) {}
+  }
+  // A deadline has no id, so it is known by its title and date. A new date or a reworded title makes it a new one
+  // (a postponed deadline comes back by itself); the time and the urgent flag can change without it counting as new.
+  function dlNorm(s) { return String(s || '').replace(/…\s*$/, '').replace(/\s+/g, ' ').trim().toLowerCase(); }
+  function dlDate(d) { return typeof d.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d.date) ? d.date : ''; }
+  function dlTime(d) { return dlDate(d) && typeof d.time === 'string' && /^\d{1,2}:\d{2}$/.test(d.time) ? ('0' + d.time).slice(-5) : ''; }
+  function dlKeyOf(d) { return dlNorm(d.title) + '|' + dlDate(d); }
+  // Every deadline once, each with the key it is known by. The same line twice is one deadline. The same name twice
+  // on one day at different times is two ("twins"), and those are told apart by their times as well.
+  function dlRows() {
+    var seen = {}, count = {}, out = [];
+    (dlItems || []).forEach(function (d, i) {
+      if (!d || typeof d.title !== 'string' || !d.title.trim()) return;
+      var due = dlDate(d), time = dlTime(d), base = dlKeyOf(d), exact = base + '|' + time;
+      if (seen[exact]) return;
+      seen[exact] = 1; count[base] = (count[base] || 0) + 1;
+      out.push({ d: d, i: i, base: base, exact: exact, due: due, time: time });
+    });
+    out.forEach(function (r) { r.twin = count[r.base] > 1; r.key = r.twin ? r.exact : r.base; });
+    return out;
+  }
+  function dlFind(key) {
+    var f = null;
+    dlRows().some(function (r) { if (r.key === key) { f = r; return true; } return false; });
+    return f;
+  }
+  function dlClock() { var n = new Date(); return ('0' + n.getHours()).slice(-2) + ':' + ('0' + n.getMinutes()).slice(-2); }
+  // "Mon 23 Nov 14:30": how the notes date the task they add on the day, so the task and the deadline can be told to be one thing.
+  // Spelt out here and not left to the browser, which writes September as "Sept" where the notes write "Sep".
+  var DL_DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], DL_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function dlStamp(due, time) {
+    var x = due.split('-'), dt = new Date(+x[0], x[1] - 1, +x[2]);
+    return DL_DAYS[dt.getDay()] + ' ' + dt.getDate() + ' ' + DL_MONTHS[dt.getMonth()] + (time ? ' ' + time : '');
+  }
+  // Does this task stand for that deadline? The same title (a title the notes cut short with … only has to start the
+  // same), on its own or followed by that deadline's own date in brackets. Never "contains": a wrong match would tick
+  // the wrong task. strict = the date has to agree as well, and a time in the brackets has to be this deadline's time:
+  // used where nobody is there to see which task was picked, and for twins.
+  function dlTaskFits(t, d, strict) {
+    var raw = dlNorm(t.title), b = dlNorm(d.title), due = dlDate(d), own = dueOf(t), a = raw, stamp = '';
+    if (!b) return false;
+    var m = raw === b ? null : /^(.*\S)\s*\(([^()]*)\)$/.exec(raw);
+    if (m) { a = m[1]; stamp = m[2].replace(/,/g, '').replace(/\bsept\b/, 'sep').trim(); }
+    if (!(/…\s*$/.test(d.title) ? a.indexOf(b) === 0 : a === b)) return false;
+    if (own && due && own !== due) return false;
+    if (stamp) {
+      if (!due) return false;
+      var full = dlStamp(due, '').toLowerCase(), day = full.replace(/^\S+\s/, '');
+      var rest = stamp.indexOf(full) === 0 ? stamp.slice(full.length) : stamp.indexOf(day) === 0 ? stamp.slice(day.length) : null;
+      if (rest === null) return false;
+      var tm = /^\s*(\d{1,2}:\d{2})(?!\d)/.exec(rest), at = dlTime(d);
+      return !(strict && tm && at && ('0' + tm[1]).slice(-5) !== at);
+    }
+    return !strict || !due || own === due;
+  }
+  // Every deadline with what is known about it: open, finished (and by which task) or taken off; overdue, old, pressing.
+  function dlModel() {
+    var today = dayKey(), hm = dlClock(), used = {}, rows = dlRows(), dirty = false;
+    rows.forEach(function (r) { r.n = r.due ? daysBetween(r.due, today) : null; });
+    rows.sort(function (a, b) {
+      if (!a.due !== !b.due) return a.due ? -1 : 1;
+      if (a.due !== b.due) return a.due < b.due ? -1 : 1;
+      var ta = a.time || '99:99', tb = b.time || '99:99';
+      return ta !== tb ? (ta < tb ? -1 : 1) : a.i - b.i;
+    });
+    var recent = tasksState.tasks.filter(function (t) { return t.done && t.doneDay && daysBetween(today, t.doneDay) <= DL_MATCH_DAYS; });
+    // First what is on record: a row keeps the task its own tick used, and nothing else may claim that task.
+    rows.forEach(function (r) {
+      var rec = dlTidy[r.key];
+      r.task = null; r.rec = null;
+      if (rec && rec.s === 'done') {
+        var task = findTask(rec.t);
+        if (!task || !task.done) { delete dlTidy[r.key]; dirty = true; }   // unticked or deleted since: it is open again
+        else { r.task = task; r.rec = rec; used[task.id] = 1; }
+      } else if (rec && rec.s === 'off') {
+        if (r.d.urgent && !rec.u) { delete dlTidy[r.key]; dirty = true; }   // flagged urgent since it was taken off: show it again
+        else r.rec = rec;
+      }
+    });
+    // Then the rows with nothing on record: a task finished lately under the same name and date counts (ticked on
+    // another device, or straight from the task list). One task stands for one deadline.
+    rows.forEach(function (r) {
+      if (!r.rec) recent.some(function (t) { if (!used[t.id] && dlTaskFits(t, r.d, true)) { r.task = t; used[t.id] = 1; return true; } return false; });
+      r.state = r.task ? 'done' : r.rec ? 'off' : 'open';
+      r.old = r.n !== null && r.n < -DL_OLD_DAYS && !r.d.urgent;
+      r.late = r.n !== null && (r.n < 0 || (r.n === 0 && !!r.time && r.time < hm));
+      r.hot = !r.old && (!!r.d.urgent || (r.n !== null && r.n <= 2));
+    });
+    if (dirty) dlSaveTidy();
+    return rows;
+  }
+  // The day, and how many of today's timed deadlines have passed: when this changes the box is out of date.
+  function dlSigNow() {
+    var today = dayKey(), hm = dlClock(), n = 0;
+    (dlItems || []).forEach(function (d) { if (d && dlDate(d) === today && dlTime(d) && dlTime(d) < hm) n++; });
+    return today + '|' + n;
+  }
+  function dlSay(msg) { var n = document.getElementById('dlLive'); if (n) { n.textContent = ''; setTimeout(function () { n.textContent = msg; }, 60); } }
+  function dlWhen(r) {
+    if (r.n === null) return 'Date to confirm';
+    if (r.n >= -1) return dueLabel({ due: r.due, dueTime: r.time });
+    var a = -r.n;
+    return a < 14 ? a + ' days ago' : a < 31 ? Math.floor(a / 7) + ' weeks ago' : 'Over a month ago';
+  }
+  function dlRowEl(key) {
+    var lis = document.getElementById('dlList').children;
+    for (var i = 0; i < lis.length; i++) if (lis[i].dataset.key === key) return lis[i];
+    return null;
+  }
+  // What a row's buttons are called: twins say their time, or two buttons would read the same.
+  function dlName(r) { return r.d.title + (r.twin && r.time ? ', ' + r.time : ''); }
+  function dlRow(r) {
+    var ticking = !!dlPending && dlPending.key === r.key;
+    var li = el('li', 'dl-row' + (r.old ? ' is-old' : '') + (ticking ? ' is-ticking' : ''));
+    li.dataset.key = r.key;
+    var tick = el('button', 'task-check dl-tick');
+    tick.type = 'button'; tick.dataset.act = 'tick'; tick.title = 'Finished';
+    tick.setAttribute('aria-label', 'Finished: ' + dlName(r));
+    tick.setAttribute('aria-pressed', ticking ? 'true' : 'false');
+    tick.innerHTML = CHECK_SVG;
+    tick.addEventListener('click', function () { dlTick(r.key); });
+    var main = el('div', 'dl-main');
+    var cls = r.n === null ? 'far' : r.old ? 'old' : r.late ? 'overdue' : r.hot ? 'soon' : urgency({ due: r.due });
+    var chip = el('span', 'task-due u-' + cls, dlWhen(r));
+    if (r.late && r.n === 0) chip.insertBefore(el('span', 'sr-only', 'Time passed: '), chip.firstChild);
+    main.appendChild(chip);
+    main.appendChild(el('span', 'dl-title', r.d.title));
+    var off = el('button', 'dl-off');
+    off.type = 'button'; off.dataset.act = 'off'; off.title = 'Take off the list';
+    off.setAttribute('aria-label', 'Take off: ' + dlName(r));
+    off.innerHTML = X_SVG;
+    off.addEventListener('click', function () { dlTakeOff([r.key]); });
+    li.appendChild(tick); li.appendChild(main); li.appendChild(off);
+    return li;
+  }
+  function dlClearedRow(r) {
+    var li = el('li', 'dl-was' + (r.state === 'done' ? ' is-done' : ''));
+    li.dataset.key = r.key;
+    li.appendChild(el('span', 'dl-state', r.state === 'done' ? 'Finished' : 'Taken off'));
+    li.appendChild(el('span', 'dl-title', r.d.title));
+    var b = dlLink('Put back', 'back', function () { dlPutBack(r.key); });
+    b.setAttribute('aria-label', 'Put back: ' + dlName(r));
+    li.appendChild(b);
+    return li;
+  }
+  function dlLink(text, act, fn, expanded) {
+    var b = el('button', 'dl-link', text);
+    b.type = 'button'; b.dataset.act = act;
+    if (expanded !== undefined) b.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    b.addEventListener('click', fn);
+    return b;
+  }
+  var dlBadgeSent = '';
   function renderDeadlines() {
     var box = document.getElementById('dlBox'); if (!box) return;
-    var items = (dlItems || []).filter(function (d) { return d && typeof d.title === 'string' && d.title; });
-    box.hidden = !items.length; if (!items.length) return;
-    var list = document.getElementById('dlList'), urgentN = 0; list.innerHTML = '';
-    items.forEach(function (d) {
-      var due = typeof d.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d.date) ? d.date : '';
-      var t = { due: due, dueTime: due && typeof d.time === 'string' ? d.time : '' };
-      var n = due ? daysBetween(due, dayKey()) : null, urgent = !!d.urgent || (n !== null && n <= 2);
-      if (urgent) urgentN++;
-      var cls = n === null ? 'far' : n < 0 ? 'overdue' : urgent ? 'soon' : urgency(t);
-      var li = el('li');
-      li.appendChild(el('span', 'task-due u-' + cls, due ? dueLabel(t) : 'Date to confirm'));
-      li.appendChild(el('span', 'dl-title', d.title));
-      list.appendChild(li);
-    });
-    document.getElementById('dlN').textContent = items.length;
+    var rows = dlModel(), list = document.getElementById('dlList'), foot = document.getElementById('dlFoot'), gone = document.getElementById('dlCleared');
+    var open = rows.filter(function (r) { return r.state === 'open'; }), cleared = rows.filter(function (r) { return r.state !== 'open'; });
+    var hotN = open.filter(function (r) { return r.hot; }).length;
+    var note = document.getElementById('dlOptNote');
+    if (note) note.textContent = 'The dates box at the top of the list' + (hotN ? '. ' + hotN + (hotN === 1 ? ' is' : ' are') + ' due soon, overdue or urgent' : '');
+    dlSig = dlSigNow();
+    // The Mac app puts the same count on its Dock icon (a red badge), so an urgent deadline shows even with the window
+    // hidden. Shells that do not know "badge" ignore it.
+    if (hostBridge && String(hotN) !== dlBadgeSent) { dlBadgeSent = String(hotN); hostPost('badge|' + hotN); }
+    if (cfg.showDeadlines === 'off' || !rows.length) { box.hidden = true; return; }
+    box.hidden = false;
+    // Rebuilding the rows must not drop the keyboard: remember which control had it.
+    var act = document.activeElement, keep = null;
+    if (act && act.dataset && act.dataset.act && box.contains(act)) { var at = act.closest('li'); keep = { act: act.dataset.act, key: at ? at.dataset.key : null }; }
+
+    // Soonest first, undated after the dated ones, and anything more than a week past last (newest of those first).
+    var main = open.filter(function (r) { return !r.old; }), olds = open.filter(function (r) { return r.old; }).reverse();
+    var order = main.concat(olds), short = order.filter(function (r, i) { return r.hot || i < DL_SHOW; });
+    if (order.length <= short.length) dlMore = false;   // nothing left to unfold: do not spring open later by itself
+    if (!cleared.length) dlShowCleared = false;
+    list.innerHTML = '';
+    (dlMore ? order : short).forEach(function (r) { list.appendChild(dlRow(r)); });
+    list.hidden = !open.length;
+    document.getElementById('dlClear').hidden = open.length > 0;
+
+    foot.innerHTML = '';
+    if (order.length > short.length) foot.appendChild(dlLink(dlMore ? 'Show fewer' : 'Show ' + (order.length - short.length) + ' more', 'more', function () { dlMore = !dlMore; renderDeadlines(); }, dlMore));
+    if (olds.length > 1) {
+      var oldKeys = olds.map(function (r) { return r.key; });
+      var all = dlLink('Take off ' + olds.length + ' old', 'old', function () { dlTakeOff(oldKeys); });
+      all.title = 'Take off the ' + olds.length + ' that are more than ' + DL_OLD_DAYS + ' days past';
+      foot.appendChild(all);
+    }
+    if (cleared.length) {
+      var nd = cleared.filter(function (r) { return r.state === 'done'; }).length, no = cleared.length - nd;
+      var was = dlLink((nd && no ? 'Finished and taken off' : nd ? 'Finished' : 'Taken off') + ' (' + cleared.length + ')', 'cleared', function () { dlShowCleared = !dlShowCleared; renderDeadlines(); }, dlShowCleared);
+      was.className += ' dl-end';
+      foot.appendChild(was);
+    }
+    foot.hidden = !foot.children.length;
+    gone.innerHTML = '';
+    gone.hidden = !(dlShowCleared && cleared.length);
+    if (!gone.hidden) {
+      cleared.forEach(function (r) { gone.appendChild(dlClearedRow(r)); });
+      if (cleared.some(function (r) { return r.state === 'off'; })) gone.appendChild(el('li', 'dl-note', 'Taken off only hides a deadline on this device. Your notes still list it.'));
+    }
+
+    document.getElementById('dlN').textContent = open.length || '';
     var bang = document.getElementById('dlBang');
-    bang.hidden = !urgentN; bang.title = urgentN + (urgentN === 1 ? ' deadline' : ' deadlines') + ' overdue or within 2 days';
-    box.querySelector('summary').setAttribute('aria-label', 'Deadlines, ' + items.length + (urgentN ? ', ' + urgentN + ' urgent' : ''));
+    bang.hidden = !hotN; bang.title = hotN + (hotN === 1 ? ' deadline is' : ' deadlines are') + ' due within 2 days, overdue or flagged urgent';
+    box.querySelector('summary').setAttribute('aria-label', 'Deadlines, ' + (open.length || 'all clear') + (hotN ? ', ' + hotN + ' due soon, overdue or urgent' : ''));
+
+    var to = null;
+    if (dlFocusAt) {
+      var lis = (dlFocusAt.zone === 'cleared' ? gone : list).querySelectorAll('li[data-key]'), nx = lis[Math.min(dlFocusAt.index, lis.length - 1)];
+      to = (nx && nx.querySelector('button')) || foot.querySelector('button') || box.querySelector('summary');
+      dlFocusAt = null;
+    } else if (keep) {
+      var ctls = box.querySelectorAll('[data-act]');
+      for (var i = 0; i < ctls.length && !to; i++) {
+        var li = ctls[i].closest('li');
+        if (ctls[i].dataset.act === keep.act && (li ? li.dataset.key : null) === keep.key) to = ctls[i];
+      }
+      to = to || foot.querySelector('button') || list.querySelector('button') || box.querySelector('summary');
+    }
+    if (to && to !== document.activeElement) to.focus({ preventScroll: true });
+    // The box can scroll inside itself: someone on the keyboard must still see where they are (a mouse click is left alone).
+    if (to && to.matches && to.matches(':focus-visible') && to.scrollIntoView) to.scrollIntoView({ block: 'nearest' });
+  }
+  // After a row goes, the keyboard moves to the row that takes its place: but only if it was in the box to begin with.
+  function dlAim(key, zone) {
+    var box = document.getElementById('dlBox');
+    if (!box || !box.contains(document.activeElement)) return;
+    var lis = document.getElementById(zone === 'cleared' ? 'dlCleared' : 'dlList').querySelectorAll('li[data-key]');
+    for (var i = 0; i < lis.length; i++) if (lis[i].dataset.key === key) { dlFocusAt = { zone: zone, index: i }; return; }
+  }
+  // Fold rows away, then carry on. Timed rather than waiting for the animation to report back, so it can never stick.
+  function dlLeave(keys, then) {
+    var box = document.getElementById('dlBox'), lis = keys.map(dlRowEl).filter(Boolean);
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!lis.length || !box.open || document.hidden || calm) { then(); return; }
+    lis.forEach(function (li) { li.style.height = li.offsetHeight + 'px'; });
+    void box.offsetHeight;
+    lis.forEach(function (li) { li.classList.add('is-leaving'); li.style.height = '0px'; });
+    setTimeout(then, 190);
+  }
+  function dlPushUndo(op, keys) {
+    undoStack.push({ kind: 'dl', op: op, keys: keys.slice(), was: keys.map(function (k) { return dlTidy[k] || null; }) });
+    if (undoStack.length > 10) undoStack.shift();
+  }
+  // The tick. It fills, waits a moment (click again to take it back), the row folds away, then it counts.
+  function dlTick(key) {
+    var p = dlPending, li;
+    if (p && p.key === key) {
+      if (p.going) return;
+      clearTimeout(p.timer); dlPending = null;
+      li = dlRowEl(key);
+      if (li) { li.classList.remove('is-ticking'); li.querySelector('.dl-tick').setAttribute('aria-pressed', 'false'); }
+      return;
+    }
+    if (p) { clearTimeout(p.timer); dlPending = null; dlFinish(p.key); }   // another tick was still waiting: settle it first
+    var me = dlPending = { key: key, going: false, timer: 0 };
+    me.timer = setTimeout(function () {
+      if (dlPending !== me) return;
+      me.going = true;
+      dlLeave([key], function () { if (dlPending !== me) return; dlPending = null; dlAim(key, 'list'); dlFinish(key); });
+    }, DL_HOLD_MS);
+    li = dlRowEl(key);
+    if (li) { li.classList.add('is-ticking'); li.querySelector('.dl-tick').setAttribute('aria-pressed', 'true'); }
+  }
+  // Finished. If a task for it is already open, that task is ticked; if not, a finished task is added under the
+  // deadline's name and date. Either way the done list shows it, and the notes pick it up from there.
+  function dlFinish(key) {
+    var row = dlFind(key);
+    if (!row) { renderDeadlines(); return; }
+    var d = row.d, due = row.due, fit = null;
+    // Any open task under the same name will do; a twin only takes one that does not name the other twin's time.
+    tasksState.tasks.some(function (t) { if (!t.done && dlTaskFits(t, d, row.twin)) { fit = t; return true; } return false; });
+    var rec = { s: 'done', at: Date.now(), t: fit ? fit.id : newId() };
+    if (!fit) {
+      rec.made = 1;
+      tasksState.tasks.push({ id: rec.t, title: d.title.replace(/…\s*$/, '') + (due ? ' (' + dlStamp(due, row.time) + ')' : ''), done: false, day: dayKey(), sessions: 0, updated: Date.now(), later: false, starred: false });
+    }
+    dlPushUndo('done', [key]);
+    dlTidy[key] = rec; dlSaveTidy();
+    setDone(rec.t, true);   // saves, syncs and redraws the lists, this box included
+    showUndo('Deadline finished');
+  }
+  // The cross, the Delete key, and "Take off N old". Nothing is deleted: the notes still hold it, and this device remembers not to show it.
+  function dlTakeOff(keys) {
+    var p = dlPending;
+    if (p && keys.indexOf(p.key) >= 0) { if (p.going) return; clearTimeout(p.timer); dlPending = null; }
+    keys = keys.filter(function (k) { var li = dlRowEl(k); return !!dlFind(k) && !(li && li.classList.contains('is-leaving')); });
+    if (!keys.length) return;
+    dlLeave(keys, function () {
+      if (keys.length === 1) dlAim(keys[0], 'list');
+      dlPushUndo('off', keys);
+      var now = Date.now();
+      keys.forEach(function (k) { var r = dlFind(k); dlTidy[k] = { s: 'off', at: now, u: r && r.d.urgent ? 1 : 0 }; });
+      dlSaveTidy();
+      renderDeadlines();
+      showUndo(keys.length === 1 ? 'Taken off on this device' : keys.length + ' taken off on this device');
+    });
+  }
+  // A deadline is not finished after all: its task goes back to open, or goes altogether if the tick here added it.
+  function dlReopen(t, made) {
+    if (!made) { setDone(t.id, false); return; }
+    tasksState.tasks = tasksState.tasks.filter(function (x) { return x.id !== t.id; });
+    tasksState.deleted = (tasksState.deleted || []).concat([{ id: t.id, updated: Date.now() }]);
+    if (tasksState.focusId === t.id) tasksState.focusId = null;
+    saveTasks(); renderTasks();
+  }
+  function dlPutBack(key) {
+    var row = null;
+    dlModel().some(function (r) { if (r.key === key) { row = r; return true; } return false; });
+    if (!row || row.state === 'open') { renderDeadlines(); return; }
+    var rec = dlTidy[key];
+    dlAim(key, 'cleared');
+    delete dlTidy[key]; dlSaveTidy();
+    if (row.task) dlReopen(row.task, !!(rec && rec.s === 'done' && rec.made && rec.t === row.task.id));
+    else renderDeadlines();
+    dlSay('Put back: ' + row.d.title);
+  }
+  // Undo for a tick or a take-off. False when there is nothing left to undo (put back already, or the notes have
+  // dropped the deadline since), so the Undo before it gets its turn.
+  function dlUndo(u) {
+    var did = 0, touched = false, title = '';
+    u.keys.forEach(function (k, i) {
+      var rec = dlTidy[k], row = dlFind(k);
+      if (!rec || !row || rec.s !== u.op) return;
+      if (rec.s === 'done') {
+        var t = findTask(rec.t);
+        if (t && rec.made) {
+          tasksState.tasks = tasksState.tasks.filter(function (x) { return x.id !== t.id; });
+          tasksState.deleted = (tasksState.deleted || []).concat([{ id: t.id, updated: Date.now() }]);
+          touched = true;
+        } else if (t && t.done) { t.done = false; t.doneDay = null; t.completedAt = null; t.updated = Date.now(); touched = true; }
+      }
+      if (u.was[i]) dlTidy[k] = u.was[i]; else delete dlTidy[k];
+      did++; title = row.d.title;
+    });
+    if (!did) return false;
+    dlSaveTidy();
+    if (touched) { saveTasks(); renderTasks(); } else renderDeadlines();
+    dlSay(did === 1 ? 'Put back: ' + title : did + ' deadlines put back');
+    return true;
+  }
+  // What this device remembers about a deadline is dropped a month after the notes stop listing it. Only a fresh,
+  // non-empty list from the sync counts: a blank, failed or cached list never forgets anything.
+  function dlPrune() {
+    var live = {}, today = dayKey(), changed = false;
+    // While a name is twinned its plain key stands for neither twin: drop a record left under it, or it could
+    // come back later and mark the wrong one finished or hidden. (Its task, if any, still matches by its own time.)
+    dlRows().forEach(function (r) { live[r.key] = 1; if (r.twin && dlTidy[r.base]) { delete dlTidy[r.base]; changed = true; } });
+    if (!Object.keys(live).length) return;
+    Object.keys(dlTidy).forEach(function (k) {
+      var rec = dlTidy[k];
+      if (live[k]) { if (rec.gone) { delete rec.gone; changed = true; } return; }
+      if (!rec.gone) { rec.gone = today; changed = true; }
+      else if (daysBetween(today, rec.gone) > 30) { delete dlTidy[k]; changed = true; }
+    });
+    if (changed) dlSaveTidy();
   }
   function dlSyncOnce() {
     return ghFetch('GET', null, 'deadlines.json').then(function (res) {
@@ -5452,14 +6046,33 @@ html[data-showlearn=off] .learn{display:none!important}
         var d = null; try { d = JSON.parse(b64dec(j.content)); } catch (e) {}
         if (!d || !Array.isArray(d.items)) return;
         dlItems = d.items; try { localStorage.setItem(DL_KEY, JSON.stringify(d)); } catch (e) {}
+        dlPrune();
         renderDeadlines();
       });
     }).catch(function () {});   // a nicety: never let it mark the task sync as failed
   }
   (function () {
     var box = document.getElementById('dlBox'); if (!box) return;
-    try { box.open = localStorage.getItem(DL_OPEN_KEY) === '1'; } catch (e) {}
+    // Open unless you closed it: the dates are meant to be in view when the list opens.
+    try { box.open = localStorage.getItem(DL_OPEN_KEY) !== '0'; } catch (e) { box.open = true; }
     box.addEventListener('toggle', function () { try { localStorage.setItem(DL_OPEN_KEY, box.open ? '1' : '0'); } catch (e) {} });
+    // The HUD layout's bottom strip shows the heading only: there, a click opens the list instead of folding the box.
+    box.querySelector('summary').addEventListener('click', function (e) {
+      if (curLayout() === 'hud' && !document.body.classList.contains('drawer-open')) { e.preventDefault(); openDrawer(); }
+    });
+    // Delete or Backspace on a row takes it off, the way it removes a row in a Mac list.
+    document.getElementById('dlList').addEventListener('keydown', function (e) {
+      if ((e.key !== 'Delete' && e.key !== 'Backspace') || e.repeat || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;   // one press, one row: a held key does not run down the list
+      var li = e.target && e.target.closest ? e.target.closest('li[data-key]') : null;
+      if (!li) return;
+      e.preventDefault(); dlTakeOff([li.dataset.key]);
+    });
+    // "Tomorrow" becomes "Today" at midnight, and a timed one turns red when its time passes, without waiting for a click.
+    var stale = function () { if (!document.hidden && !dlPending && dlSigNow() !== dlSig) renderDeadlines(); };
+    setInterval(stale, 30000);
+    document.addEventListener('visibilitychange', stale);
+    // Another window of the app on this device changed what is taken off: follow it.
+    window.addEventListener('storage', function (e) { if (e.key === DL_TIDY_KEY) { dlTidy = dlLoadTidy(); renderDeadlines(); } });
   })();
 
   function renderList() {
@@ -5467,27 +6080,37 @@ html[data-showlearn=off] .learn{display:none!important}
     renderDeadlines();
     els.taskList.innerHTML = '';
     syncAddWhen();
-    var upN = upcomingTasks().length;
-    document.getElementById('tabUp').className = 'dtab' + (drawerTab === 'upcoming' ? ' is-on' : '');
-    document.getElementById('tabUp').setAttribute('aria-selected', drawerTab === 'upcoming' ? 'true' : 'false');
-    document.getElementById('tabUpN').textContent = upN ? upN : '';
-    if (drawerTab === 'upcoming') return renderUpcoming();
     var pool = drawerTab === 'later' ? laterTasks() : todayTasks();
     var open = pool.filter(function (t) { return !t.done; });
     var byOrd = function (a, b) { return (a.ord === undefined ? 1e12 : a.ord) - (b.ord === undefined ? 1e12 : b.ord); };
     var stable = function (arr) { return arr.map(function (t, i) { return { t: t, i: i }; }).sort(function (x, y) { return byOrd(x.t, y.t) || x.i - y.i; }).map(function (x) { return x.t; }); };
-    open = stable(open.filter(function (t) { return t.starred; })).concat(stable(open.filter(function (t) { return !t.starred; })));
+    var starFirst = function (arr) { return stable(arr.filter(function (t) { return t.starred; })).concat(stable(arr.filter(function (t) { return !t.starred; }))); };
     var done = pool.filter(function (t) { return t.done; });
-    open.concat(done).forEach(function (t) { els.taskList.appendChild(buildTaskRow(t)); });
+    var put = function (t) { els.taskList.appendChild(buildTaskRow(t)); };
+    if (drawerTab === 'later') {
+      // Later is everything that is not for today: first what has a date, soonest first under when it is due
+      // (it moves to Today by itself on its day), then what was parked with no date, in your own order.
+      var dated = open.filter(function (t) { return dueOf(t); }).sort(byDue), plain = starFirst(open.filter(function (t) { return !dueOf(t); })), last = '';
+      dated.forEach(function (t) {
+        var n = dueDays(t), g = n <= 1 ? ['Tomorrow', 'soon'] : n <= 7 ? ['Next 7 days', 'week'] : ['Later on', 'far'];
+        if (g[0] !== last) { last = g[0]; els.taskList.appendChild(el('li', 'up-head u-' + g[1], g[0])); }
+        put(t);
+      });
+      if (dated.length && plain.length) els.taskList.appendChild(el('li', 'up-head u-far', 'No date'));
+      plain.forEach(put);
+    } else starFirst(open).forEach(put);
+    done.forEach(put);
     els.taskEmpty.hidden = pool.length > 0;
     els.taskEmpty.textContent = drawerTab === 'later'
-      ? 'Nothing parked for later. Drop in anything you don\u2019t want to think about today.'
+      ? 'Nothing waiting. Park things here, or give a task a date and it comes back to Today on its day.'
       : 'Nothing on today\u2019s list yet. Add the few things that would make today a good one.';
-    els.taskInput.placeholder = drawerTab === 'later' ? 'Park something for later' : 'What needs doing today?';
-    document.getElementById('tabToday').className = 'dtab' + (drawerTab === 'today' ? ' is-on' : '');
-    document.getElementById('tabLater').className = 'dtab' + (drawerTab === 'later' ? ' is-on' : '');
-    document.getElementById('tabToday').setAttribute('aria-selected', drawerTab === 'today' ? 'true' : 'false');
-    document.getElementById('tabLater').setAttribute('aria-selected', drawerTab === 'later' ? 'true' : 'false');
+    els.taskInput.placeholder = drawerTab === 'later' ? 'Park something, or give it a date' : 'What needs doing today?';
+    ['today', 'later'].forEach(function (k) {
+      var b = document.getElementById(k === 'today' ? 'tabToday' : 'tabLater'), on = drawerTab === k;
+      b.className = 'dtab' + (on ? ' is-on' : '');
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;   // one stop in the Tab order; the arrow keys move between the two
+    });
     var tn = openCount(), ln = laterTasks().filter(function (t) { return !t.done; }).length;
     document.getElementById('tabTodayN').textContent = tn ? tn : '';
     document.getElementById('tabLaterN').textContent = ln ? ln : '';
@@ -5546,10 +6169,20 @@ html[data-showlearn=off] .learn{display:none!important}
       sw.addEventListener('click', switchTask);
       var uf = el('button', 'now-btn quiet', 'Unfocus');
       uf.type = 'button'; uf.title = 'Stop focusing on this task';
-      uf.addEventListener('click', dropFocus);
+      uf.addEventListener('click', function () { dropFocus(); goHome(); });
       actions.appendChild(done);
       actions.appendChild(sw);
       actions.appendChild(uf);
+      if (t.remId === LEARN_ID) {
+        // The lesson for the step being worked on, one click away; nothing opens by itself.
+        var st = window.__learnApi.nextStep(), lk = document.querySelectorAll('#learn .learn-links a'), la = lk.length ? lk[st && st.i === 4 ? lk.length - 1 : Math.min(3, lk.length - 1)] : null;
+        if (la) {
+          var ol = el('button', 'now-btn quiet', 'Open lesson');
+          ol.type = 'button'; ol.title = 'Open ' + la.textContent.trim();
+          ol.addEventListener('click', function () { openLink(la.href); });
+          actions.appendChild(ol);
+        }
+      }
       if (cfg.musicUrl) {
         var mu = el('button', 'now-btn quiet now-music');
         mu.type = 'button'; mu.title = 'Play focus music'; mu.setAttribute('aria-label', 'Play focus music');
@@ -5600,7 +6233,15 @@ html[data-showlearn=off] .learn{display:none!important}
   });
   document.getElementById('tabToday').addEventListener('click', function () { setTab('today'); });
   document.getElementById('tabLater').addEventListener('click', function () { setTab('later'); });
-  document.getElementById('tabUp').addEventListener('click', function () { setTab('upcoming'); });
+  // Left and Right (Home and End) move between the two tabs, as tabs do everywhere else.
+  document.querySelector('.drawer-tabs').addEventListener('keydown', function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey || !e.target.closest || !e.target.closest('.dtab')) return;
+    var to = e.key === 'ArrowLeft' || e.key === 'Home' ? 'today' : e.key === 'ArrowRight' || e.key === 'End' ? 'later' : '';
+    if (!to) return;
+    e.preventDefault(); e.stopPropagation();
+    setTab(to);
+    document.getElementById(to === 'today' ? 'tabToday' : 'tabLater').focus();
+  });
   document.getElementById('addDate').addEventListener('click', function () {
     addWhenOpen = !addWhenOpen; syncAddWhen();
     if (addWhenOpen) { var d = document.getElementById('addDue'); if (!d.value) d.value = drawerTab === 'today' ? dayKey() : tomorrowKey(); d.focus(); } else els.taskInput.focus();
@@ -5688,5 +6329,6 @@ html[data-showlearn=off] .learn{display:none!important}
   initSettingsFold();
   initSync();
   initHistory();
+  goHome(true);
 })();
 </script>

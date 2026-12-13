@@ -3,9 +3,23 @@ import WebKit
 
 // Tomato Timer Lab for Mac: a small native shell around the same page the Windows app uses.
 
+// A test build (compiled with -D KETCHUP_TEST) is a separate app for trying changes: it keeps its own folder, settings
+// and web storage, never looks for updates, never installs a login item, and shows the page from the folder named in
+// its Info.plist (KetchupTestSite). The real app is built without that flag, so none of this applies to it.
+#if KETCHUP_TEST
+let isTestBuild = true
+#else
+let isTestBuild = false
+#endif
+
+func testSiteDir() -> URL? {
+    guard isTestBuild, let p = Bundle.main.object(forInfoDictionaryKey: "KetchupTestSite") as? String, !p.isEmpty else { return nil }
+    return URL(fileURLWithPath: p, isDirectory: true)
+}
+
 func supportDir() -> URL {
     let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-    return base.appendingPathComponent("TomatoTimerLab", isDirectory: true)
+    return base.appendingPathComponent(isTestBuild ? "KetchupTest" : "TomatoTimerLab", isDirectory: true)
 }
 
 func hexColor(_ hex: String, fallback: NSColor) -> NSColor {
@@ -23,7 +37,7 @@ final class SiteHandler: NSObject, WKURLSchemeHandler {
     let userSite: URL
 
     override init() {
-        bundleSite = Bundle.main.resourceURL!.appendingPathComponent("site", isDirectory: true)
+        bundleSite = testSiteDir() ?? Bundle.main.resourceURL!.appendingPathComponent("site", isDirectory: true)
         userSite = supportDir().appendingPathComponent("site", isDirectory: true)
         super.init()
     }
@@ -306,6 +320,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
       var listeners = [];
       window.chrome = window.chrome || {};
       window.__tomatoMac = true;
+      // 1 = this shell can show a see-through window (the "glass|..." message). Not with Reduce Transparency
+      // switched on in System Settings: then the look paints its own backdrop, as it does in a browser.
+      window.__nativeGlass = \(NSWorkspace.shared.accessibilityDisplayShouldReduceTransparency ? 0 : 1);
       window.chrome.webview = {
         postMessage: function (m) { window.webkit.messageHandlers.host.postMessage(String(m)); },
         addEventListener: function (t, f) { if (t === 'message') listeners.push(f); },
@@ -318,8 +335,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
     // The Ketchup icon arrives with updates as app-icon.png and is shown in the Dock while the app is open.
     // The app file itself is left untouched, so its icon in Finder stays as installed.
     func applyDockIcon() {
-        let file = supportDir().appendingPathComponent("site/app-icon.png")
+        let file = testSiteDir()?.appendingPathComponent("app-icon.png") ?? supportDir().appendingPathComponent("site/app-icon.png")
         if let img = NSImage(contentsOf: file), img.size.width > 16 { NSApp.applicationIconImage = img }
+        showBadge()
+    }
+
+    // Red badge on the Dock icon: the number of deadlines that are due within 2 days, overdue or flagged urgent
+    // (the page sends "badge|n" whenever that changes). The test build shows TEST when there are none.
+    var urgentCount = 0
+    func showBadge() {
+        NSApp.dockTile.badgeLabel = urgentCount > 0 ? String(urgentCount) : (isTestBuild ? "TEST" : nil)
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -333,6 +358,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         config.userContentController.add(self, name: "host")
         config.userContentController.addUserScript(
             WKUserScript(source: shim, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        #if KETCHUP_TEST
+        // Its own web storage, so it can never see the real app's tasks or sync sign-in. test-seed.js (made-up tasks
+        // and deadlines) runs once before the page loads, so the test app opens with something to look at.
+        if #available(macOS 14.0, *), let id = UUID(uuidString: "6B1D5C0E-7A51-4C63-9E0B-4B45544B5550") {
+            config.websiteDataStore = WKWebsiteDataStore(forIdentifier: id)
+        }
+        if let dir = testSiteDir(), let seed = try? String(contentsOf: dir.appendingPathComponent("test-seed.js"), encoding: .utf8) {
+            config.userContentController.addUserScript(WKUserScript(source: seed, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        }
+        #endif
 
         web = WKWebView(frame: .zero, configuration: config)
         web.uiDelegate = self
@@ -342,23 +377,132 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 900, height: 760),
                           styleMask: [.titled, .closable, .miniaturizable, .resizable],
                           backing: .buffered, defer: false)
-        window.title = "Ketchup"
+        window.title = isTestBuild ? "Ketchup Test" : "Ketchup"
         window.minSize = NSSize(width: 380, height: 560)
-        window.backgroundColor = NSColor(calibratedRed: 0.086, green: 0.075, blue: 0.059, alpha: 1)
-        window.contentView = web
+        window.backgroundColor = AppDelegate.plainBack
+
+        // The page sits on top of two plain views that only show for a see-through look: the blurred desktop
+        // (glassView) and a colour wash over it (tintView). Both are hidden until the page asks with "glass|on|...".
+        let root = NSView(frame: NSRect(x: 0, y: 0, width: 900, height: 760))
+        glassView.blendingMode = .behindWindow
+        glassView.state = .active            // keep the blur when Ketchup is not the app in front
+        glassView.isHidden = true
+        tintView.wantsLayer = true
+        tintView.isHidden = true
+        let layers: [NSView] = [glassView, tintView, web]
+        for v in layers {
+            v.translatesAutoresizingMaskIntoConstraints = false
+            root.addSubview(v)
+        }
+        window.contentView = root
+        var pins = [NSLayoutConstraint]()
+        for v in [glassView, tintView] as [NSView] {
+            pins += [v.topAnchor.constraint(equalTo: root.topAnchor), v.bottomAnchor.constraint(equalTo: root.bottomAnchor),
+                     v.leadingAnchor.constraint(equalTo: root.leadingAnchor), v.trailingAnchor.constraint(equalTo: root.trailingAnchor)]
+        }
+        // The page always starts below the title bar, also when the blur runs up behind the title bar.
+        let pageTop = (window.contentLayoutGuide as? NSLayoutGuide)?.topAnchor ?? root.topAnchor
+        pins += [web.topAnchor.constraint(equalTo: pageTop), web.bottomAnchor.constraint(equalTo: root.bottomAnchor),
+                 web.leadingAnchor.constraint(equalTo: root.leadingAnchor), web.trailingAnchor.constraint(equalTo: root.trailingAnchor)]
+        NSLayoutConstraint.activate(pins)
+
         window.center()
-        window.setFrameAutosaveName("TomatoTimerMain")
+        window.setFrameAutosaveName(isTestBuild ? "KetchupTestMain" : "TomatoTimerMain")
+        // Start the way the window was left (see-through or not), so it does not flash dark while the page loads.
+        if let last = UserDefaults.standard.string(forKey: "glassState"),
+           !NSWorkspace.shared.accessibilityDisplayShouldReduceTransparency { glassMessage(last) }
+        NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(transparencySettingChanged),
+            name: NSWorkspace.accessibilityDisplayOptionsDidChangeNotification, object: nil)
         window.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
 
         web.load(URLRequest(url: URL(string: "tomato://app/index.html")!))
 
+        #if !KETCHUP_TEST
         updateQueue.asyncAfter(deadline: .now() + 4) { [weak self] in
             self?.checkForUpdate()
         }
         // Also look for updates every 30 minutes while the app stays open (one check at a time, on its own queue).
         Timer.scheduledTimer(withTimeInterval: 1800, repeats: true) { [weak self] _ in
             self?.updateQueue.async { self?.checkForUpdate() }
+        }
+        #endif
+    }
+
+    #if KETCHUP_TEST
+    // A test build can be driven from Terminal, to check a change without clicking through it by hand:
+    //   open -n --stdout out.txt "Ketchup Test.app" --args -eval "<the body of a JavaScript function>"
+    // The body runs once the page has loaded; it may wait (await) and what it returns is printed after "EVAL: ".
+    // The window's own state is printed first, so a check does not depend on being able to see the screen.
+    var evalDone = false
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        let a = CommandLine.arguments
+        guard !evalDone, let i = a.firstIndex(of: "-eval"), i + 1 < a.count else { return }
+        evalDone = true
+        webView.callAsyncJavaScript(a[i + 1], arguments: [:], in: nil, in: .page) { result in
+            let w = self.window!
+            print("WINDOW: glass=\(self.glassOn) opaque=\(w.isOpaque) fullSize=\(w.styleMask.contains(.fullSizeContentView))"
+                + " frame=\(Int(w.frame.width))x\(Int(w.frame.height)) page=\(Int(webView.frame.width))x\(Int(webView.frame.height))"
+                + " visible=\(w.occlusionState.contains(.visible)) activeSpace=\(w.isOnActiveSpace) badge=\(NSApp.dockTile.badgeLabel ?? "-")")
+            switch result {
+            case .success(let v): print("EVAL: \(v)")
+            case .failure(let e): print("EVAL-ERROR: \(e)")
+            }
+            fflush(stdout)
+        }
+    }
+    #endif
+
+    // MARK: see-through window
+
+    static let plainBack = NSColor(calibratedRed: 0.086, green: 0.075, blue: 0.059, alpha: 1)
+    let glassView = NSVisualEffectView()
+    let tintView = NSView()
+    var glassOn = false
+
+    // "glass|on|#rrggbb|alpha 0-100|material|dark or light" turns the see-through window on (or updates it);
+    // "glass|off" puts the normal solid window back. The page sends it whenever the look, light/dark or mode changes.
+    func glassMessage(_ msg: String) {
+        let p = msg.split(separator: "|", maxSplits: 5, omittingEmptySubsequences: false).map(String.init)
+        guard p.count > 1, p[0] == "glass", let w = window else { return }
+        let wants = p[1] == "on" && p.count >= 4
+        // Never see-through while "Reduce transparency" is on in System Settings, whatever the page asks for.
+        let on = wants && !NSWorkspace.shared.accessibilityDisplayShouldReduceTransparency
+        if on {
+            let materials: [String: NSVisualEffectView.Material] = [
+                "hud": .hudWindow, "full": .fullScreenUI, "under": .underWindowBackground, "side": .sidebar,
+                "pop": .popover, "menu": .menu, "sheet": .sheet, "header": .headerView, "window": .windowBackground]
+            glassView.material = materials[p.count > 4 ? p[4] : ""] ?? .hudWindow
+            let dark = !(p.count > 5 && p[5] == "light")
+            glassView.appearance = NSAppearance(named: dark ? .vibrantDark : .vibrantLight)
+            let a = CGFloat(max(0, min(100, Int(p[3]) ?? 40))) / 100
+            tintView.layer?.backgroundColor = hexColor(p[2], fallback: AppDelegate.plainBack).withAlphaComponent(a).cgColor
+        }
+        UserDefaults.standard.set(wants ? msg : "glass|off", forKey: "glassState")   // what the page asked for, replayed at the next launch
+        if on == glassOn { return }
+        glassOn = on
+        glassView.isHidden = !on
+        tintView.isHidden = !on
+        // The blur runs up behind the title bar, so the whole window is one sheet of glass.
+        // Changing the style keeps the content area's size, which would make the window a title bar shorter or
+        // taller on every switch (and on every launch): put the frame back as it was.
+        let frame = w.frame
+        if on { w.styleMask.insert(.fullSizeContentView) } else { w.styleMask.remove(.fullSizeContentView) }
+        w.setFrame(frame, display: true)
+        w.titlebarAppearsTransparent = on
+        w.titleVisibility = on ? .hidden : .visible
+        w.isOpaque = !on
+        w.backgroundColor = on ? .clear : AppDelegate.plainBack
+        w.invalidateShadow()
+    }
+
+    // "Reduce transparency" was switched in System Settings while the app is open: tell the page whether a
+    // see-through window is on offer, put the solid window back if it is not, and let the page ask again if it is.
+    @objc func transparencySettingChanged() {
+        DispatchQueue.main.async {
+            let reduce = NSWorkspace.shared.accessibilityDisplayShouldReduceTransparency
+            if reduce { self.glassMessage(UserDefaults.standard.string(forKey: "glassState") ?? "glass|off") }
+            self.web?.evaluateJavaScript("window.__nativeGlass = \(reduce ? 0 : 1); if (window.__glassResync) window.__glassResync();", completionHandler: nil)
         }
     }
 
@@ -420,6 +564,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
             saveFile(name: p[1], base64: p[2])
         } else if kind == "openfile", p.count >= 3 {
             openFile(name: p[1], base64: p[2])
+        } else if kind == "badge", p.count >= 2 {
+            urgentCount = max(0, min(99, Int(p[1]) ?? 0))
+            showBadge()
+        } else if kind == "glass" {
+            glassMessage(msg)
         } else if kind == "autostart", p.count >= 2 {
             setAutostart(p[1] == "on")
         } else if kind == "link", p.count >= 2 {
@@ -453,6 +602,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
     // Programs and scripts are never launched this way; those go through the Save box instead.
     // Open at login: a small LaunchAgent that opens this app when you log in (removed again when switched off).
     func setAutostart(_ on: Bool) {
+        if isTestBuild { return }
         let fm = FileManager.default
         let dir = fm.homeDirectoryForCurrentUser.appendingPathComponent("Library/LaunchAgents", isDirectory: true)
         let file = dir.appendingPathComponent("app.tomatotimer.lab.autostart.plist")
@@ -576,7 +726,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
     var lastAsked = ""        // the update the restart question was last shown for (main thread only)
     var builtNative = 0       // native version already rebuilt while this copy is running (update queue only)
     // Bump native-version.txt on GitHub together with TomatoTimer.swift when the Mac app itself changes.
-    let nativeVersion = 12
+    let nativeVersion = 13
 
     // Asks once per new update: saying "Later" is remembered until something newer arrives.
     // Never pulls you over from another app or desktop: if Ketchup isn't the app you're using, its Dock icon
@@ -656,9 +806,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         defer { rebuildNativeIfNeeded(fetch) }
         // Fetch the Dock icon once (a small picture); later launches use the saved copy.
         let iconFile = site.appendingPathComponent("app-icon.png")
-        if !fm.fileExists(atPath: iconFile.path), let pic = fetch("app-icon.png"), pic.count > 1000, NSImage(data: pic) != nil {
+        // iconRev goes up when app-icon.png changes on GitHub, so an icon already on this Mac is fetched again once.
+        let iconRev = 2, haveRev = UserDefaults.standard.integer(forKey: "iconRev")
+        if !fm.fileExists(atPath: iconFile.path) || haveRev < iconRev, let pic = fetch("app-icon.png"), pic.count > 1000, NSImage(data: pic) != nil {
             try? fm.createDirectory(at: site, withIntermediateDirectories: true)
             try? pic.write(to: iconFile, options: .atomic)
+            UserDefaults.standard.set(iconRev, forKey: "iconRev")
             DispatchQueue.main.async { [weak self] in self?.applyDockIcon() }
         }
         guard let vdata = fetch("version.txt"),

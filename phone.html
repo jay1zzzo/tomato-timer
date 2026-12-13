@@ -17,7 +17,9 @@ var LOOK_BG = { studio: ['#f2f3f5', '#17191c'], tomato: ['#d8432d', '#2b1410'], 
 function readLook() {
   var look = { look: '', accent: 'tomato', mode: 'dark', at: 0 };
   try { var l = JSON.parse(localStorage.getItem(LOOK_KEY) || 'null'); if (l) { if (typeof l.look === 'string') look.look = l.look; if (l.accent) look.accent = l.accent; if (l.mode) look.mode = l.mode; look.at = +l.at || 0; look.rev = +l.rev || 0; look.dirty = l.dirty ? 1 : 0; } } catch (e) {}
-  if (!LOOK_BG[look.look]) look.look = '';
+  // A look this page has no colours for (Glass, from the computers) is kept as it is, so a change made here (light or
+  // dark) never resets it on every device; the page just shows its own colours.
+  if (typeof look.look !== 'string' || !/^[a-z]{0,20}$/.test(look.look)) look.look = '';
   return look;
 }
 // A look (the same five as the desktop app) sets all the colours; without one, the page keeps its own accent colour.
@@ -26,7 +28,7 @@ function applyLook() {
   var light = look.mode === 'light' || (look.mode === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches);
   de.setAttribute('data-mode', light ? 'light' : 'dark');
   var tc = document.getElementById('themeColor');
-  if (look.look) {
+  if (look.look && LOOK_BG[look.look]) {
     de.setAttribute('data-look', look.look);
     de.style.removeProperty('--accent'); de.style.removeProperty('--on-accent');
     if (tc) tc.setAttribute('content', LOOK_BG[look.look][light ? 0 : 1]);
@@ -724,7 +726,7 @@ applyLook();
       }
       var choosing = $('sheet').className.indexOf('on') >= 0 || Date.now() - lookLocalAt < 15000;
       if (theirs <= seen || choosing) return;
-      l.look = LOOK_BG[r.look] ? r.look : '';
+      l.look = typeof r.look === 'string' && /^[a-z]{0,20}$/.test(r.look) ? r.look : '';
       if (r.mode === 'light' || r.mode === 'dark' || r.mode === 'auto') l.mode = r.mode;
       l.rev = theirs; writeLook(l); applyLook();
     }).catch(function () {});
