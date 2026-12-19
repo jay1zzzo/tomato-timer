@@ -98,8 +98,9 @@ final class MiniPanel: NSPanel {
     // The float timer, redesigned (Ketchup 1.2): a frosted-glass card like the page's Glass look. The play button wears
     // the time left as a ring; the time and the task sit beside it. It takes its tint from the page's Glass colour
     // ("piptone") and turns dark red with a red ring in focus mode ("pipmode").
-    static let W: CGFloat = 236
-    static let H: CGFloat = 52
+    static let W: CGFloat = 214
+    static let H: CGFloat = 44
+    static let narrowW: CGFloat = 132
     let blur = NSVisualEffectView(frame: NSRect(x: 0, y: 0, width: 236, height: 58))
     let tint = NSView(frame: NSRect(x: 0, y: 0, width: 236, height: 58))
     let timeLabel = NSTextField(labelWithString: "25:00")
@@ -137,22 +138,22 @@ final class MiniPanel: NSPanel {
         blur.blendingMode = .behindWindow
         blur.state = .active
         blur.wantsLayer = true
-        blur.layer?.cornerRadius = 9
+        blur.layer?.cornerRadius = 6
         blur.layer?.masksToBounds = true
         contentView = blur
         tint.wantsLayer = true
-        tint.layer?.cornerRadius = 9
+        tint.layer?.cornerRadius = 6
         tint.layer?.borderWidth = 1
         tint.autoresizingMask = [.width, .height]
         blur.addSubview(tint)
         // Progress ring round the play button: time left, starting full.
         ringHost.wantsLayer = true
-        let path = CGPath(ellipseIn: CGRect(x: 1.5, y: 1.5, width: 35, height: 35), transform: nil)
+        let path = CGPath(ellipseIn: CGRect(x: 1, y: 1, width: 28, height: 28), transform: nil)
         for l in [ringTrack, ringFill] {
             l.path = path
             l.fillColor = NSColor.clear.cgColor
             l.lineWidth = 2
-            l.frame = CGRect(x: 0, y: 0, width: 38, height: 38)
+            l.frame = CGRect(x: 0, y: 0, width: 30, height: 30)
             ringHost.layer?.addSublayer(l)
         }
         ringFill.lineCap = .butt
@@ -162,7 +163,7 @@ final class MiniPanel: NSPanel {
         blur.addSubview(ringHost)
         button.isBordered = false
         button.wantsLayer = true
-        button.layer?.cornerRadius = 14
+        button.layer?.cornerRadius = 11
         button.imagePosition = .imageOnly
         button.imageScaling = .scaleNone
         button.toolTip = "Start or pause"
@@ -170,10 +171,10 @@ final class MiniPanel: NSPanel {
         button.action = #selector(tapped)
         blur.addSubview(button)
         setPlayIcon(running: false)
-        timeLabel.font = NSFont.monospacedDigitSystemFont(ofSize: 23, weight: .heavy)
+        timeLabel.font = NSFont.monospacedDigitSystemFont(ofSize: 20, weight: .heavy)
         timeLabel.textColor = NSColor(calibratedWhite: 0.98, alpha: 1)
         blur.addSubview(timeLabel)
-        tagLabel.font = NSFont.systemFont(ofSize: 11, weight: .semibold)
+        tagLabel.font = NSFont.systemFont(ofSize: 10.5, weight: .semibold)
         tagLabel.textColor = NSColor(calibratedWhite: 1, alpha: 0.72)
         tagLabel.lineBreakMode = .byTruncatingTail
         tagLabel.maximumNumberOfLines = 1
@@ -192,10 +193,10 @@ final class MiniPanel: NSPanel {
         closeButton.alphaValue = 0
         blur.addTrackingArea(NSTrackingArea(rect: .zero, options: [.mouseEnteredAndExited, .activeAlways, .inVisibleRect], owner: self, userInfo: nil))
         applyColours(animated: false)
-        layout(width: 172, showTask: false)
+        layout(width: MiniPanel.narrowW, showTask: false)
         if let screen = NSScreen.main {
             let f = screen.visibleFrame
-            setFrameOrigin(NSPoint(x: f.maxX - 172 - 24, y: f.minY + 24))
+            setFrameOrigin(NSPoint(x: f.maxX - MiniPanel.narrowW - 24, y: f.minY + 24))
         }
     }
     // The page's Glass colour: a tint for the card and the ink used on the white play button.
@@ -261,7 +262,7 @@ final class MiniPanel: NSPanel {
     func setPlayIcon(running: Bool) {
         isRunning = running
         if #available(macOS 11.0, *), let img = NSImage(systemSymbolName: running ? "pause.fill" : "play.fill", accessibilityDescription: running ? "Pause" : "Start") {
-            button.image = img.withSymbolConfiguration(NSImage.SymbolConfiguration(pointSize: 11, weight: .bold))
+            button.image = img.withSymbolConfiguration(NSImage.SymbolConfiguration(pointSize: 9, weight: .heavy))
             button.title = ""
         } else {
             button.image = nil
@@ -271,15 +272,14 @@ final class MiniPanel: NSPanel {
     }
     private func layout(width W: CGFloat, showTask: Bool) {
         let H = MiniPanel.H
-        ringHost.frame = NSRect(x: 10, y: (H - 38) / 2, width: 38, height: 38)
-        button.frame = NSRect(x: 15, y: (H - 28) / 2, width: 28, height: 28)
+        ringHost.frame = NSRect(x: 8, y: (H - 30) / 2, width: 30, height: 30)
+        button.frame = NSRect(x: 12, y: (H - 22) / 2, width: 22, height: 22)
+        closeButton.frame = NSRect(x: W - 19, y: (H - 13) / 2, width: 13, height: 13)
         if showTask {
-            timeLabel.frame = NSRect(x: 57, y: 21, width: 110, height: 28)
-            tagLabel.frame = NSRect(x: 58, y: 7, width: W - 58 - 14, height: 15)
-            closeButton.frame = NSRect(x: W - 22, y: H - 20, width: 14, height: 14)
+            timeLabel.frame = NSRect(x: 45, y: 18, width: 76, height: 24)
+            tagLabel.frame = NSRect(x: 46, y: 5, width: W - 46 - 24, height: 14)
         } else {
-            timeLabel.frame = NSRect(x: 57, y: (H - 28) / 2, width: 90, height: 28)
-            closeButton.frame = NSRect(x: W - 20, y: H - 19, width: 14, height: 14)
+            timeLabel.frame = NSRect(x: 45, y: (H - 24) / 2, width: 70, height: 24)
         }
     }
     func showExtras(_ show: Bool) {
@@ -314,7 +314,7 @@ final class MiniPanel: NSPanel {
         let showTask = !tag.isEmpty && !modeNames.contains(tag.lowercased())
         tagLabel.stringValue = showTask ? tag : ""
         tagLabel.isHidden = !showTask
-        let W: CGFloat = showTask ? MiniPanel.W : 172
+        let W: CGFloat = showTask ? MiniPanel.W : MiniPanel.narrowW
         if abs(frame.size.width - W) > 1 || abs(frame.size.height - MiniPanel.H) > 1 {
             // Keep the right edge where it was, so the card grows or shrinks towards the left.
             setFrame(NSRect(x: frame.maxX - W, y: frame.origin.y, width: W, height: MiniPanel.H), display: true)
@@ -756,7 +756,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
     var lastAsked = ""        // the update the restart question was last shown for (main thread only)
     var builtNative = 0       // native version already rebuilt while this copy is running (update queue only)
     // Bump native-version.txt on GitHub together with TomatoTimer.swift when the Mac app itself changes.
-    let nativeVersion = 19
+    let nativeVersion = 20
 
     // Updates must be signed with the release key kept on Jason's Mac (tools/sign.swift). The app only uses a
     // downloaded page, icon or app code if <file>.sig verifies against this public key for that exact name and
