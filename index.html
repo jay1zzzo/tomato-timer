@@ -1528,6 +1528,18 @@
   html[data-look=glass][data-theme=dark] .next-go { background: var(--focus); color: #06162e; }
   @media (prefers-reduced-motion: reduce) { .next-go:active { scale: none; } }
 
+  /* Next up on the timer screen: a compact card, the task's words on the left, Start on the right. */
+  .now-next { display: flex; align-items: center; gap: 14px; max-width: min(460px, calc(100vw - 32px)); padding: 8px 8px 8px 16px; border-radius: 16px;
+    border: 1px solid color-mix(in srgb, var(--accent, var(--focus)) 40%, transparent); background: color-mix(in srgb, var(--accent, var(--focus)) 8%, transparent); }
+  .now-next-info { appearance: none; flex: 1; min-width: 0; display: grid; gap: 2px; text-align: left; padding: 2px 0; border: 0; background: none; color: var(--ink); font: inherit; cursor: pointer; }
+  .now-next-title { font-size: 15px; font-weight: 600; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .now-next .next-go { margin: 0; flex: none; }
+  .now-next-info:focus-visible { outline: 2px solid var(--accent, var(--focus)); outline-offset: 4px; border-radius: 8px; }
+  html[data-look=glass] .now-next { background: var(--pill); border-color: var(--glass-edge); box-shadow: inset 0 1px 0 var(--glass-hi), 0 6px 18px var(--glass-drop); }
+  html[data-look=glass] .now-next-title { text-shadow: 0 1px 6px rgba(6,16,60,.25); }
+  html[data-look=glass] .now-next .next-eyebrow { color: color-mix(in srgb, var(--ink) 78%, transparent); }
+  body.timer-running .now-next { opacity: .9; }
+
   /* ---- Smoothness (60 fps): panels that slide get their own layer so the page under them isn't redrawn each frame,
      scrolling a list doesn't drag the page, and buttons answer a press straight away. ---- */
   .drawer, .spanel { will-change: transform, opacity; }
@@ -2097,11 +2109,11 @@ html[data-layout=rail] .lg-long{display:none}
 
 <script>
 (function () {
-  var APP_VERSION = 104;          // build number: only for update checks, never shown
+  var APP_VERSION = 105;          // build number: only for update checks, never shown
   var VERSION_NAME = '1.2';       // what you see; tools/release.py sets both
   var UPDATE_BASE = 'https://raw.githubusercontent.com/jay1zzzo/tomato-timer/main';
   // Once per new version: say what changed. tools/release.py writes WHATS_NEW.
-  var WHATS_NEW = 'Ketchup 1.2, tonight’s updates: a proper update screen, then a list of what’s new; focus mode, so starting a focus session shifts the whole app into a warmer, darker tone with one sweep round the timer; a Next up card in Today with one Start button; the timer ring glides smoothly and starts full; faster, more accurate timer; crisper switches and buttons; the content calendar, files panel, reminders and long-break setting are removed (their saved data stays in your private data repo); fewer blurred buttons in Glass.';
+  var WHATS_NEW = 'Ketchup 1.2, tonight’s updates: Next up on the timer screen too, with one Start button; a proper update screen, then a list of what’s new; focus mode, so starting a focus session shifts the whole app into a warmer, darker tone with one sweep round the timer; a Next up card in Today; the timer ring glides smoothly and starts full; faster, more accurate timer; crisper switches and buttons; the content calendar, files panel, reminders and long-break setting are removed (their saved data stays in your private data repo); fewer blurred buttons in Glass.';
   // After an update: a short install screen (the steps really happened just before: the app downloaded the
   // new version, checked its signature and installed it), then a What's new card with the changes as points.
   (function () {
@@ -3574,8 +3586,8 @@ html[data-layout=rail] .lg-long{display:none}
       clearTimeout(engageTimer); engageTimer = setTimeout(function () { de.removeAttribute('data-engaging'); }, 1200);
     }
     wasEngaged = on;
-    // The Next up button's words depend on whether a timer is running: keep them right while the list is open.
-    if (state.running !== lastRunning) { lastRunning = state.running; if (document.body.classList.contains('drawer-open')) renderList(); }
+    // The Next up buttons' words depend on whether a timer is running: keep them right on the timer screen and in the list.
+    if (state.running !== lastRunning) { var first = lastRunning === null; lastRunning = state.running; if (!first) { renderNow(); if (document.body.classList.contains('drawer-open')) renderList(); } }
   }
   var lastRunning = null;
 
@@ -5302,14 +5314,35 @@ html[data-layout=rail] .lg-long{display:none}
       els.now.appendChild(actions);
       return;
     }
-    var n = openCount();
-    var label = todayTasks().length === 0 ? 'Add today’s tasks'
-      : n === 0 ? 'All done today · add more'
-      : 'Pick a task · ' + n + ' open';
+    var n = openCount(), nx = n ? nextUpTask() : null;
+    if (nx) {
+      // Next up, on the timer screen too: the top task and one button that starts on it. The words open the list.
+      var box = el('div', 'now-next');
+      var info = el('button', 'now-next-info');
+      info.type = 'button'; info.title = 'Open the list';
+      info.appendChild(el('span', 'next-eyebrow', 'Next up' + (n > 1 ? ' \u00b7 ' + (n - 1) + ' more' : ' \u00b7 last one today')));
+      info.appendChild(el('span', 'now-next-title', nx.title));
+      info.addEventListener('click', openDrawer);
+      var go = el('button', 'next-go', state.running ? 'Focus on this' : 'Start ' + state.durations.focus + ' min');
+      go.type = 'button';
+      go.addEventListener('click', function () { var was = state.running; focusOn(nx.id); if (!was) toggleRunning(); });
+      box.appendChild(info); box.appendChild(go);
+      els.now.appendChild(box);
+      return;
+    }
+    var label = todayTasks().length === 0 ? 'Add today’s tasks' : 'All done today · add more';
     var pick = el('button', 'now-pick', label);
     pick.type = 'button';
     pick.addEventListener('click', openDrawer);
     els.now.appendChild(pick);
+  }
+  // The same task the Today list puts in its Next up card: starred first, then your own order.
+  function nextUpTask() {
+    var open = todayTasks().filter(function (t) { return !t.done; });
+    var ord = function (t) { return t.ord === undefined ? 1e12 : t.ord; };
+    return open.map(function (t, i) { return { t: t, i: i }; }).sort(function (a, b) {
+      return (b.t.starred ? 1 : 0) - (a.t.starred ? 1 : 0) || ord(a.t) - ord(b.t) || a.i - b.i;
+    }).map(function (x) { return x.t; })[0] || null;
   }
 
   function renderTasks() {
