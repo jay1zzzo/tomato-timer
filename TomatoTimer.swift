@@ -99,7 +99,7 @@ final class MiniPanel: NSPanel {
     // the time left as a ring; the time and the task sit beside it. It takes its tint from the page's Glass colour
     // ("piptone") and turns dark red with a red ring in focus mode ("pipmode").
     static let W: CGFloat = 236
-    static let H: CGFloat = 58
+    static let H: CGFloat = 52
     let blur = NSVisualEffectView(frame: NSRect(x: 0, y: 0, width: 236, height: 58))
     let tint = NSView(frame: NSRect(x: 0, y: 0, width: 236, height: 58))
     let timeLabel = NSTextField(labelWithString: "25:00")
@@ -137,11 +137,11 @@ final class MiniPanel: NSPanel {
         blur.blendingMode = .behindWindow
         blur.state = .active
         blur.wantsLayer = true
-        blur.layer?.cornerRadius = 20
+        blur.layer?.cornerRadius = 9
         blur.layer?.masksToBounds = true
         contentView = blur
         tint.wantsLayer = true
-        tint.layer?.cornerRadius = 20
+        tint.layer?.cornerRadius = 9
         tint.layer?.borderWidth = 1
         tint.autoresizingMask = [.width, .height]
         blur.addSubview(tint)
@@ -151,11 +151,11 @@ final class MiniPanel: NSPanel {
         for l in [ringTrack, ringFill] {
             l.path = path
             l.fillColor = NSColor.clear.cgColor
-            l.lineWidth = 2.5
+            l.lineWidth = 2
             l.frame = CGRect(x: 0, y: 0, width: 38, height: 38)
             ringHost.layer?.addSublayer(l)
         }
-        ringFill.lineCap = .round
+        ringFill.lineCap = .butt
         ringFill.strokeEnd = 1
         // Start at the top and run clockwise (the layer's own y axis points up, so mirror it).
         ringFill.setAffineTransform(CGAffineTransform(a: 0, b: 1, c: 1, d: 0, tx: 0, ty: 0))
@@ -170,10 +170,10 @@ final class MiniPanel: NSPanel {
         button.action = #selector(tapped)
         blur.addSubview(button)
         setPlayIcon(running: false)
-        timeLabel.font = NSFont.monospacedDigitSystemFont(ofSize: 22, weight: .semibold)
+        timeLabel.font = NSFont.monospacedDigitSystemFont(ofSize: 23, weight: .heavy)
         timeLabel.textColor = NSColor(calibratedWhite: 0.98, alpha: 1)
         blur.addSubview(timeLabel)
-        tagLabel.font = NSFont.systemFont(ofSize: 11.5, weight: .medium)
+        tagLabel.font = NSFont.systemFont(ofSize: 11, weight: .semibold)
         tagLabel.textColor = NSColor(calibratedWhite: 1, alpha: 0.72)
         tagLabel.lineBreakMode = .byTruncatingTail
         tagLabel.maximumNumberOfLines = 1
@@ -225,9 +225,9 @@ final class MiniPanel: NSPanel {
         let lightCard = light && !engaged
         blur.appearance = NSAppearance(named: lightCard ? .aqua : .darkAqua)
         blur.material = lightCard ? .popover : .hudWindow
-        let bg = engaged ? NSColor(calibratedRed: 0.08, green: 0.008, blue: 0.02, alpha: 0.78)
+        let bg = engaged ? NSColor(calibratedRed: 0.06, green: 0.005, blue: 0.015, alpha: 0.88)
                          : toneTint.withAlphaComponent(lightCard ? 0.55 : 0.62)
-        let edge = engaged ? red.withAlphaComponent(0.5) : (lightCard ? NSColor(calibratedWhite: 0, alpha: 0.10) : NSColor(calibratedWhite: 1, alpha: 0.26))
+        let edge = engaged ? red.withAlphaComponent(0.7) : (lightCard ? NSColor(calibratedWhite: 0, alpha: 0.14) : NSColor(calibratedWhite: 1, alpha: 0.32))
         let track = engaged ? red.withAlphaComponent(0.22) : (lightCard ? accentC.withAlphaComponent(0.2) : NSColor(calibratedWhite: 1, alpha: 0.24))
         let fill = engaged ? red : (lightCard ? accentC : NSColor.white)
         let btnBg = engaged ? NSColor.clear : (lightCard ? accentC : NSColor.white)
@@ -274,12 +274,12 @@ final class MiniPanel: NSPanel {
         ringHost.frame = NSRect(x: 10, y: (H - 38) / 2, width: 38, height: 38)
         button.frame = NSRect(x: 15, y: (H - 28) / 2, width: 28, height: 28)
         if showTask {
-            timeLabel.frame = NSRect(x: 58, y: 25, width: 110, height: 27)
-            tagLabel.frame = NSRect(x: 59, y: 9, width: W - 59 - 14, height: 16)
-            closeButton.frame = NSRect(x: W - 24, y: H - 23, width: 16, height: 16)
+            timeLabel.frame = NSRect(x: 57, y: 21, width: 110, height: 28)
+            tagLabel.frame = NSRect(x: 58, y: 7, width: W - 58 - 14, height: 15)
+            closeButton.frame = NSRect(x: W - 22, y: H - 20, width: 14, height: 14)
         } else {
-            timeLabel.frame = NSRect(x: 58, y: (H - 27) / 2, width: 90, height: 27)
-            closeButton.frame = NSRect(x: W - 22, y: H - 21, width: 16, height: 16)
+            timeLabel.frame = NSRect(x: 57, y: (H - 28) / 2, width: 90, height: 28)
+            closeButton.frame = NSRect(x: W - 20, y: H - 19, width: 14, height: 14)
         }
     }
     func showExtras(_ show: Bool) {
@@ -756,7 +756,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
     var lastAsked = ""        // the update the restart question was last shown for (main thread only)
     var builtNative = 0       // native version already rebuilt while this copy is running (update queue only)
     // Bump native-version.txt on GitHub together with TomatoTimer.swift when the Mac app itself changes.
-    let nativeVersion = 18
+    let nativeVersion = 19
 
     // Updates must be signed with the release key kept on Jason's Mac (tools/sign.swift). The app only uses a
     // downloaded page, icon or app code if <file>.sig verifies against this public key for that exact name and
