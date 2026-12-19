@@ -2208,6 +2208,7 @@ html[data-layout=rail] .lg-long{display:none}
   <button type="button" class="ln-claude" data-app="claude://open" data-web="https://claude.ai/new" title="Claude" aria-label="Open Claude">C</button>
   <button type="button" class="ln-gpt" data-app="https://chatgpt.com/" data-web="https://chatgpt.com/" title="ChatGPT" aria-label="Open ChatGPT">GPT</button>
   <button type="button" class="ln-mail" data-app="https://mail.google.com/" data-web="https://mail.google.com/" title="Gmail" aria-label="Open Gmail"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 7 8.5-7"/></svg></button>
+  <button type="button" class="ln-study" data-app="https://www.youtube.com/watch?v=yYdC9ieX3SE&amp;list=RDyYdC9ieX3SE" data-web="https://www.youtube.com/watch?v=yYdC9ieX3SE&amp;list=RDyYdC9ieX3SE" title="Study instrumental" aria-label="Play study instrumental"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button>
   <button type="button" class="ln-push" id="pushBtn" title="Motivate me: plays one of your clips" aria-label="Motivate me: play a clip">&#9654;</button>
   <button type="button" class="ln-mot" id="motBtn" title="Motivation board" aria-label="Motivation board" aria-expanded="false">&ldquo;</button>
 </div>
@@ -2222,11 +2223,11 @@ html[data-layout=rail] .lg-long{display:none}
 
 <script>
 (function () {
-  var APP_VERSION = 116;          // build number: only for update checks, never shown
+  var APP_VERSION = 117;          // build number: only for update checks, never shown
   var VERSION_NAME = '1.2';       // what you see; tools/release.py sets both
   var UPDATE_BASE = 'https://raw.githubusercontent.com/jay1zzzo/tomato-timer/main';
   // Once per new version: say what changed. tools/release.py writes WHATS_NEW.
-  var WHATS_NEW = 'The float timer now opens neatly in the bottom-right corner of the screen Ketchup is on, 12 px in from the edge and above the Dock, and it stays fully on screen when it widens for a task name.';
+  var WHATS_NEW = 'A study instrumental button in the bottom-left row, after Gmail: the music note opens your study mix on YouTube.';
   // After an update: a short install screen (the steps really happened just before: the app downloaded the
   // new version, checked its signature and installed it), then a What's new card with the changes as points.
   (function () {

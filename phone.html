@@ -982,11 +982,11 @@ applyLook();
       var it = { id: 'b' + newId(), type: 'i', fid: fid, x: 0.25, y: bdNextY(), rot: 0, size: 240 }; bd.items.push(it); bdChanged(it); }); });
   });
 
-  var PHONE_VERSION = 116;        // build number: only for update checks, never shown
+  var PHONE_VERSION = 117;        // build number: only for update checks, never shown
   var VERSION_NAME = '1.2';       // what you see; tools/release.py sets both
   $('ver').textContent = 'Ketchup ' + VERSION_NAME;
   // Once per new version: say what changed. tools/release.py writes WHATS_NEW.
-  var WHATS_NEW = 'The float timer now opens neatly in the bottom-right corner of the screen Ketchup is on, 12 px in from the edge and above the Dock, and it stays fully on screen when it widens for a task name.';
+  var WHATS_NEW = 'A study instrumental button in the bottom-left row, after Gmail: the music note opens your study mix on YouTube.';
   (function () {
     var k = 'ketchup-phone-seen-version', seen = 0;
     try { seen = +localStorage.getItem(k) || 0; localStorage.setItem(k, String(PHONE_VERSION)); } catch (e) { return; }
