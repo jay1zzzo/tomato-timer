@@ -26,6 +26,7 @@ func supportDir() -> URL {
 func hexColor(_ hex: String, fallback: NSColor) -> NSColor {
     var s = hex.trimmingCharacters(in: .whitespaces)
     if s.hasPrefix("#") { s.removeFirst() }
+    if s.count == 3 { s = s.map { "\($0)\($0)" }.joined() }   // #fff -> #ffffff
     guard s.count == 6, let n = UInt32(s, radix: 16) else { return fallback }
     return NSColor(calibratedRed: CGFloat((n >> 16) & 255) / 255,
                    green: CGFloat((n >> 8) & 255) / 255,
@@ -113,6 +114,10 @@ final class MiniPanel: NSPanel {
     var toneTint = NSColor(calibratedRed: 0.12, green: 0.25, blue: 0.59, alpha: 1)
     var toneInk = NSColor(calibratedRed: 0.11, green: 0.28, blue: 0.71, alpha: 1)
     let red = NSColor(calibratedRed: 1, green: 0.176, blue: 0.29, alpha: 1)
+    // Light looks get a light card: pale frosted glass, dark text, and the look's accent on the ring and button.
+    var light = false
+    var accentC = NSColor(calibratedRed: 1, green: 0.42, blue: 0.29, alpha: 1)
+    var lastAccent = ""
 
     init() {
         super.init(contentRect: NSRect(x: 0, y: 0, width: MiniPanel.W, height: MiniPanel.H),
@@ -200,6 +205,14 @@ final class MiniPanel: NSPanel {
         lastTone = t + ink
         toneTint = hexColor(t, fallback: toneTint)
         toneInk = hexColor(ink, fallback: toneInk)
+        // The icon sits on a white button, so a pale ink (dark Glass sends white) becomes near-black.
+        if let ik = toneInk.usingColorSpace(.deviceRGB),
+           0.2126 * ik.redComponent + 0.7152 * ik.greenComponent + 0.0722 * ik.blueComponent > 0.6 { toneInk = NSColor(calibratedWhite: 0.1, alpha: 1) }
+        if let rgb = toneTint.usingColorSpace(.deviceRGB) {
+            light = 0.2126 * rgb.redComponent + 0.7152 * rgb.greenComponent + 0.0722 * rgb.blueComponent > 0.6
+        }
+        blur.appearance = NSAppearance(named: light ? .aqua : .darkAqua)
+        blur.material = light ? .popover : .hudWindow
         applyColours(animated: true)
     }
     func setEngaged(_ on: Bool) {
@@ -208,11 +221,19 @@ final class MiniPanel: NSPanel {
         applyColours(animated: true)
     }
     private func applyColours(animated: Bool) {
-        let bg = engaged ? NSColor(calibratedRed: 0.08, green: 0.008, blue: 0.02, alpha: 0.78) : toneTint.withAlphaComponent(0.42)
-        let edge = engaged ? red.withAlphaComponent(0.5) : NSColor(calibratedWhite: 1, alpha: 0.26)
-        let track = engaged ? red.withAlphaComponent(0.22) : NSColor(calibratedWhite: 1, alpha: 0.24)
-        let fill = engaged ? red : NSColor.white
-        let btnBg = engaged ? NSColor.clear : NSColor.white
+        // Focus mode is always the dark red card; otherwise the card follows the look, light or dark.
+        let lightCard = light && !engaged
+        blur.appearance = NSAppearance(named: lightCard ? .aqua : .darkAqua)
+        blur.material = lightCard ? .popover : .hudWindow
+        let bg = engaged ? NSColor(calibratedRed: 0.08, green: 0.008, blue: 0.02, alpha: 0.78)
+                         : toneTint.withAlphaComponent(lightCard ? 0.55 : 0.62)
+        let edge = engaged ? red.withAlphaComponent(0.5) : (lightCard ? NSColor(calibratedWhite: 0, alpha: 0.10) : NSColor(calibratedWhite: 1, alpha: 0.26))
+        let track = engaged ? red.withAlphaComponent(0.22) : (lightCard ? accentC.withAlphaComponent(0.2) : NSColor(calibratedWhite: 1, alpha: 0.24))
+        let fill = engaged ? red : (lightCard ? accentC : NSColor.white)
+        let btnBg = engaged ? NSColor.clear : (lightCard ? accentC : NSColor.white)
+        timeLabel.textColor = lightCard ? NSColor(calibratedWhite: 0.1, alpha: 1) : NSColor(calibratedWhite: 0.98, alpha: 1)
+        tagLabel.textColor = lightCard ? NSColor(calibratedWhite: 0.1, alpha: 0.62) : NSColor(calibratedWhite: 1, alpha: 0.72)
+        closeButton.contentTintColor = lightCard ? NSColor(calibratedWhite: 0, alpha: 0.55) : NSColor(calibratedWhite: 1, alpha: 0.7)
         set(tint.layer, "backgroundColor", bg.cgColor, animated)
         set(tint.layer, "borderColor", edge.cgColor, animated)
         set(ringTrack, "strokeColor", track.cgColor, animated)
@@ -220,7 +241,10 @@ final class MiniPanel: NSPanel {
         set(button.layer, "backgroundColor", btnBg.cgColor, animated)
         button.layer?.borderWidth = engaged ? 1 : 0
         button.layer?.borderColor = red.withAlphaComponent(0.55).cgColor
-        button.contentTintColor = engaged ? NSColor(calibratedRed: 1, green: 0.42, blue: 0.49, alpha: 1) : toneInk
+        var onAccent = NSColor.white
+        if let rgb = accentC.usingColorSpace(.deviceRGB),
+           0.2126 * rgb.redComponent + 0.7152 * rgb.greenComponent + 0.0722 * rgb.blueComponent > 0.6 { onAccent = NSColor(calibratedWhite: 0.08, alpha: 1) }
+        button.contentTintColor = engaged ? NSColor(calibratedRed: 1, green: 0.42, blue: 0.49, alpha: 1) : (lightCard ? onAccent : toneInk)
     }
     private func set(_ layer: CALayer?, _ key: String, _ to: CGColor, _ animated: Bool) {
         guard let layer = layer else { return }
@@ -297,6 +321,11 @@ final class MiniPanel: NSPanel {
         }
         layout(width: W, showTask: showTask)
         if running != isRunning || button.image == nil { setPlayIcon(running: running) }
+        if accent != lastAccent {
+            lastAccent = accent
+            accentC = hexColor(accent, fallback: accentC)
+            if light { applyColours(animated: true) }
+        }
         // The page sends time used (0-100); the ring shows time left, so it starts full and empties.
         let left = 1 - CGFloat(max(0, min(100, pct))) / 100
         CATransaction.begin()
@@ -727,7 +756,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
     var lastAsked = ""        // the update the restart question was last shown for (main thread only)
     var builtNative = 0       // native version already rebuilt while this copy is running (update queue only)
     // Bump native-version.txt on GitHub together with TomatoTimer.swift when the Mac app itself changes.
-    let nativeVersion = 17
+    let nativeVersion = 18
 
     // Updates must be signed with the release key kept on Jason's Mac (tools/sign.swift). The app only uses a
     // downloaded page, icon or app code if <file>.sig verifies against this public key for that exact name and

@@ -683,6 +683,8 @@
   /* While a focus session is running, the controls and task buttons step back; point at one and it comes back.
      The edge buttons, mode switch, ring and status are handled by focus mode further down. */
   html[data-timer=focus] body.focusing.timer-running :is(.controls,.seeds,.now-eyebrow,.now-actions,.now-edit,.lod,details.settings,.board-credit){opacity:.32;transition:opacity .6s ease}
+  /* Session lengths goes completely while you focus (in focus mode and over photos), not just dimmed. */
+  html[data-engaged] details.settings, body.photo-mode.timer-running details.settings{opacity:0!important;visibility:hidden;pointer-events:none;transition:opacity .6s ease,visibility 0s linear .6s}
   html[data-timer=focus] body.focusing.timer-running :is(.controls,.seeds,.now-actions,.now-edit,.lod,details.settings):is(:hover,:focus-within){opacity:1;transition-duration:.2s}
   html[data-timer=focus] body.focusing.timer-running .now.has-task:hover :is(.now-eyebrow,.now-actions,.now-edit){opacity:1;transition-duration:.2s}
   @media (prefers-reduced-motion: reduce) { .now-title { transition: none; } .now.has-task:hover .now-title { transform: none; } }
@@ -2198,11 +2200,11 @@ html[data-layout=rail] .lg-long{display:none}
 
 <script>
 (function () {
-  var APP_VERSION = 109;          // build number: only for update checks, never shown
+  var APP_VERSION = 110;          // build number: only for update checks, never shown
   var VERSION_NAME = '1.2';       // what you see; tools/release.py sets both
   var UPDATE_BASE = 'https://raw.githubusercontent.com/jay1zzzo/tomato-timer/main';
   // Once per new version: say what changed. tools/release.py writes WHATS_NEW.
-  var WHATS_NEW = 'The float timer no longer has a mail button; only close shows when you hover.';
+  var WHATS_NEW = 'The float timer follows light looks too: a pale frosted card with dark text and the look’s colour on the ring and button (Glass light stays blue, and the blue is stronger). Session lengths now disappears completely while you focus, including over your photos.';
   // After an update: a short install screen (the steps really happened just before: the app downloaded the
   // new version, checked its signature and installed it), then a What's new card with the changes as points.
   (function () {
