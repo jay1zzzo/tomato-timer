@@ -982,11 +982,11 @@ applyLook();
       var it = { id: 'b' + newId(), type: 'i', fid: fid, x: 0.25, y: bdNextY(), rot: 0, size: 240 }; bd.items.push(it); bdChanged(it); }); });
   });
 
-  var PHONE_VERSION = 105;        // build number: only for update checks, never shown
+  var PHONE_VERSION = 106;        // build number: only for update checks, never shown
   var VERSION_NAME = '1.2';       // what you see; tools/release.py sets both
   $('ver').textContent = 'Ketchup ' + VERSION_NAME;
   // Once per new version: say what changed. tools/release.py writes WHATS_NEW.
-  var WHATS_NEW = 'Ketchup 1.2, tonight’s updates: Next up on the timer screen too, with one Start button; a proper update screen, then a list of what’s new; focus mode, so starting a focus session shifts the whole app into a warmer, darker tone with one sweep round the timer; a Next up card in Today; the timer ring glides smoothly and starts full; faster, more accurate timer; crisper switches and buttons; the content calendar, files panel, reminders and long-break setting are removed (their saved data stays in your private data repo); fewer blurred buttons in Glass.';
+  var WHATS_NEW = 'Ketchup 1.2, tonight’s updates: focus mode, like a car’s sport mode: when a focus session starts the screen goes dark, the timer turns into a black dial with a hard racing-red ring and tick marks, the view closes in slightly, the buttons round the edge disappear until you move the mouse, and the float timer turns red too; Next up on the timer screen and in Today, with one Start button; a proper update screen, then a list of what’s new; the timer ring glides smoothly and starts full; faster, more accurate timer; crisper switches and buttons; the content calendar, files panel, reminders and long-break setting are removed (their saved data stays in your private data repo); fewer blurred buttons in Glass.';
   (function () {
     var k = 'ketchup-phone-seen-version', seen = 0;
     try { seen = +localStorage.getItem(k) || 0; localStorage.setItem(k, String(PHONE_VERSION)); } catch (e) { return; }

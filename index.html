@@ -680,10 +680,10 @@
   .now-title { transition: transform .25s ease; transform-origin: center; }
   .now.has-task:hover .now-title { transform: scale(1.04); }
   body[data-nowstyle="banner"] .now-title { transform-origin: left center; }
-  /* While a focus session is running, everything except the task and the time steps back.
-     Point at anything and it comes back to full strength. */
-  html[data-timer=focus] body.focusing.timer-running :is(.mode-row,.controls,.seeds,.now-eyebrow,.now-actions,.now-edit,.drawer-handle,.pip-btn,.cog-btn,.launch,.lod,details.settings,.board-credit,.dial svg,.label){opacity:.32;transition:opacity .6s ease}
-  html[data-timer=focus] body.focusing.timer-running :is(.mode-row,.controls,.seeds,.now-actions,.now-edit,.drawer-handle,.pip-btn,.cog-btn,.launch,.lod,details.settings):is(:hover,:focus-within){opacity:1;transition-duration:.2s}
+  /* While a focus session is running, the controls and task buttons step back; point at one and it comes back.
+     The edge buttons, mode switch, ring and status are handled by focus mode further down. */
+  html[data-timer=focus] body.focusing.timer-running :is(.controls,.seeds,.now-eyebrow,.now-actions,.now-edit,.lod,details.settings,.board-credit){opacity:.32;transition:opacity .6s ease}
+  html[data-timer=focus] body.focusing.timer-running :is(.controls,.seeds,.now-actions,.now-edit,.lod,details.settings):is(:hover,:focus-within){opacity:1;transition-duration:.2s}
   html[data-timer=focus] body.focusing.timer-running .now.has-task:hover :is(.now-eyebrow,.now-actions,.now-edit){opacity:1;transition-duration:.2s}
   @media (prefers-reduced-motion: reduce) { .now-title { transition: none; } .now.has-task:hover .now-title { transform: none; } }
   .now-editinput {
@@ -1488,28 +1488,54 @@
   /* ---- Focus mode ("sport mode"): while a focus session runs, the app takes on a hotter tone. ----
      One tint layer over the background, the ring and status in the focus-mode colour, the digits with a soft glow, and on
      the start a single sweep round the dial and a small push of the digits. Colour and opacity only, so it stays smooth. */
-  :root { --sport: #ff4a2e; --sport-glow: rgba(255, 74, 46, .45); }
-  html[data-look=glass] { --sport: #ff7a52; --sport-glow: rgba(255, 110, 70, .5); }
+  :root { --sport: #d0102c; --sport-hot: #ff2442; --sport-glow: rgba(210, 16, 46, .5); }
+  html[data-look=glass] { --sport: #e0122f; --sport-hot: #ff2a46; --sport-glow: rgba(225, 20, 50, .5); }
   html[data-look=mono] { --sport: var(--ink); --sport-glow: transparent; }
-  .engage-tint { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .9s ease;
-    background: radial-gradient(120% 90% at 50% 38%, color-mix(in srgb, var(--sport) 16%, transparent) 0%, transparent 55%),
-                linear-gradient(180deg, rgba(0,0,0,.10), rgba(0,0,0,.34)); }
-  html[data-engaged] .engage-tint { opacity: 1; }
-  html[data-engaged] .dial-progress { stroke: var(--sport); }   /* no glow filter: the ring moves every frame, a filter would be redrawn every frame */
-  html[data-engaged] .time { text-shadow: 0 0 28px var(--sport-glow); }
-  .time { transition: text-shadow .9s ease; }
-  html[data-engaged] #statusLabel { color: var(--sport); }
-  html[data-engaged] .btn-primary { background: var(--sport) !important; color: #1c0904 !important; box-shadow: 0 8px 26px -10px var(--sport-glow) !important; transition: background-color .6s ease, color .6s ease; }
-  html[data-look=mono][data-engaged] .btn-primary { color: var(--bg) !important; }
+  /* ---- Focus mode, like a car's sport mode: the screen goes darker and red, and the view closes in on the timer. ---- */
+  .engage-tint { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transform: scale(1.12);
+    transition: opacity .9s ease, transform 1.2s cubic-bezier(.2, .8, .2, 1);
+    background: radial-gradient(60% 50% at 50% 44%, color-mix(in srgb, var(--sport) 22%, transparent) 0%, transparent 65%),
+                radial-gradient(farthest-corner at 50% 44%, transparent 35%, rgba(0,0,0,.7) 100%),
+                linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,.65)); }
+  html[data-engaged] .engage-tint { opacity: 1; transform: scale(1); }
+  /* The timer moves in a little; what is around it moves back and fades. */
+  .dial, .controls, .mode-row, #now { transition: transform 1s cubic-bezier(.2, .8, .2, 1), opacity .6s ease; }
+  html[data-engaged] .dial { transform: scale(1.06); }
+  html[data-engaged] .controls { transform: translateY(8px); }
+  html[data-engaged] .mode-row { transform: translateY(-10px) scale(.96); }
+  html[data-engaged] #now { transform: translateY(-6px) scale(.97); }
+  /* In focus mode the buttons round the edge go away completely, like a video player's controls: move the mouse
+     (or press a key) and they fade back in, dimmed, for a few seconds. Your task stays, quieter. */
+  :is(.cog-btn, .pip-btn, .drawer-handle, .launch) { transition: opacity .6s ease, transform 1s cubic-bezier(.2, .8, .2, 1); }
+  html[data-engaged] #now:not(:hover):not(:focus-within) { opacity: .5; }
+  html[data-engaged]:not([data-chrome]) :is(.mode-row, .cog-btn, .pip-btn, .drawer-handle, .launch):not(:focus-visible):not(:has(:focus-visible)) { opacity: 0; pointer-events: none; }
+  html[data-engaged]:not([data-chrome]) .cog-btn { transform: translate(-6px, -6px); }
+  html[data-engaged]:not([data-chrome]) :is(.drawer-handle, .pip-btn) { transform: translate(6px, -6px); }
+  html[data-engaged]:not([data-chrome]) .launch { transform: translate(-6px, 6px); }
+  html[data-engaged][data-chrome] :is(.mode-row, .cog-btn, .pip-btn, .drawer-handle, .launch):not(:hover):not(:focus-within) { opacity: .5; }
+  /* Dial in focus mode: a near-black carbon face with a hard red ring, white major ticks and red minor ones. */
+  .dial > div { position: relative; }   /* digits above the face layer */
+  html:not([data-look=tomato]):not([data-look=mono]):not([data-layout=hud]) .dial::before { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity .8s ease;
+    background: radial-gradient(circle at 50% 46%, #22070b 0%, #0e0305 58%, #050102 100%);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sport) 55%, transparent), inset 0 0 46px color-mix(in srgb, var(--sport) 30%, transparent), 0 0 0 1px rgba(0,0,0,.6); }
+  html[data-engaged]:not([data-look=tomato]):not([data-look=mono]):not([data-layout=hud]) .dial::before { opacity: 1; }
+  html[data-engaged] .dial-track { stroke: color-mix(in srgb, var(--sport) 22%, transparent); }
+  .dial-ticks .tick { stroke: var(--sport-hot, var(--sport)); stroke-width: .8; stroke-linecap: butt; opacity: 0; transition: opacity .9s ease .2s; }
+  .dial-ticks .tick.major { stroke: #fff; stroke-width: 1.4; }
+  html[data-engaged] .dial-ticks .tick { opacity: .55; }
+  html[data-engaged] .dial-ticks .tick.major { opacity: .85; }
+  html[data-engaged] .dial-progress { stroke: var(--sport); stroke-width: 4; stroke-linecap: butt; }   /* no glow filter: the ring moves every frame */
+  html[data-engaged] .time { color: #fff; font-weight: 600; text-shadow: 0 0 26px var(--sport-glow); }
+  .time { transition: text-shadow .9s ease, color .6s ease; }
+  html[data-engaged] #statusLabel { color: var(--sport-hot, var(--sport)); font-weight: 700; letter-spacing: .16em; }
   #statusLabel { transition: color .6s ease; }
-  .dial::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; pointer-events: none; opacity: 0;
-    background: conic-gradient(from 0deg, transparent 0deg, color-mix(in srgb, var(--sport) 70%, #fff) 28deg, transparent 70deg);
-    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px)); mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px)); }
-  html[data-engaging] .dial::before { animation: engage-sweep 1.1s cubic-bezier(.3, .7, .2, 1) both; }
-  html[data-engaging] .time { animation: engage-push .7s cubic-bezier(.2, .9, .2, 1) both; }
-  @keyframes engage-sweep { 0% { opacity: 0; transform: rotate(-30deg); } 15% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; transform: rotate(330deg); } }
-  @keyframes engage-push { 0% { transform: scale(1); } 40% { transform: scale(1.045); } 100% { transform: scale(1); } }
-  @media (prefers-reduced-motion: reduce) { .engage-tint, .time, #statusLabel { transition: none; } }
+  html[data-engaged] .btn-primary { background: var(--sport) !important; color: #fff !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 10px 28px -10px var(--sport-glow) !important; transition: background-color .6s ease, color .6s ease; }
+  html[data-look=mono][data-engaged] .btn-primary { color: var(--bg) !important; }
+  html[data-look=mono][data-engaged] .time { color: var(--ink); }
+  html[data-look=mono] { --sport-hot: var(--ink); }
+  /* The controls stay readable in focus mode (the general running dim is lighter here). */
+  html[data-engaged][data-timer=focus] body.focusing.timer-running .controls:not(:hover):not(:focus-within) { opacity: .78; }
+  @media (prefers-reduced-motion: reduce) { .engage-tint, .dial, .controls, .mode-row, #now, .time, #statusLabel, .dial-ticks .tick { transition: none; transform: none !important; } }
 
   /* ---- Next up: the one task to do now. A card a step louder than the rest, which sit back a little. ---- */
   .task.is-next { margin: 2px 0 10px; padding: 14px 12px 14px 10px; border: 1px solid color-mix(in srgb, var(--accent, var(--focus)) 45%, transparent); border-radius: 14px;
@@ -1564,6 +1590,7 @@
   <div class="dial">
     <svg viewBox="0 0 100 100">
       <circle class="dial-track" cx="50" cy="50" r="46"></circle>
+      <g class="dial-ticks" id="dialTicks"></g>
       <circle class="dial-progress" id="ring" cx="50" cy="50" r="46" stroke-dasharray="289.03" stroke-dashoffset="0"></circle>
     </svg>
     <div style="display:flex; flex-direction:column; align-items:center;">
@@ -2109,11 +2136,11 @@ html[data-layout=rail] .lg-long{display:none}
 
 <script>
 (function () {
-  var APP_VERSION = 105;          // build number: only for update checks, never shown
+  var APP_VERSION = 106;          // build number: only for update checks, never shown
   var VERSION_NAME = '1.2';       // what you see; tools/release.py sets both
   var UPDATE_BASE = 'https://raw.githubusercontent.com/jay1zzzo/tomato-timer/main';
   // Once per new version: say what changed. tools/release.py writes WHATS_NEW.
-  var WHATS_NEW = 'Ketchup 1.2, tonight’s updates: Next up on the timer screen too, with one Start button; a proper update screen, then a list of what’s new; focus mode, so starting a focus session shifts the whole app into a warmer, darker tone with one sweep round the timer; a Next up card in Today; the timer ring glides smoothly and starts full; faster, more accurate timer; crisper switches and buttons; the content calendar, files panel, reminders and long-break setting are removed (their saved data stays in your private data repo); fewer blurred buttons in Glass.';
+  var WHATS_NEW = 'Ketchup 1.2, tonight’s updates: focus mode, like a car’s sport mode: when a focus session starts the screen goes dark, the timer turns into a black dial with a hard racing-red ring and tick marks, the view closes in slightly, the buttons round the edge disappear until you move the mouse, and the float timer turns red too; Next up on the timer screen and in Today, with one Start button; a proper update screen, then a list of what’s new; the timer ring glides smoothly and starts full; faster, more accurate timer; crisper switches and buttons; the content calendar, files panel, reminders and long-break setting are removed (their saved data stays in your private data repo); fewer blurred buttons in Glass.';
   // After an update: a short install screen (the steps really happened just before: the app downloaded the
   // new version, checked its signature and installed it), then a What's new card with the changes as points.
   (function () {
@@ -3418,6 +3445,10 @@ html[data-layout=rail] .lg-long{display:none}
   var pipWindow = null;
 
   function accentHex(mode) {
+    if (mode === 'focus' && state.running) {   // focus mode: the float timer goes red too
+      var sp = getComputedStyle(document.documentElement).getPropertyValue('--sport').trim();
+      if (validHex(sp)) return sp;
+    }
     if (curLook()) {
       var v = getComputedStyle(document.documentElement).getPropertyValue(mode === 'focus' ? '--pip-focus' : '--pip-break').trim();
       if (validHex(v)) return v;
@@ -3577,13 +3608,38 @@ html[data-layout=rail] .lg-long{display:none}
   // Focus mode, like a car's sport mode: when a focus session is running the whole app shifts tone, and the
   // moment it starts plays one short sweep. Pausing, a break or a reset brings the calm look back.
   var wasEngaged = false, engageTimer = null;
+  // Focus mode hides the edge buttons; any mouse move or key brings them back for 2.5 s.
+  (function () {
+    var de = document.documentElement, t = null, last = 0;
+    function wake() {
+      var now = Date.now(); if (now - last < 150) return; last = now;
+      if (!de.hasAttribute('data-engaged')) return;
+      de.setAttribute('data-chrome', '');
+      clearTimeout(t); t = setTimeout(function () { de.removeAttribute('data-chrome'); }, 2500);
+    }
+    ['mousemove', 'mousedown', 'keydown', 'touchstart', 'wheel'].forEach(function (ev) { window.addEventListener(ev, wake, { passive: true }); });
+  })();
+  // Tachometer ticks round the dial: they light up in a sweep when focus starts, then stay faintly lit.
+  (function () {
+    var g = document.getElementById('dialTicks'); if (!g) return;
+    var NS = 'http://www.w3.org/2000/svg', N = 48;
+    for (var i = 0; i < N; i++) {
+      var a = i / N * Math.PI * 2, major = i % 6 === 0, r1 = major ? 37.5 : 39.5, r2 = 42;
+      var l = document.createElementNS(NS, 'line');
+      l.setAttribute('x1', (50 + r1 * Math.cos(a)).toFixed(2)); l.setAttribute('y1', (50 + r1 * Math.sin(a)).toFixed(2));
+      l.setAttribute('x2', (50 + r2 * Math.cos(a)).toFixed(2)); l.setAttribute('y2', (50 + r2 * Math.sin(a)).toFixed(2));
+      l.setAttribute('class', major ? 'tick major' : 'tick'); l.style.setProperty('--i', i);
+      g.appendChild(l);
+    }
+  })();
   function syncEngaged() {
     var on = !!state.running && state.mode === 'focus';
     document.documentElement.toggleAttribute('data-engaged', on);
     if (on && !wasEngaged && !REDUCE_MOTION && !document.hidden) {
       var de = document.documentElement;
+      de.removeAttribute('data-chrome');
       de.removeAttribute('data-engaging'); void de.offsetWidth; de.setAttribute('data-engaging', '');
-      clearTimeout(engageTimer); engageTimer = setTimeout(function () { de.removeAttribute('data-engaging'); }, 1200);
+      clearTimeout(engageTimer); engageTimer = setTimeout(function () { de.removeAttribute('data-engaging'); }, 1700);
     }
     wasEngaged = on;
     // The Next up buttons' words depend on whether a timer is running: keep them right on the timer screen and in the list.
