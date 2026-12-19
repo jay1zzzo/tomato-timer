@@ -108,7 +108,6 @@ final class MiniPanel: NSPanel {
     let ringTrack = CAShapeLayer()
     let ringFill = CAShapeLayer()
     let closeButton = NSButton(frame: NSRect(x: 210, y: 34, width: 16, height: 16))
-    let mailButton = NSButton(frame: NSRect(x: 186, y: 33, width: 20, height: 18))
     var isRunning = false
     var engaged = false
     var toneTint = NSColor(calibratedRed: 0.12, green: 0.25, blue: 0.59, alpha: 1)
@@ -185,18 +184,7 @@ final class MiniPanel: NSPanel {
         closeButton.target = self
         closeButton.action = #selector(closeTapped)
         blur.addSubview(closeButton)
-        mailButton.isBordered = false
-        if #available(macOS 11.0, *), let img = NSImage(systemSymbolName: "envelope", accessibilityDescription: "Gmail") {
-            mailButton.image = img.withSymbolConfiguration(NSImage.SymbolConfiguration(pointSize: 11, weight: .regular))
-            mailButton.imagePosition = .imageOnly
-        } else { mailButton.title = "\u{2709}" }
-        mailButton.contentTintColor = NSColor(calibratedWhite: 1, alpha: 0.7)
-        mailButton.toolTip = "Open Gmail"
-        mailButton.target = self
-        mailButton.action = #selector(mailTapped)
-        blur.addSubview(mailButton)
         closeButton.alphaValue = 0
-        mailButton.alphaValue = 0
         blur.addTrackingArea(NSTrackingArea(rect: .zero, options: [.mouseEnteredAndExited, .activeAlways, .inVisibleRect], owner: self, userInfo: nil))
         applyColours(animated: false)
         layout(width: 172, showTask: false)
@@ -265,25 +253,19 @@ final class MiniPanel: NSPanel {
             timeLabel.frame = NSRect(x: 58, y: 25, width: 110, height: 27)
             tagLabel.frame = NSRect(x: 59, y: 9, width: W - 59 - 14, height: 16)
             closeButton.frame = NSRect(x: W - 24, y: H - 23, width: 16, height: 16)
-            mailButton.frame = NSRect(x: W - 48, y: H - 24, width: 20, height: 18)
         } else {
             timeLabel.frame = NSRect(x: 58, y: (H - 27) / 2, width: 90, height: 27)
             closeButton.frame = NSRect(x: W - 22, y: H - 21, width: 16, height: 16)
-            mailButton.frame = NSRect(x: W - 24, y: 5, width: 20, height: 18)
         }
     }
     func showExtras(_ show: Bool) {
         NSAnimationContext.runAnimationGroup { ctx in
             ctx.duration = 0.15
             closeButton.animator().alphaValue = show ? 1 : 0
-            mailButton.animator().alphaValue = show ? 1 : 0
         }
     }
     override func mouseEntered(with event: NSEvent) { showExtras(true) }
     override func mouseExited(with event: NSEvent) { showExtras(false) }
-    @objc func mailTapped() {
-        if let u = URL(string: "https://mail.google.com/") { NSWorkspace.shared.open(u) }
-    }
     override var canBecomeKey: Bool { return false }
     override var canBecomeMain: Bool { return false }
     @objc func tapped() { onToggle?() }
@@ -745,7 +727,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
     var lastAsked = ""        // the update the restart question was last shown for (main thread only)
     var builtNative = 0       // native version already rebuilt while this copy is running (update queue only)
     // Bump native-version.txt on GitHub together with TomatoTimer.swift when the Mac app itself changes.
-    let nativeVersion = 16
+    let nativeVersion = 17
 
     // Updates must be signed with the release key kept on Jason's Mac (tools/sign.swift). The app only uses a
     // downloaded page, icon or app code if <file>.sig verifies against this public key for that exact name and
