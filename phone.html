@@ -982,11 +982,11 @@ applyLook();
       var it = { id: 'b' + newId(), type: 'i', fid: fid, x: 0.25, y: bdNextY(), rot: 0, size: 240 }; bd.items.push(it); bdChanged(it); }); });
   });
 
-  var PHONE_VERSION = 101;        // build number: only for update checks, never shown
+  var PHONE_VERSION = 102;        // build number: only for update checks, never shown
   var VERSION_NAME = '1.2';       // what you see; tools/release.py sets both
   $('ver').textContent = 'Ketchup ' + VERSION_NAME;
   // Once per new version: say what changed. tools/release.py writes WHATS_NEW.
-  var WHATS_NEW = 'Faster and more accurate timer: it counts from when the session ends, so it stays right in the background or after sleep; each second only the clock and ring are redrawn; the slideshow and minute checks pause while the window is hidden; no more requests for sample pictures that were never shipped.';
+  var WHATS_NEW = 'Ketchup 1.2, tonight’s updates: a faster, more accurate timer that stays right in the background and after sleep; the timer ring starts full on the Mac; the content calendar, files panel, reminders and long-break setting are removed (their saved data stays in your private data repo); fewer blurred buttons in Glass.';
   (function () {
     var k = 'ketchup-phone-seen-version', seen = 0;
     try { seen = +localStorage.getItem(k) || 0; localStorage.setItem(k, String(PHONE_VERSION)); } catch (e) { return; }

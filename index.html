@@ -11,7 +11,7 @@
   /* Corner style: Rounded (default) or Sharp. Every radius reads from these. */
   :root{--r3:3px;--r4:4px;--r6:6px;--r7:7px;--r8:8px;--r9:9px;--r10:10px;--r12:12px;--r14:14px;--r18:18px;--r22:22px;--r99:99px;--r999:999px;}
   html[data-style=sharp]{--r3:0px;--r4:0px;--r6:0px;--r7:0px;--r8:0px;--r9:0px;--r10:0px;--r12:0px;--r14:0px;--r18:0px;--r22:0px;--r99:0px;--r999:0px;}
-  html[data-style=sharp] :is(.sw,.cog-btn,.cal-tick,.rem-tick,.now-done .tk,.pdot,.seed,.launch button,.key-tip){border-radius:0}
+  html[data-style=sharp] :is(.sw,.cog-btn,.now-done .tk,.pdot,.seed,.launch button,.key-tip){border-radius:0}
 
   @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
 
@@ -103,12 +103,12 @@
     html[data-layout=rail] body{padding:68px 380px 40px 92px}
     html[data-layout=rail] body::before{content:'';position:fixed;left:0;top:0;bottom:0;width:72px;background:var(--ink);z-index:12}
     html[data-layout=rail] .cog-btn{background:transparent;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 40%,transparent);z-index:26}
-    html[data-layout=rail] :is(.cal-handle,.fl-handle){left:0;top:84px;transform:none;writing-mode:horizontal-tb;width:72px;height:64px;padding:8px 0;border:0;border-left:3px solid transparent;border-radius:0;background:transparent;color:color-mix(in srgb,var(--bg) 70%,transparent);flex-direction:column;justify-content:center;align-items:center;gap:4px;font-size:10.5px;backdrop-filter:none}
-    html[data-layout=rail] .fl-handle{top:152px}
-    html[data-layout=rail] :is(.cal-handle,.fl-handle):hover{color:var(--bg);background:color-mix(in srgb,var(--bg) 12%,transparent)}
+
+
+
     html[data-layout=rail] .drawer{transform:none!important;visibility:visible!important;width:360px;box-shadow:none;z-index:13;padding-top:28px;backdrop-filter:none}
     html[data-layout=rail] :is(.drawer-handle,.drawer-backdrop,.drawer-close){display:none!important}
-    html[data-layout=rail] :is(.rem-pill,.rem-pop){right:374px}
+
     html[data-layout=rail] .launch{flex-direction:column;left:21px;bottom:14px;color:var(--bg)}
     html[data-layout=rail] .launch button{border-color:color-mix(in srgb,var(--bg) 40%,transparent);opacity:.75}
 
@@ -123,7 +123,7 @@
     html[data-layout=hud] .mode-btn[aria-pressed="true"]{border-bottom-color:var(--accent,var(--focus))}
     html[data-layout=hud] :is(details.settings,.board-credit){display:none}
     html[data-layout=hud] .pip-btn{position:fixed;top:14px;right:14px;z-index:25}
-    html[data-layout=hud] body.rem-on .pip-btn{right:170px}
+
     html[data-layout=hud] body:not(.drawer-open) .drawer{top:auto;left:90px;right:40px;bottom:20px;width:auto;transform:none!important;visibility:visible!important;flex-direction:row;flex-wrap:wrap;align-items:stretch;gap:12px;padding:0;background:transparent;border:0;box-shadow:none;backdrop-filter:none;z-index:13}
     html[data-layout=hud] body:not(.drawer-open) :is(.drawer-backdrop,.drawer-head,.drawer-tabs,.drawer-hint,.hist-link,.task-empty){display:none!important}
     html[data-layout=hud] body:not(.drawer-open) .task-add{flex:0 0 100%;max-width:520px;margin:0 auto}
@@ -140,19 +140,19 @@
   @media (min-width: 700px) and (max-width: 999px) {
     html[data-layout=rail] body{padding-right:320px}
     html[data-layout=rail] .drawer{width:300px}
-    html[data-layout=rail] :is(.rem-pill,.rem-pop){right:314px}
+
     html[data-layout=rail] .launch{display:none}
   }
   @media (max-width: 699px) {
     html[data-layout=rail] body{padding-bottom:84px}
     html[data-layout=rail] body::before{content:'';position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;height:56px;background:var(--ink);z-index:12}
-    html[data-layout=rail] :is(.cog-btn,.cal-handle,.fl-handle,.drawer-handle){position:fixed;top:auto;bottom:0;height:56px;width:25vw;transform:none;writing-mode:horizontal-tb;border:0;border-radius:0;background:transparent;color:color-mix(in srgb,var(--bg) 78%,transparent);display:flex;justify-content:center;align-items:center;flex-direction:row;gap:6px;font-size:11px;padding:0;z-index:26;opacity:1!important;visibility:visible!important;pointer-events:auto!important;backdrop-filter:none}
-    html[data-layout=rail] .cal-handle{left:0}
-    html[data-layout=rail] .fl-handle{left:25vw}
+    html[data-layout=rail] :is(.cog-btn,.drawer-handle){position:fixed;top:auto;bottom:0;height:56px;width:25vw;transform:none;writing-mode:horizontal-tb;border:0;border-radius:0;background:transparent;color:color-mix(in srgb,var(--bg) 78%,transparent);display:flex;justify-content:center;align-items:center;flex-direction:row;gap:6px;font-size:11px;padding:0;z-index:26;opacity:1!important;visibility:visible!important;pointer-events:auto!important;backdrop-filter:none}
+
+
     html[data-layout=rail] .drawer-handle{left:50vw;right:auto}
     html[data-layout=rail] .cog-btn{left:75vw}
     html[data-layout=rail] .launch{display:none}
-    html[data-layout=rail] :is(.cal-handle,.fl-handle,.drawer-handle):hover{color:var(--bg)}
+    html[data-layout=rail] :is(.drawer-handle):hover{color:var(--bg)}
   }
   @media (max-width: 999px) {
     html[data-layout=hud] body{padding-bottom:170px}
@@ -192,26 +192,21 @@
   html[data-layout=hud] .time{font-size:min(20vw,21vh,210px)}
   @media (max-height: 900px) { html[data-layout=hud] .lod{display:none} }
   /* Focus mode (Settings > Focus mode = Clean): while a task is focused, everything except the timer and your task fades away. */
-  html[data-focusclean=on] body.focusing:not(.drawer-open) :is(.learn,.cal-handle,.fl-handle,.rem-pill,.rem-pop,.lod,.pip-btn,.board-credit,details.settings,.drawer){opacity:0!important;visibility:hidden!important;pointer-events:none!important}
-  html[data-focusclean=on] body.focusing:not(.drawer-open) :is(.learn,.cal-handle,.fl-handle,.rem-pill,.lod,.pip-btn,.drawer){transition:opacity .35s ease}
-  /* Settings > Content calendar / Files: Hidden removes the button and panel only (data and sync untouched). */
-  html[data-showcal=off] :is(#calHandle,#cal,#calBackdrop,#calView){display:none!important}
-  html[data-showfiles=off] :is(#flHandle,#fl,#flBackdrop,#flView){display:none!important}
-  @media (min-width: 700px) { html[data-layout=rail][data-showcal=off] #flHandle{top:84px} }
-  /* Panels: Workspace (Job Desk-style Content and Files panels): wider, serif heading, thin rules, flat rows */
-  html[data-panels=workspace] :is(.cal,.fl){width:min(780px,100vw);border-top:0;border-right:1px solid var(--line);box-shadow:none}
-  html[data-panels=workspace] :is(.cal,.fl) .cal-head{padding:26px 32px 16px;border-bottom:1px solid var(--line);margin-bottom:16px}
-  html[data-panels=workspace] :is(.cal,.fl) .cal-head h2{font-family:Georgia,'Iowan Old Style',serif;font-size:28px;font-weight:600;letter-spacing:-.015em}
-  html[data-panels=workspace] :is(.cal,.fl) .cal-sub{font-size:12px;letter-spacing:.04em}
-  html[data-panels=workspace] :is(.cal-bar,.fl-bar){padding:0 32px 16px}
-  html[data-panels=workspace] :is(.cal-scroll,.fl-scroll){padding:0 32px 32px}
-  html[data-panels=workspace] .cal-week{border-bottom:1px solid var(--line);padding-bottom:6px;margin:24px 0 12px}
-  html[data-panels=workspace] .cal-brief{border-left-width:3px;border-radius:var(--r4);background:var(--surface)}
-  html[data-panels=workspace] .cal-post{border-radius:var(--r4);border-left:3px solid var(--cal);padding:14px 16px;margin-bottom:8px;background:var(--surface)}
-  html[data-panels=workspace] .cal-post.today{border-width:1px 1px 1px 3px;box-shadow:none;padding:14px 16px;outline:1px solid var(--cal);outline-offset:-1px}
-  html[data-panels=workspace] .fl-row{padding:14px 0}
-  html[data-panels=workspace] .fl-chip{border-radius:var(--r4);text-transform:uppercase}
-  html[data-panels=workspace] .fl-name{font-size:15px;font-weight:500}
+  html[data-focusclean=on] body.focusing:not(.drawer-open) :is(.learn,.lod,.pip-btn,.board-credit,details.settings,.drawer){opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+  html[data-focusclean=on] body.focusing:not(.drawer-open) :is(.learn,.lod,.pip-btn,.drawer){transition:opacity .35s ease}
+
+
+
+
+
+
+
+
+
+
+
+
+
   /* Layouts: Centred (default), Compact (small windows), Minimal (timer only) */
   html[data-layout=compact] .dial{width:200px;height:200px}
   html[data-layout=compact] .time{font-size:min(var(--time-size,64px),44px)}
@@ -687,8 +682,8 @@
   body[data-nowstyle="banner"] .now-title { transform-origin: left center; }
   /* While a focus session is running, everything except the task and the time steps back.
      Point at anything and it comes back to full strength. */
-  html[data-timer=focus] body.focusing.timer-running :is(.mode-row,.controls,.seeds,.now-eyebrow,.now-actions,.now-edit,.drawer-handle,.pip-btn,.cog-btn,.launch,.lod,details.settings,.cal-handle,.fl-handle,.board-credit,.dial svg,.label){opacity:.32;transition:opacity .6s ease}
-  html[data-timer=focus] body.focusing.timer-running :is(.mode-row,.controls,.seeds,.now-actions,.now-edit,.drawer-handle,.pip-btn,.cog-btn,.launch,.lod,details.settings,.cal-handle,.fl-handle):is(:hover,:focus-within){opacity:1;transition-duration:.2s}
+  html[data-timer=focus] body.focusing.timer-running :is(.mode-row,.controls,.seeds,.now-eyebrow,.now-actions,.now-edit,.drawer-handle,.pip-btn,.cog-btn,.launch,.lod,details.settings,.board-credit,.dial svg,.label){opacity:.32;transition:opacity .6s ease}
+  html[data-timer=focus] body.focusing.timer-running :is(.mode-row,.controls,.seeds,.now-actions,.now-edit,.drawer-handle,.pip-btn,.cog-btn,.launch,.lod,details.settings):is(:hover,:focus-within){opacity:1;transition-duration:.2s}
   html[data-timer=focus] body.focusing.timer-running .now.has-task:hover :is(.now-eyebrow,.now-actions,.now-edit){opacity:1;transition-duration:.2s}
   @media (prefers-reduced-motion: reduce) { .now-title { transition: none; } .now.has-task:hover .now-title { transform: none; } }
   .now-editinput {
@@ -699,38 +694,31 @@
   .now-editinput:focus-visible { outline: none; }
   .now-edithint { font-size: 11.5px; color: var(--muted); }
 
-  .rem-pill {
-    appearance: none; position: fixed; top: 14px; right: 14px; z-index: 25; font-family: inherit; font-size: 12px; font-weight: 700;
-    padding: 8px 14px; border-radius: var(--r99); cursor: pointer; color: var(--ink); background: var(--surface);
-    border: 1.5px solid var(--accent, var(--focus)); transition: opacity .2s ease;
-  }
-  .rem-pill[hidden], .rem-pop[hidden] { display: none; }
-  body.photo-mode .rem-pill { background: rgba(12,10,8,.62); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
-  body.drawer-open .rem-pill, body.drawer-open .rem-pop { opacity: 0; visibility: hidden; pointer-events: none; }
-  .rem-pop {
-    position: fixed; top: 54px; right: 14px; z-index: 26; width: min(300px, calc(100vw - 28px)); padding: 8px 12px 10px;
-    border-radius: var(--r14); background: var(--drawer); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 14px 40px rgba(0,0,0,.45);
-  }
-  body.photo-mode .rem-pop { background: rgba(12,10,8,.9); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
-  .rem-pop ul { list-style: none; margin: 0; padding: 0; }
-  .rem-item { display: flex; align-items: flex-start; gap: 10px; padding: 7px 0; cursor: pointer; font-size: 13.5px; line-height: 1.4; }
-  .rem-item + .rem-item { border-top: 1px solid var(--line); }
-  .rem-tick { flex: none; width: 22px; height: 22px; padding: 0; border-radius: 50%; border: 2px solid var(--accent, var(--focus)); color: transparent; display: flex; align-items: center; justify-content: center; }
-  .rem-tick svg { width: 13px; height: 13px; }
-  .rem-item.done .rem-tick { background: var(--accent, #3fb779); border-color: var(--accent, #3fb779); color: #fff; }
-  .rem-text { flex: 1; min-width: 0; overflow-wrap: anywhere; padding-top: 1px; }
-  .rem-item.done .rem-text { color: var(--muted); text-decoration: line-through; }
-  .rem-add { margin: 6px 0 0; }
-  .rem-add input { width: 100%; box-sizing: border-box; font-family: inherit; font-size: 13px; color: var(--ink); background: transparent; border: 0; border-top: 1px solid var(--line); padding: 9px 2px 3px; }
-  .rem-add input:focus { outline: none; }
-  .rem-add input::placeholder { color: var(--muted); }
-  .rem-focus { appearance: none; flex: none; font-family: inherit; font-size: 11px; font-weight: 600; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: var(--r999); padding: 3px 9px; cursor: pointer; }
-  .rem-focus:hover { color: var(--ink); border-color: var(--accent, var(--focus)); }
-  .rem-focus.on { color: var(--accent, var(--focus)); border-color: var(--accent, var(--focus)); cursor: default; }
-  .rem-focus[hidden] { display: none; }
-  .rem-x { appearance: none; flex: none; width: 22px; height: 22px; border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: 12px; opacity: .45; border-radius: var(--r6); }
-  .rem-item:hover .rem-x, .rem-x:focus { opacity: 1; }
-  .rem-x:hover { color: #e5484d; }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   .sp-opts { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; }
   .sp-opt { appearance: none; font-family: inherit; font-size: 12.5px; font-weight: 600; padding: 7px 11px; border-radius: var(--r9); cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--muted); }
   .sp-opt.is-on { background: var(--accent, var(--focus)); border-color: var(--accent, var(--focus)); color: var(--on-accent, #fff9f5); }
@@ -1024,7 +1012,7 @@
   /* ================= Looks (Settings > Appearance) =================
      Five complete appearances. Each sets colours for light and dark, the timer's shape and the type.
      data-look is only set when one is chosen; without it the app looks exactly as before ("Classic"). */
-  html[data-look] :is(.mode-btn,.label,.btn-primary,.drawer-handle,.cal-handle,.task-focus,.up-head,.pip-btn,.dtab,.sx-nav){text-transform:none;letter-spacing:0}
+  html[data-look] :is(.mode-btn,.label,.btn-primary,.drawer-handle,.task-focus,.up-head,.pip-btn,.dtab,.sx-nav){text-transform:none;letter-spacing:0}
   html[data-look] .task-add button[type=submit]{text-transform:none;letter-spacing:0;font-size:13px}
   html[data-look] details.settings summary{text-transform:none;letter-spacing:0;font-size:13px}
   html[data-look] .board-credit{display:none}
@@ -1058,8 +1046,8 @@
   html[data-look=tomato] .mode-btn[aria-pressed="true"]{background:rgba(255,255,255,.22);color:var(--ink);box-shadow:none}
   html[data-look=tomato] .mode-row{border-color:transparent}
   /* Panels on the red field are plain paper, so lists stay easy to read. */
-  html[data-look=tomato]:not([data-theme=dark]) :is(.drawer,.spanel,.cal,.fl,.rem-pop,.board,.cal-view){--ink:#3a1712;--muted:#8a574c;--surface:#fbeae4;--line:#f0cfc5;--focus:#d8432d;--break:#2c7d58;--accent:#d8432d;--on-accent:#fff;--focus-dim:#d8432d1f;--break-dim:#2c7d581f;--seed-off:#eac6bb;color:var(--ink)}
-  html[data-look=tomato]:not([data-theme=dark])[data-timer=break] :is(.drawer,.spanel,.cal,.fl,.rem-pop,.board,.cal-view){--accent:#2c7d58}
+  html[data-look=tomato]:not([data-theme=dark]) :is(.drawer,.spanel,.board){--ink:#3a1712;--muted:#8a574c;--surface:#fbeae4;--line:#f0cfc5;--focus:#d8432d;--break:#2c7d58;--accent:#d8432d;--on-accent:#fff;--focus-dim:#d8432d1f;--break-dim:#2c7d581f;--seed-off:#eac6bb;color:var(--ink)}
+  html[data-look=tomato]:not([data-theme=dark])[data-timer=break] :is(.drawer,.spanel,.board){--accent:#2c7d58}
 
   /* Kitchen timer: a dial of sixty ticks, signal red, condensed numerals */
   html[data-look=kitchen]{--bg:#e4e8eb;--surface:#f3f5f7;--ink:#12161a;--muted:#56606a;--line:#c7ced5;--focus:#d3241c;--break:#17768a;--focus-dim:#d3241c1f;--break-dim:#17768a1f;--seed-off:#c3cad1;--drawer:#f7f8f9;--shadow:0 1px 0 rgba(0,0,0,.06);--drawer-edge:0 30px 80px rgba(15,25,35,.28);--on-accent:#fff;--pip-focus:#d3241c;--pip-break:#17768a;color-scheme:light;--r3:2px;--r4:2px;--r6:3px;--r7:3px;--r8:4px;--r9:4px;--r10:4px;--r12:5px;--r14:6px;--r18:6px;--r22:6px;--r99:6px;--r999:6px}
@@ -1114,8 +1102,8 @@
   html[data-look=glass][data-timer=break]:not([data-theme=dark]){--win-tint:#0f7f72}
   html[data-look=glass][data-theme=dark][data-timer=break]{--win-tint:#06262a}
   html[data-look=glass][data-window=clear]{background:transparent;--veil:transparent}
-  /* the big panes: list, settings, calendar, files, reminders */
-  html[data-look=glass] :is(.drawer,.spanel,.cal,.fl,.rem-pop){background:linear-gradient(155deg,rgba(255,255,255,.1) 0%,rgba(255,255,255,.02) 38%,rgba(255,255,255,0) 100%),var(--drawer);-webkit-backdrop-filter:blur(14px) saturate(130%);backdrop-filter:blur(14px) saturate(130%);box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 0 0 1px rgba(255,255,255,.06),var(--drawer-edge)}
+  /* the big panes: list and settings */
+  html[data-look=glass] :is(.drawer,.spanel){background:linear-gradient(155deg,rgba(255,255,255,.1) 0%,rgba(255,255,255,.02) 38%,rgba(255,255,255,0) 100%),var(--drawer);-webkit-backdrop-filter:blur(14px) saturate(130%);backdrop-filter:blur(14px) saturate(130%);box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 0 0 1px rgba(255,255,255,.06),var(--drawer-edge)}
   html[data-look=glass]:not([data-layout=rail]):not([data-layout=hud]) .drawer{border:1px solid var(--glass-edge);border-radius:26px}
   html[data-look=glass] .spanel{border-color:var(--glass-edge);border-radius:26px}
   html[data-look=glass] .hist{background:var(--glass-solid)}
@@ -1126,7 +1114,7 @@
      forcing them visible here would leave the unseen full-window board on top, swallowing every click. */
   html[data-look=glass] body.drawer-open .app{visibility:hidden}
   /* small floating controls */
-  html[data-look=glass] :is(.mode-row,.drawer-handle,.cog-btn,.pip-btn,.btn-ghost,.now-btn,.now-pick,.cal-handle,.fl-handle){background:var(--pill);-webkit-backdrop-filter:blur(10px) brightness(.9) saturate(120%);backdrop-filter:blur(10px) brightness(.9) saturate(120%);border:1px solid var(--glass-edge);box-shadow:inset 0 1px 0 var(--glass-hi),0 6px 18px var(--glass-drop)}
+  html[data-look=glass] :is(.mode-row,.drawer-handle,.cog-btn,.pip-btn,.btn-ghost,.now-btn,.now-pick){background:linear-gradient(rgba(0,0,0,.05),rgba(0,0,0,.05)),var(--pill);border:1px solid var(--glass-edge);box-shadow:inset 0 1px 0 var(--glass-hi),0 6px 18px var(--glass-drop)}
   html[data-look=glass] .cog-btn{color:var(--ink)}
   html[data-look=glass] .mode-btn[aria-pressed="true"]{background:var(--pill-on);color:var(--pill-on-ink);box-shadow:0 1px 3px var(--glass-drop)}
   html[data-look=glass] :is(.task.is-done,.dl-row.is-ticking) .task-check{color:var(--on-accent)}
@@ -1153,7 +1141,7 @@
   /* photos behind the glass are dark, so use the dark side on top of them */
   html[data-look=glass] body.photo-mode{--focus:#6cb2ff;--break:#5fd6bd;--on-accent:#06162e;--accent:var(--focus);--focus-dim:#6cb2ff26;--break-dim:#5fd6bd26;--glass-edge:rgba(255,255,255,.17);--glass-hi:rgba(255,255,255,.22);--glass-solid:#171d2e;--glass-drop:rgba(0,0,0,.32);--veil:rgba(4,8,20,.3);--pill:rgba(255,255,255,.09);--pill-on:rgba(255,255,255,.18);--pill-on-ink:#ffffff;--lens-a:rgba(255,255,255,.16);--lens-b:rgba(255,255,255,.04);--lens-shade:rgba(0,0,0,.22);--lens-drop:rgba(0,0,0,.5)}
   /* the calendar's accent follows the look (no orange here), unless you picked a calendar colour yourself */
-  html[data-look=glass]:not([style*="--cal-user"]) .cal{--cal:var(--focus);--cal-dim:var(--focus-dim);--cal-on:var(--on-accent)}
+
   /* for people who have "Reduce transparency" on: solid panes (the light-side break has its own line because its see-through pane is set by a stronger rule) */
   @media (prefers-reduced-transparency:reduce){html[data-look=glass]{--drawer:#1f3f96;--surface:#3257b0;--pill:#1f3f96}html[data-look=glass][data-theme=dark]{--drawer:#171d2e;--surface:#20273a;--pill:#20273a}html[data-look=glass][data-timer=break]:not([data-theme=dark]){--drawer:#0f5d63;--surface:#127a76;--pill:#0f5d63}}
 
@@ -1189,13 +1177,13 @@
   html:not([data-layout=rail]):not([data-layout=hud]) .drawer-handle .handle-count[hidden]{display:none}
   html:not([data-layout=rail]):not([data-layout=hud]) body.focusing .drawer-handle{opacity:1;visibility:visible;pointer-events:auto}
   html:not([data-layout=rail]):not([data-layout=hud]) body.drawer-open .drawer-handle{opacity:0;visibility:hidden;pointer-events:none}
-  html:not([data-layout=rail]):not([data-layout=hud]) .rem-pill{display:none!important}
-  .daily{border:1px solid var(--line);border-radius:var(--r12);background:var(--surface);padding:0 12px;flex:none}
-  .daily>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:9px 0;font-size:13px;font-weight:600}
-  .daily>summary::-webkit-details-marker{display:none}
-  .daily>summary span{font-weight:500;color:var(--muted)}
-  .daily .rem-pop,.daily .rem-pop[hidden]{opacity:1!important;visibility:visible!important;pointer-events:auto!important;display:block;position:static;width:auto;padding:0 0 8px;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none;max-height:190px;overflow-y:auto}
-  .daily[hidden]{display:none}
+
+
+
+
+
+
+
   /* Settings: a centred window with sections down the left (Cmd/Ctrl + comma opens it, Esc closes). */
   .sx-backdrop { position: fixed; inset: 0; z-index: 44; background: rgba(0,0,0,.45); opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility .2s; }
   body.settings-open .sx-backdrop { opacity: 1; visibility: visible; }
@@ -1461,170 +1449,6 @@
   .hist-del svg { width: 14px; height: 14px; display: block; }
   .hist-empty { color: var(--muted); font-size: 13px; line-height: 1.5; padding: 20px 0; text-align: center; }
 
-  /* ---- Files (synced pages and files) ---- */
-  .cal-handle.fl-handle { top: calc(50% + 72px); transform: none; }
-  body.fl-open .fl-handle, body.fl-open .cal-handle, body.cal-open .fl-handle { opacity: 0; visibility: hidden; pointer-events: none; }
-  body.photo-mode .fl-handle { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
-  body.fl-open .fl-backdrop { opacity: 1; pointer-events: auto; }
-  .fl {
-    position: fixed; top: 0; left: 0; bottom: 0; z-index: 40; width: min(480px, 100vw);
-    display: flex; flex-direction: column; background: var(--drawer); color: var(--ink);
-    border-right: 1px solid var(--line); border-top: 4px solid var(--accent, var(--focus));
-    box-shadow: var(--drawer-edge);
-    transform: translateX(-104%); visibility: hidden;
-    transition: transform .3s cubic-bezier(.2,.8,.2,1), visibility 0s linear .3s;
-  }
-  body.fl-open .fl { transform: none; visibility: visible; transition: transform .3s cubic-bezier(.2,.8,.2,1), visibility 0s; }
-  body.photo-mode .fl { backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); }
-  .fl-bar { display: flex; gap: 8px; padding: 4px 18px 10px; align-items: center; }
-  .fl-search, .fl-title, .fl-text { font-family: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r8); }
-  .fl-search { flex: 1; min-width: 0; font-size: 13px; padding: 8px 10px; }
-  .fl-search:focus, .fl-title:focus, .fl-text:focus { outline: none; border-color: var(--accent, var(--focus)); }
-  .fl-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 0 18px 18px; }
-  .fl-row { display: flex; align-items: center; gap: 12px; padding: 11px 2px; border-bottom: 1px solid var(--line); cursor: pointer; }
-  .fl-row:hover .fl-name { text-decoration: underline dotted; text-underline-offset: 3px; text-decoration-color: var(--muted); }
-  .fl-chip { flex: none; min-width: 42px; text-align: center; font-size: 10px; font-weight: 700; letter-spacing: .06em; color: var(--muted); border: 1px solid var(--line); border-radius: var(--r6); padding: 5px 4px; }
-  .fl-row.is-page .fl-chip { color: var(--accent, var(--focus)); border-color: var(--accent, var(--focus)); }
-  .fl-info { flex: 1; min-width: 0; }
-  .fl-name { font-size: 14.5px; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .fl-meta { font-size: 11.5px; color: var(--muted); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .fl-x { appearance: none; flex: none; width: 24px; height: 24px; border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: 12px; opacity: 0; border-radius: var(--r6); }
-  .fl-row:hover .fl-x, .fl-x:focus { opacity: .8; }
-  .fl-x:hover { color: #e5484d; opacity: 1; }
-  .fl-empty { padding: 28px 4px; font-size: 13px; line-height: 1.5; color: var(--muted); }
-  .fl-note { padding: 0 18px 12px; font-size: 12px; color: var(--muted); min-height: 14px; }
-  .fl-note.bad { color: #e5484d; }
-  .fl.drag .fl-scroll { outline: 2px dashed var(--accent, var(--focus)); outline-offset: -6px; }
-  .fl-edit { display: none; flex: 1; min-height: 0; flex-direction: column; gap: 10px; padding: 4px 18px 18px; }
-  .fl.editing .fl-edit { display: flex; }
-  .fl.editing .fl-bar, .fl.editing .fl-scroll { display: none; }
-  .fl-editbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .fl-title { font-size: 17px; font-weight: 700; padding: 10px 12px; width: 100%; box-sizing: border-box; }
-  .fl-text { flex: 1; min-height: 0; overflow-y: auto; font-size: 14.5px; line-height: 1.55; padding: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
-  .fl-text:empty:before { content: attr(data-ph); color: var(--muted); pointer-events: none; }
-  .fl-text img { display: block; max-width: 100%; height: auto; border-radius: var(--r6); margin: 8px 0; cursor: default; }
-  .fl-text img.sel { outline: 2px solid var(--accent, var(--focus)); outline-offset: 2px; }
-  .fl-view-title { flex: 1; min-width: 0; font-family: inherit; font-size: 13px; color: #f6f2e8; background: transparent; border: 0; border-bottom: 1px dotted rgba(246,242,232,.35); padding: 4px 0; }
-  .fl-view-title:focus { outline: none; border-bottom-color: #f6f2e8; }
-  .fl-view-body pre { margin: 0; width: 100%; height: 100%; overflow: auto; box-sizing: border-box; padding: 16px; background: rgba(255,255,255,.06); border-radius: var(--r6); font-size: 13px; line-height: 1.5; white-space: pre-wrap; color: #f6f2e8; }
-  .fl-view-body .fl-msg { color: #cfc8b8; font-size: 14px; text-align: center; line-height: 1.6; }
-
-  /* ---- Content calendar (calm at rest, coral only while open) ---- */
-  .cal-handle {
-    position: fixed; left: 0; top: 50%; transform: translateY(-50%); z-index: 20;
-    appearance: none; writing-mode: vertical-rl; display: flex; align-items: center; gap: 10px;
-    padding: 16px 9px; font-family: inherit; font-size: 11.5px; font-weight: 600;
-    letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
-    background: var(--surface); border: 1px solid var(--line); border-left: none;
-    border-radius: 0 var(--r10) var(--r10) 0; cursor: pointer;
-    transition: color 0.15s ease, opacity 0.2s ease;
-  }
-  .cal-handle:hover { color: var(--ink); }
-  .cal-handle .handle-count { color: var(--accent, var(--focus)); }
-  body.photo-mode .cal-handle { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
-  body.cal-open .cal-handle { opacity: 0; visibility: hidden; pointer-events: none; }
-  .cal-backdrop { position: fixed; inset: 0; z-index: 30; background: rgba(8,7,5,0.38); opacity: 0; pointer-events: none; transition: opacity .25s ease; }
-  body.cal-open .cal-backdrop { opacity: 1; pointer-events: auto; }
-
-  .cal {
-    --cal: var(--cal-user, #ff6b4a); --cal-dim: var(--cal-user-dim, rgba(255,107,74,0.14)); --cal-ok: #3fb779;
-    position: fixed; top: 0; left: 0; bottom: 0; z-index: 40; width: min(480px, 100vw);
-    display: flex; flex-direction: column; background: var(--drawer); color: var(--ink);
-    border-right: 1px solid var(--line); border-top: 4px solid var(--cal);
-    box-shadow: var(--drawer-edge);
-    transform: translateX(-104%); visibility: hidden;
-    transition: transform .3s cubic-bezier(.2,.8,.2,1), visibility 0s linear .3s;
-  }
-  body.cal-open .cal { transform: none; visibility: visible; transition: transform .3s cubic-bezier(.2,.8,.2,1), visibility 0s; }
-  body.photo-mode .cal { backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); }
-  .cal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 18px 18px 10px; }
-  .cal-head h2 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
-  .cal-sub { margin-top: 2px; font-size: 12px; color: var(--muted); }
-  .cal-bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 0 18px 12px; }
-  .cal-bs {
-    appearance: none; font-family: inherit; font-size: 13px; font-weight: 700; padding: 10px 14px;
-    border: none; border-radius: var(--r10); cursor: pointer; color: var(--cal-on, #fff); background: var(--cal);
-  }
-  .cal-bs:hover { filter: brightness(1.08); }
-  .cal-bs.small { padding: 7px 11px; font-size: 12px; }
-  .cal-seg { display: flex; gap: 4px; padding: 3px; border: 1px solid var(--line); border-radius: var(--r10); background: var(--surface); margin-left: auto; }
-  .cal-seg button { appearance: none; font-family: inherit; font-size: 12px; font-weight: 700; padding: 6px 10px; border: none; border-radius: var(--r7); background: transparent; color: var(--muted); cursor: pointer; }
-  .cal-seg button.is-on { background: var(--cal); color: var(--cal-on, #fff); }
-  .cal-scroll { flex: 1; overflow-y: auto; padding: 0 18px 22px; }
-
-  .cal-brief { border: 1px solid var(--line); border-left: 4px solid var(--cal); border-radius: var(--r10); padding: 12px 14px; margin: 0 0 14px; background: var(--surface); }
-  .cal-brief h3 { margin: 0 0 4px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--cal); }
-  .cal-brief p { margin: 0; font-size: 13px; line-height: 1.55; }
-  .cal-more { appearance: none; margin-top: 8px; padding: 0; font-family: inherit; font-size: 12px; font-weight: 700; color: var(--cal); background: none; border: none; cursor: pointer; }
-  .cal-brief-more { display: none; margin-top: 10px; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
-  .cal-brief.open .cal-brief-more { display: block; }
-  .cal-brief-more b { color: var(--ink); }
-  .cal-brief-more div { margin-top: 6px; }
-  .pdot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
-
-  .cal-week { margin: 18px 0 8px; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-  .cal-week.cur { color: var(--cal); }
-  .cal-post { display: flex; gap: 12px; align-items: flex-start; border: 1px solid var(--line); border-radius: var(--r12); padding: 12px; margin-bottom: 10px; background: var(--surface); }
-  .cal-post.soon { border-color: var(--cal); }
-  .cal-post.today { border: 2px solid var(--cal); padding: 11px; box-shadow: 0 0 0 4px var(--cal-dim); }
-  .cal-post.late:not(.is-ready) { border: 2px dashed var(--cal); padding: 11px; }
-  .cal-post.is-ready { opacity: .92; }
-  .cal-post.is-ready .cal-title { color: var(--muted); }
-  .cal-post.support { border-style: dashed; }
-  .cal-tick {
-    flex: none; width: 42px; height: 42px; border-radius: 50%; appearance: none; cursor: pointer;
-    display: flex; align-items: center; justify-content: center; background: transparent; color: transparent;
-    border: 2px solid var(--cal); transition: transform .12s ease;
-  }
-  .cal-tick:hover { transform: scale(1.06); }
-  .cal-tick svg { width: 22px; height: 22px; }
-  .cal-post.is-ready .cal-tick { background: var(--cal-ok); border-color: var(--cal-ok); color: #fff; }
-  .cal-main { flex: 1; min-width: 0; }
-  .cal-meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 12px; color: var(--muted); }
-  .cal-date { font-weight: 700; color: var(--ink); }
-  .cal-tag { font-weight: 700; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; padding: 2px 7px; border-radius: var(--r99); background: var(--cal-dim); color: var(--cal); }
-  .cal-tag.ok { background: rgba(63,183,121,.16); color: var(--cal-ok); }
-  .cal-title { margin: 3px 0 0; font-size: 15px; font-weight: 700; line-height: 1.3; }
-  .cal-purpose { margin: 4px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; }
-  .cal-purpose.open { display: block; }
-  .cal-chan { margin-top: 6px; font-size: 11px; color: var(--muted); letter-spacing: .04em; }
-  .cal-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center; }
-  .cal-act {
-    appearance: none; font-family: inherit; font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: var(--r8); cursor: pointer;
-    border: 1px solid var(--line); background: transparent; color: var(--muted);
-  }
-  .cal-act:hover { color: var(--ink); border-color: var(--muted); }
-  .cal-act.go { color: var(--cal); border-color: var(--cal); }
-  .cal-act.del:hover { color: #e5484d; border-color: #e5484d; }
-  .cal-file { margin-top: 8px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
-  .cal-file b { color: var(--ink); font-weight: 600; word-break: break-all; }
-  .cal-in, .cal-notes {
-    font-family: inherit; font-size: 13px; color: var(--ink); background: var(--drawer);
-    border: 1px solid var(--line); border-radius: var(--r8); padding: 7px 9px; min-width: 0;
-  }
-  .cal-notes { display: block; width: 100%; margin-top: 8px; resize: none; line-height: 1.45; }
-  .cal-linkrow { display: flex; gap: 6px; margin-top: 8px; }
-  .cal-linkrow .cal-in { flex: 1; }
-  .cal-empty { font-size: 13px; color: var(--muted); padding: 18px 4px; }
-  .cal-addform { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
-  .cal-addform .cal-in { flex: 1 1 140px; }
-  .cal-addform h3 { flex: 1 0 100%; margin: 0; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-
-  .cal-editform { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
-  .cal-editform .cal-in, .cal-editform .cal-notes { width: 100%; margin: 0; font-size: 14px; }
-  .cal-editrow { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-  .cal-editrow .cal-in { width: auto; flex: 1 1 130px; }
-  .cal-briefedit { display: flex; flex-direction: column; gap: 8px; }
-  .cal-briefedit textarea { width: 100%; font-family: inherit; font-size: 13px; line-height: 1.5; color: var(--ink); background: var(--drawer); border: 1px solid var(--line); border-radius: var(--r8); padding: 8px 10px; resize: vertical; min-height: 110px; }
-  .cal-view { position: fixed; inset: 0; z-index: 70; display: none; flex-direction: column; background: rgba(8,7,5,.94); color: #f6f2e8; }
-  .cal-view.on { display: flex; }
-  .cal-view-bar { display: flex; align-items: center; gap: 12px; padding: 12px 16px; font-size: 13px; }
-  .cal-view-bar span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .cal-view-body { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 0 16px 16px; }
-  .cal-view-body img, .cal-view-body video { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: var(--r6); }
-  .cal-view-body iframe { width: 100%; height: 100%; border: none; background: #fff; border-radius: var(--r6); }
-  .cal-handle:focus-visible, .cal-tick:focus-visible, .cal-act:focus-visible, .cal-bs:focus-visible { outline: 2px solid var(--cal, var(--accent)); outline-offset: 2px; }
-  @media (prefers-reduced-motion: reduce) { .cal, .cal-backdrop { transition: none; } }
 </style>
 
 <div class="bg-photos" id="bgPhotos" aria-hidden="true"></div>
@@ -1642,7 +1466,7 @@
   <div class="dial">
     <svg viewBox="0 0 100 100">
       <circle class="dial-track" cx="50" cy="50" r="46"></circle>
-      <circle class="dial-progress" id="ring" cx="50" cy="50" r="46" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0"></circle>
+      <circle class="dial-progress" id="ring" cx="50" cy="50" r="46" stroke-dasharray="289.03" stroke-dashoffset="0"></circle>
     </svg>
     <div style="display:flex; flex-direction:column; align-items:center;">
       <div class="time" id="time">25:00</div>
@@ -1750,7 +1574,7 @@ body.timer-running .lod{opacity:0;pointer-events:none}
 <div class="upd-note" id="updNote" role="status" hidden><span id="updText"></span><button type="button" id="updOk">OK</button></div>
 
   <details class="settings">
-    <summary><span class="sl-line">Session lengths</span><span class="sl-pill"><span id="slPill">Focus 25 · Break 5 · Long 15</span><svg class="sum-chev" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+    <summary><span class="sl-line">Session lengths</span><span class="sl-pill"><span id="slPill">Focus 25 · Break 5</span><svg class="sum-chev" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary>
     <div class="settings-grid">
       <div class="field">
         <label for="focusLen">Focus (min)</label>
@@ -1759,10 +1583,6 @@ body.timer-running .lod{opacity:0;pointer-events:none}
       <div class="field">
         <label for="shortLen">Break (min)</label>
         <input type="number" id="shortLen" min="1" max="30" value="5">
-      </div>
-      <div class="field" hidden>
-        <label for="longLen">Long break (min)</label>
-        <input type="number" id="longLen" min="1" max="60" value="15">
       </div>
       <div class="field" hidden>
         <label for="roundsLen">Focus sessions per set</label>
@@ -1837,7 +1657,6 @@ body.timer-running .lod{opacity:0;pointer-events:none}
     <button type="button" class="when-clear" id="addDueClear">No date</button>
   </div>
   <p class="add-note" id="addNote" aria-live="polite" hidden></p>
-  <details class="daily" id="dailyBox" open hidden><summary>Every day <span id="dailyN"></span></summary></details>
   <ul class="task-list" id="taskList"></ul>
   <p class="task-empty" id="taskEmpty">Nothing on today&rsquo;s list yet. Add the few things that would make today a good one.</p>
   <button type="button" class="hist-link" id="histOpen">Past tasks <span class="hn" id="histN"></span></button>
@@ -1883,13 +1702,10 @@ body.timer-running .lod{opacity:0;pointer-events:none}
         <div class="sx-row" id="startupRow"><div class="sx-txt"><span>Open when I log in</span><small>Starts with your Mac</small></div><span class="sx-ctl" id="optStartup"></span></div>
         <div class="sx-row" id="floatRow"><div class="sx-txt"><span>Float the timer automatically</span><small>Small timer in the bottom-right corner</small></div><span class="sx-ctl" id="optAutoFloat"></span></div>
         <div class="sx-row"><div class="sx-txt"><span>Line of the day</span><small>A short line under the timer</small></div><span class="sx-ctl" id="optLineDay"></span></div>
-        <div class="sx-row"><div class="sx-txt"><span>Every day list</span><small>The old reminders: daily ticks at the top of Today. Off unless you switch it on; nothing in it is deleted</small></div><span class="sx-ctl" id="optRemPill"></span></div>
         <div class="sx-row"><div class="sx-txt"><span>Clean focus mode</span><small>While you focus, everything but the timer and your task fades away</small></div><span class="sx-ctl" id="optFocusClean"></span></div>
       </div>
       <div class="sx-label">Extra panels</div>
       <div class="sx-card">
-        <div class="sx-row"><div class="sx-txt"><span>Content calendar</span><small>Hidden keeps everything, still synced</small></div><span class="sx-ctl" id="optShowCal"></span></div>
-        <div class="sx-row"><div class="sx-txt"><span>Files</span><small>Hidden keeps everything, still synced</small></div><span class="sx-ctl" id="optShowFiles"></span></div>
         <div class="sx-row"><div class="sx-txt"><span>Motivation board</span><small>The quote button at the bottom left</small></div><span class="sx-ctl" id="optShowBoard"></span></div>
         <div class="sx-row"><div class="sx-txt"><span>Learning</span><small>The Learning button at the top of the task list</small></div><span class="sx-ctl" id="optShowLearn"></span></div>
         <div class="sx-row sx-course"><label class="sx-txt" for="learnCourseTxt"><span>Your course</span><small>First line: the course name. Then one step per line, with its link after a | if it has one.</small></label>
@@ -1948,8 +1764,6 @@ body.timer-running .lod{opacity:0;pointer-events:none}
         <div class="sw-row" id="swFocus"></div>
         <div class="sp-row"><span>Break colour</span></div>
         <div class="sw-row" id="swBreak"></div>
-        <div class="sp-row"><span>Content calendar colour</span></div>
-        <div class="sw-row" id="swCal"></div>
       </details>
       <details class="sx-grp" data-classic><summary>Layout and style</summary>
         <div class="sp-row"><span>Layout</span></div>
@@ -1995,10 +1809,6 @@ body.timer-running .lod{opacity:0;pointer-events:none}
           <div class="sw-row" id="swNow"></div>
           <div class="sp-row"><span>Task font</span></div>
           <div class="sp-opts" id="optNowFont"></div>
-        </div>
-        <div id="panelsRow">
-          <div class="sp-row"><span>Content and Files panels</span></div>
-          <div class="sp-opts" id="optPanels"></div>
         </div>
       </details>
       <details class="sx-grp" data-classic><summary>Timer numbers</summary>
@@ -2049,9 +1859,6 @@ body.timer-running .lod{opacity:0;pointer-events:none}
         <li><b>Focus:</b> pick the task you are working on and it shows under the timer</li>
         <li><b>Undo:</b> brings back a deleted task (Ctrl or Cmd + Z)</li>
         <li><b>Past tasks:</b> history of what you finished</li>
-        <li><b>Reminders:</b> the corner button</li>
-        <li><b>Content calendar:</b> Instagram and Facebook ideas, campaign brief, and a ready tick</li>
-        <li><b>Files:</b> keep documents inside the app</li>
         <li><b>Motivation board:</b> words and pictures on a wall, dragged anywhere</li>
         <li><b>Photo slideshow:</b> backgrounds with timing, fade and darkness controls</li>
         <li><b>Settings window:</b> Cmd + comma opens it; General, Timer, Tasks, Appearance, Sync and About</li>
@@ -2072,63 +1879,6 @@ body.timer-running .lod{opacity:0;pointer-events:none}
 </aside>
 
 
-<button class="cal-handle" id="calHandle" type="button" aria-controls="cal" aria-expanded="false">
-  <span>Content</span><span class="handle-count" id="calCount" hidden></span>
-</button>
-<div class="cal-backdrop" id="calBackdrop" aria-hidden="true"></div>
-<aside class="cal" id="cal" aria-label="Content calendar" aria-hidden="true">
-  <div class="cal-head">
-    <div>
-      <h2>Content calendar</h2>
-      <div class="cal-sub">BlayCare &middot; 14 Oct to 16 Dec 2026</div>
-    </div>
-    <button class="drawer-close" id="calClose" type="button" aria-label="Close content calendar">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg>
-    </button>
-  </div>
-  <div class="cal-bar">
-    <button class="cal-bs" id="calBS" type="button">Open Meta Business Suite &#8599;</button>
-    <div class="cal-seg" role="group" aria-label="Which ideas to show">
-      <button type="button" id="calSegCore" class="is-on">Core posts</button>
-      <button type="button" id="calSegAll">All ideas</button>
-    </div>
-  </div>
-  <div class="cal-scroll" id="calScroll">
-    <section class="cal-brief" id="calBrief">
-      <h3>Campaign brief &middot; Understanding Home Care in Derby</h3>
-      <p id="calBriefText"></p>
-      <div id="calBriefEdit" class="cal-briefedit" hidden></div>
-      <div class="cal-editrow" id="calBriefBtns" style="gap:14px;margin-top:8px"><button class="cal-more" id="calMore" type="button" style="margin-top:0">More about the campaign</button><button class="cal-more" id="calBriefEditBtn" type="button" style="margin-top:0;color:var(--muted)">Edit brief</button></div>
-      <div class="cal-brief-more">
-        <div><b>Four pillars</b></div>
-        <div><span class="pdot" style="background:#ff8a6b"></span><b>Home Care Explained</b> what support looks like day to day</div>
-        <div><span class="pdot" style="background:#8ab4ff"></span><b>Guidance for Families</b> practical next steps</div>
-        <div><span class="pdot" style="background:#6fd39a"></span><b>Trust and Reassurance</b> safe, respectful, person-centred care</div>
-        <div><span class="pdot" style="background:#c79bff"></span><b>Our People and Community</b> the team and Derby</div>
-        <div><b>Measure</b> tracked website visits, reach, engagement, link clicks. Then enquiries, video views and watch time.</div>
-        <div><b>Each post</b> create, approve, publish, measure, improve. Use a trackable link where relevant.</div>
-        <div><b>Content check</b> keep it clear and accurate, get consent before using staff or client photos, and never post confidential or identifying information.</div>
-      </div>
-    </section>
-    <div id="calList"></div>
-    <form class="cal-addform" id="calAdd" autocomplete="off">
-      <h3>Add your own idea</h3>
-      <input class="cal-in" id="calAddTitle" type="text" maxlength="120" placeholder="Post idea" aria-label="Post idea">
-      <input class="cal-in" id="calAddDate" type="date" aria-label="Date" style="flex:0 1 150px">
-      <button class="cal-bs small" type="submit">Add</button>
-    </form>
-  </div>
-</aside>
-<button class="rem-pill" id="remPill" type="button" aria-haspopup="true" aria-expanded="false" hidden>Reminders</button>
-<div class="rem-pop" id="remPop" role="dialog" aria-label="Reminders" hidden>
-  <ul id="remList"></ul>
-  <form class="rem-add" id="remAdd" autocomplete="off"><input id="remInput" type="text" maxlength="200" placeholder="+ Add a reminder" aria-label="Add a reminder"></form>
-</div>
-<input type="file" id="calFile" accept="image/*,video/*,application/pdf" hidden>
-<div class="cal-view" id="calView" role="dialog" aria-label="Post preview">
-  <div class="cal-view-bar"><span id="calViewName"></span><button class="cal-act" id="calViewClose" type="button" style="color:#f6f2e8">Close</button></div>
-  <div class="cal-view-body" id="calViewBody"></div>
-</div>
 <style>
 /* Learning: a button in the heading of the task list, where the eye lands when the app opens. Filled until today's
    25 minutes are done, then a quiet outline with a tick. The arrow opens the links and the practice steps. */
@@ -2239,55 +1989,20 @@ html[data-layout=rail] .lg-long{display:none}
 </div>
 <style>
 .launch{position:fixed;left:14px;bottom:14px;z-index:15;display:flex;gap:6px}
-.launch button{width:30px;height:30px;border-radius:50%;border:1px solid rgba(128,128,128,.35);background:rgba(255,255,255,.12);color:inherit;opacity:.5;display:grid;place-items:center;cursor:pointer;padding:0;backdrop-filter:blur(6px);transition:opacity .15s}
+.launch button{width:30px;height:30px;border-radius:50%;border:1px solid rgba(128,128,128,.35);background:rgba(255,255,255,.12);color:inherit;opacity:.5;display:grid;place-items:center;cursor:pointer;padding:0;transition:opacity .15s}
 .launch button{font:700 13px/1 Georgia,serif;color:inherit;opacity:.5}
 .launch .ln-gpt{font:700 9px/1 system-ui,sans-serif;letter-spacing:.3px}
 .launch button:hover,.launch button:focus-visible{opacity:1}
 </style>
-<button class="cal-handle fl-handle" id="flHandle" type="button" aria-controls="fl" aria-expanded="false"><span>Files</span></button>
-<div class="cal-backdrop fl-backdrop" id="flBackdrop" aria-hidden="true"></div>
-<aside class="fl" id="fl" aria-label="Files" aria-hidden="true">
-  <div class="cal-head">
-    <div>
-      <h2>Files</h2>
-      <div class="cal-sub">Pages and files, synced to your devices</div>
-    </div>
-    <button class="drawer-close" id="flClose" type="button" aria-label="Close files">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg>
-    </button>
-  </div>
-  <div class="fl-bar">
-    <input class="fl-search" id="flSearch" type="search" placeholder="Search" aria-label="Search files">
-    <button class="cal-act go" id="flNew" type="button">+ Page</button>
-    <button class="cal-act go" id="flAdd" type="button">+ Files</button>
-  </div>
-  <div class="fl-scroll" id="flList"></div>
-  <div class="fl-note" id="flNote" role="status" aria-live="polite"></div>
-  <div class="fl-edit" id="flEdit">
-    <div class="fl-editbar">
-      <button class="cal-act" id="flBack" type="button">&#8249; Files</button>
-      <span style="display:flex;gap:8px"><button class="cal-act" id="flImgBtn" type="button">+ Image</button><button class="cal-act" id="flSaveAs" type="button">Save as file</button></span>
-    </div>
-    <input class="fl-title" id="flTitle" type="text" maxlength="200" placeholder="Title" aria-label="Page title">
-    <div class="fl-text" id="flText" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Page text" data-ph="Write here. Paste or drop pictures straight in. It saves as you type."></div>
-  </div>
-  <input type="file" id="flFile" multiple hidden>
-  <input type="file" id="flReplaceFile" hidden>
-  <input type="file" id="flImgFile" accept="image/*" multiple hidden>
-</aside>
-<div class="cal-view" id="flView" role="dialog" aria-label="File preview">
-  <div class="cal-view-bar"><input class="fl-view-title" id="flViewName" type="text" maxlength="200" aria-label="File name"><button class="cal-act" id="flViewOpen" type="button" style="color:#f6f2e8" hidden>Open</button><button class="cal-act" id="flViewReplace" type="button" style="color:#f6f2e8" title="Swap in an edited version of this file">Replace</button><button class="cal-act" id="flViewSave" type="button" style="color:#f6f2e8">Save a copy</button><button class="cal-act" id="flViewClose" type="button" style="color:#f6f2e8">Close</button></div>
-  <div class="cal-view-body fl-view-body" id="flViewBody"></div>
-</div>
 
 
 <script>
 (function () {
-  var APP_VERSION = 101;          // build number: only for update checks, never shown
+  var APP_VERSION = 102;          // build number: only for update checks, never shown
   var VERSION_NAME = '1.2';       // what you see; tools/release.py sets both
   var UPDATE_BASE = 'https://raw.githubusercontent.com/jay1zzzo/tomato-timer/main';
   // Once per new version: say what changed. tools/release.py writes WHATS_NEW.
-  var WHATS_NEW = 'Faster and more accurate timer: it counts from when the session ends, so it stays right in the background or after sleep; each second only the clock and ring are redrawn; the slideshow and minute checks pause while the window is hidden; no more requests for sample pictures that were never shipped.';
+  var WHATS_NEW = 'Ketchup 1.2, tonight’s updates: a faster, more accurate timer that stays right in the background and after sleep; the timer ring starts full on the Mac; the content calendar, files panel, reminders and long-break setting are removed (their saved data stays in your private data repo); fewer blurred buttons in Glass.';
   (function () {
     var k = 'ketchup-seen-version', seen = 0;
     try { seen = +localStorage.getItem(k) || 0; localStorage.setItem(k, String(APP_VERSION)); } catch (e) { return; }
@@ -2332,7 +2047,6 @@ html[data-layout=rail] .lg-long{display:none}
     modeBtns: Array.prototype.slice.call(document.querySelectorAll('.mode-btn')),
     focusLen: document.getElementById('focusLen'),
     shortLen: document.getElementById('shortLen'),
-    longLen: document.getElementById('longLen'),
     roundsLen: document.getElementById('roundsLen'),
     pipBtn: document.getElementById('pipBtn'),
     pipNote: document.getElementById('pipNote'),
@@ -2350,7 +2064,6 @@ html[data-layout=rail] .lg-long{display:none}
 
   els.focusLen.value = state.durations.focus;
   els.shortLen.value = state.durations.short;
-  els.longLen.value = state.durations.long;
   setTimeout(function () { updateSlPill(); }, 0);
   els.roundsLen.value = state.durations.rounds;
 
@@ -2358,8 +2071,7 @@ html[data-layout=rail] .lg-long{display:none}
   function modeTotal() { return modeMinutes(state.mode) * 60 + (state.mode === 'focus' ? 0 : (state.adj || 0)); }
   function modeMinutes(mode) {
     if (mode === 'focus') return state.durations.focus;
-    if (mode === 'short') return state.durations.short;
-    return state.durations.long;
+    return state.durations.short;   // one kind of break
   }
 
   function statusText(mode, running) {
@@ -2413,12 +2125,6 @@ html[data-layout=rail] .lg-long{display:none}
       }
     } catch (e) {}
   }
-  // v75: reminders are switched off once for everyone (tasks with dates replace them). Nothing is deleted;
-  // Settings > General > Every day list brings them back, and that choice then sticks.
-  // v99 tidy-up, once: switch off the panels Jason doesn't use (content calendar, files, reminders). Code and data are
-  // kept; each comes back with its switch in Settings > Extra panels.
-  function trimPanels() { if (cfg.trimmed !== '99') { cfg.trimmed = '99'; cfg.showCal = 'off'; cfg.showFiles = 'off'; cfg.remPill = 'off'; saveCfg(); } }
-  function retireReminders() { if (cfg.remGone !== '1') { cfg.remGone = '1'; cfg.remPill = 'off'; saveCfg(); } }
   function saveCfg() {
     try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(cfg)); } catch (e) {}
   }
@@ -2563,12 +2269,6 @@ html[data-layout=rail] .lg-long{display:none}
     root.setProperty('--time-weight', { l: '300', r: '500', b: '800' }[cfg.timeWeight] || '500');
     document.documentElement.setAttribute('data-style', cfg.uiStyle === 'sharp' ? 'sharp' : 'round');
     var de = document.documentElement;
-    if (cfg.panels === 'workspace') de.setAttribute('data-panels', 'workspace'); else de.removeAttribute('data-panels');
-    // Hiding Content or Files only hides the button and panel; their data and sync carry on as normal.
-    de.setAttribute('data-showcal', cfg.showCal === 'on' ? 'on' : 'off');
-    de.setAttribute('data-showfiles', cfg.showFiles === 'on' ? 'on' : 'off');
-    if (cfg.showCal !== 'on' && typeof closeCal === 'function') closeCal();
-    if (cfg.showFiles !== 'on' && typeof closeFl === 'function') closeFl();
     de.setAttribute('data-showboard', cfg.showBoard === 'off' ? 'off' : 'on');
     de.setAttribute('data-showlearn', cfg.showLearn === 'off' ? 'off' : 'on');
     // Light / Dark / Match Mac: only the four main themes have both sides; the others keep their own fixed colours.
@@ -2584,14 +2284,12 @@ html[data-layout=rail] .lg-long{display:none}
     if (lay !== 'centred') document.documentElement.setAttribute('data-layout', lay); else document.documentElement.removeAttribute('data-layout');
     document.body.setAttribute('data-nowstyle', curLook() ? 'look' : ['box', 'plain', 'glow', 'banner'].indexOf(cfg.nowStyle) >= 0 ? cfg.nowStyle : 'box');
     if (curLook()) { root.removeProperty('--now-color'); root.removeProperty('--now-font'); }
-    var pr = document.getElementById('panelsRow'); if (pr) pr.hidden = cfg.showCal !== 'on' && cfg.showFiles !== 'on';
     // A chosen look replaces the Classic theme, font and corner settings while it is on (their saved values are untouched).
     var look = curLook();
     if (look) {
       de.setAttribute('data-look', look); de.removeAttribute('data-skin'); de.removeAttribute('data-font'); de.setAttribute('data-style', 'round');
       de.setAttribute('data-theme', lookIsDark() ? 'dark' : 'light');
     } else de.removeAttribute('data-look');
-    placeReminders();
     syncWindowGlass();
   }
   var THEMES = [['tomato','Tomato','Original',['#eef0ea','#e2e5db','#c8432b','#3f7a52'],'round','plex']].concat([['sage', 'Sage desk', 'Soft green, calm', ['#e4e9e1', '#eef2eb', '#536f59', '#8a6f4d'], 'round', 'plex'], ['charcoal', 'Charcoal focus', 'Dark, sharp', ['#171c19', '#202722', '#abc1db', '#9bc7a8'], 'sharp', 'technical'], ['slate', 'Slate workspace', 'Cool blue-grey', ['#e2e8ef', '#edf1f5', '#526b88', '#4d8a73'], 'sharp', 'clean'], ['editorial', 'Editorial', 'Warm paper, clay', ['#e9e3d8', '#f5f1e9', '#976858', '#5d7a4f'], 'round', 'humanist'], ['harbour', 'Harbour', 'Calm teal', ['#dfeaea', '#ecf3f3', '#326e72', '#6a8f5b'], 'round', 'humanist'], ['atelier', 'Atelier', 'Warm creative', ['#eee5d6', '#faf5eb', '#b0674a', '#6f7f55'], 'round', 'humanist'], ['midnight', 'Midnight', 'After-hours blue', ['#202a36', '#293542', '#bdc0ef', '#8fc0b0'], 'sharp', 'plex'], ['obsidian', 'Obsidian', 'Near-black, mint neon', ['#0b0c0f', '#14161b', '#5ef2c0', '#7aa2ff'], 'sharp', 'technical'], ['mono', 'Mono', 'Black and white, sharp', ['#f3f3f1', '#ffffff', '#0d0d0d', '#6a6a68'], 'sharp', 'clean'], ['aurora', 'Aurora', 'Violet glow, soft', ['#120f26', '#1d1838', '#a78bfa', '#34d399'], 'round', 'humanist'], ['ember', 'Ember', 'Warm dark, orange', ['#14100d', '#1e1814', '#ff8a3d', '#8fbf7f'], 'sharp', 'clean']]);
@@ -2607,7 +2305,7 @@ html[data-layout=rail] .lg-long{display:none}
       g.appendChild(b);
     });
   }
-  function setOpt(key, val) { cfg[key] = val; saveCfg(); applyNow(); buildNowOpts(); if (key === 'pipTask') syncPip(); if (key === 'remPill') renderReminders(); if (key === 'bgPause') applyBgPause(); if (key === 'backdrop') updatePhotoMode(); if (key === 'showDeadlines') renderDeadlines(); }
+  function setOpt(key, val) { cfg[key] = val; saveCfg(); applyNow(); buildNowOpts(); if (key === 'pipTask') syncPip(); if (key === 'bgPause') applyBgPause(); if (key === 'backdrop') updatePhotoMode(); if (key === 'showDeadlines') renderDeadlines(); }
   // An on/off setting drawn as a switch. It saves the same values as before ('on'/'off'), so old settings keep working.
   function buildSwitch(id, key, onVal, offVal, label) {
     var box = document.getElementById(id); if (!box) return;
@@ -2634,9 +2332,6 @@ html[data-layout=rail] .lg-long{display:none}
   }
   function buildNowOpts() {
     buildThemes();
-    buildOpts('optPanels', 'panels', [['drawer', 'Drawer'], ['workspace', 'Workspace']]);
-    buildSwitch('optShowCal', 'showCal', 'on', 'off');
-    buildSwitch('optShowFiles', 'showFiles', 'on', 'off');
     buildSwitch('optShowBoard', 'showBoard', 'on', 'off');
     buildSwitch('optShowLearn', 'showLearn', 'on', 'off');
     if (window.__courseFill) window.__courseFill();
@@ -2672,7 +2367,6 @@ html[data-layout=rail] .lg-long{display:none}
     buildOpts('optBtnStyle', 'btnStyle', [['quiet', 'Quiet'], ['outline', 'Outlined'], ['bold', 'Bold']]);
     buildOpts('optBtnSize', 'btnSize', [['s', 'Small'], ['m', 'Medium'], ['l', 'Large']]);
     buildSwitch('optPipTask', 'pipTask', 'on', 'off');
-    buildSwitch('optRemPill', 'remPill', 'on', 'off');
     buildLook();
     buildOpts('optTimeFont', 'timeFont', [['mono', 'Mono'], ['sans', 'Standard'], ['rounded', 'Rounded'], ['serif', 'Serif'], ['condensed', 'Bold condensed']]);
     buildOpts('optTimeSize', 'timeSize', [['s', 'Small'], ['m', 'Medium'], ['l', 'Large']]);
@@ -2784,7 +2478,6 @@ html[data-layout=rail] .lg-long{display:none}
   }
   var spReturnFocus = null;
   function openSettings() {
-    closeCal(); closeFl();
     settingsOpen = true;
     spReturnFocus = document.activeElement;
     document.body.classList.add('settings-open');
@@ -2963,7 +2656,7 @@ html[data-layout=rail] .lg-long{display:none}
     var rs = document.getElementById('accentReset');
     if (rs && !rs._b) { rs._b = 1; rs.addEventListener('click', function () { cfg.focus = ''; colourChanged(); buildAccent(); }); }
   }
-  function buildAllSwatches() { buildSwatches('swFocus', 'focus'); buildSwatches('swBreak', 'brk'); buildSwatches('swCal', 'cal'); buildSwatches('swNow', 'now'); buildNowOpts(); }
+  function buildAllSwatches() { buildSwatches('swFocus', 'focus'); buildSwatches('swBreak', 'brk'); buildSwatches('swNow', 'now'); buildNowOpts(); }
   function colourChanged() {
     saveCfg(); applyColours(); render();
     buildAllSwatches();
@@ -2978,8 +2671,6 @@ html[data-layout=rail] .lg-long{display:none}
   function initVisionBoard() {
     loadCfg();
     if (window.__drawCourse) window.__drawCourse();
-    retireReminders();
-    trimPanels();
     applyTiming();
     buildLayers();
     // Bring back photos you added once the browser storage has answered.
@@ -3018,127 +2709,6 @@ html[data-layout=rail] .lg-long{display:none}
     });
   }
 
-  // --- Content calendar: ideas, a ready tick, an attached file, a link, and Meta Business Suite ---
-  var CAL_KEY = 'tomato-timer-lab-cal';
-  var CAL_UI_KEY = 'tomato-timer-lab-cal-ui';
-  var BS_URL = 'https://business.facebook.com/latest/home';
-  var PILLARS = {
-    explained: { n: 'Home Care Explained', c: '#ff8a6b' },
-    guidance: { n: 'Guidance for Families', c: '#8ab4ff' },
-    trust: { n: 'Trust and Reassurance', c: '#6fd39a' },
-    people: { n: 'Our People and Community', c: '#c79bff' }
-  };
-  // id, date, title, pillar, kind, what it is for
-  var CAL_SEED = [
-    ['c1', '2026-10-14', 'What Can Home Care Support With?', 'explained', 'core', 'Introduce the different types of everyday support available and direct readers to the relevant service page on the BlayCare website.'],
-    ['c2', '2026-10-21', 'Choosing a Home Care Provider', 'guidance', 'core', 'Share practical questions that families can ask when comparing home care providers.'],
-    ['c3', '2026-10-28', 'Staff Spotlight', 'people', 'core', 'Introduce a member of the team and highlight the qualities they bring to BlayCare.'],
-    ['c4', '2026-11-04', 'Personalised Care Plans', 'trust', 'core', 'Explain how care can be shaped around an individual’s needs, routines, preferences and choices.'],
-    ['c5', '2026-11-11', 'Care After Hospital Discharge', 'explained', 'core', 'Explain how short-term or ongoing home care may support a safer and more comfortable return home.'],
-    ['c6', '2026-11-18', 'Safeguarding Adults Week', 'trust', 'core', 'Explain BlayCare’s commitment to recognising concerns, reporting them correctly and protecting the people we support.'],
-    ['c7', '2026-11-25', 'How to Start Arranging Home Care', 'guidance', 'core', 'Give families a simple and reassuring set of next steps and direct them to contact BlayCare.'],
-    ['c8', '2026-12-02', 'Staff Training Spotlight', 'trust', 'core', 'Show how staff training supports safe, consistent and person-centred care.'],
-    ['c9', '2026-12-09', 'Winter Home Safety', 'guidance', 'core', 'Share seasonal advice about suitable clothing, hydration, good lighting and slippery paths or wet leaves.'],
-    ['c10', '2026-12-16', 'Christmas Companionship', 'explained', 'core', 'Highlight the importance of companionship and regular support during the festive period.'],
-    ['s1', '2026-11-05', 'Bonfire Night', '', 'support', 'A simple seasonal safety reminder.'],
-    ['s2', '2026-11-08', 'Remembrance Sunday', '', 'support', 'A respectful community acknowledgement.'],
-    ['s3', '2026-11-19', 'Carers Rights Day', '', 'support', 'Useful information and recognition for unpaid carers.'],
-    ['s4', '', 'Macmillan Coffee Morning', '', 'support', 'If approved, BlayCare could host a Coffee Morning, share photographs from the event and promote the fundraising purpose. Date to be agreed.'],
-    ['s5', '2026-11-28', 'Festive Derby', '', 'support', 'Relevant local community content highlighting seasonal activities in Derby.'],
-    ['s6', '2026-12-03', 'International Day of Persons with Disabilities', '', 'support', 'Content focused on inclusion, dignity, choice and independence.'],
-    ['s7', '2026-12-10', 'Christmas Jumper Day', '', 'support', 'Light staff or office content, if suitable and approved.'],
-    ['s8', '2026-12-23', 'Christmas Message (23 to 25 Dec)', '', 'support', 'A warm message for clients, families and staff.'],
-    ['s9', '', 'Animated educational video test', '', 'support', 'One short animated video with simple visuals, clear wording and memorable audio, on one of the approved themes. Test whether it improves reach, watch time and engagement. Only repeat it if the results justify the time and cost.']
-  ];
-
-  var BRIEF_DEFAULT = 'One useful core post every Wednesday, adapted for Facebook, Instagram and Stories. The aim is to help local families understand home care, build trust in BlayCare and bring relevant visits to the website. It is written for adults in Derby who are researching care for a parent, relative or themselves.';
-  var calState = { posts: [], deleted: [], brief: null };
-  var calUI = { all: false, notes: {}, link: {}, open: {}, edit: null };
-  var calFiles = {};
-  var calEditing = false;
-  var calAttachId = null;
-  var calViewURL = null;
-
-  function calLoad() {
-    try {
-      var o = JSON.parse(localStorage.getItem(CAL_KEY) || 'null');
-      if (o && Array.isArray(o.posts)) { calState.posts = o.posts; calState.deleted = Array.isArray(o.deleted) ? o.deleted : []; if (o.brief && typeof o.brief.text === 'string') calState.brief = o.brief; }
-    } catch (e) {}
-    try { var u = JSON.parse(localStorage.getItem(CAL_UI_KEY) || 'null'); if (u && u.all) calUI.all = true; } catch (e) {}
-    var have = {}, tomb = {};
-    calState.posts.forEach(function (p) { have[p.id] = 1; });
-    calState.deleted.forEach(function (d) { tomb[d.id] = 1; });
-    CAL_SEED.forEach(function (s) {
-      var id = 'seed-' + s[0];
-      if (have[id] || tomb[id]) return;
-      calState.posts.push({ id: id, date: s[1], title: s[2], pillar: s[3], kind: s[4], purpose: s[5], notes: '', ready: false, link: '', file: null, updated: 0 });
-    });
-  }
-  function calSaveLocal() { try { localStorage.setItem(CAL_KEY, JSON.stringify(calState)); } catch (e) {} }
-  function calSave() { calSaveLocal(); scheduleSync(); }
-  function calFind(id) { for (var i = 0; i < calState.posts.length; i++) if (calState.posts[i].id === id) return calState.posts[i]; }
-  function calTouch(p) { p.updated = Date.now(); calSave(); calRender(); calBadge(); }
-
-  // Merging with the other devices: newest edit to each post wins, deletions are remembered.
-  function calMerge(remote) {
-    var rp = remote && Array.isArray(remote.posts) ? remote.posts : [];
-    var rd = remote && Array.isArray(remote.deleted) ? remote.deleted : [];
-    var tombs = {}, map = {}, cutoff = Date.now() - 120 * 86400000;
-    calState.deleted.concat(rd).forEach(function (d) { if (d && typeof d.id === 'string') tombs[d.id] = Math.max(tombs[d.id] || 0, d.updated || 0); });
-    calState.posts.concat(rp).forEach(function (p) {
-      if (!p || typeof p.id !== 'string' || typeof p.title !== 'string') return;
-      if (!map[p.id] || (p.updated || 0) > (map[p.id].updated || 0)) map[p.id] = p;
-    });
-    var out = [];
-    Object.keys(map).forEach(function (id) { if (tombs[id] !== undefined && tombs[id] >= (map[id].updated || 0)) return; out.push(map[id]); });
-    if (remote && remote.brief && typeof remote.brief.text === 'string' && (!calState.brief || (remote.brief.updated || 0) > (calState.brief.updated || 0))) calState.brief = remote.brief;
-    calState.posts = out;
-    calState.deleted = Object.keys(tombs).filter(function (id) { return tombs[id] > cutoff || id.indexOf('seed-') === 0; })
-      .map(function (id) { return { id: id, updated: tombs[id] }; });
-    calSaveLocal();
-    if (!calEditing) { calRender(); calRenderBrief(); renderReminders(); }
-    calBadge();
-  }
-  function calPayload() {
-    return {
-      v: 1,
-      posts: calState.posts.slice().sort(function (a, b) { return a.id < b.id ? -1 : 1; }),
-      deleted: calState.deleted.slice().sort(function (a, b) { return a.id < b.id ? -1 : 1; }),
-      brief: calState.brief
-    };
-  }
-  function calNorm(p) { try { return JSON.stringify(p && Array.isArray(p.posts) ? { p: p.posts.slice().sort(function (a, b) { return a.id < b.id ? -1 : 1; }), d: (p.deleted || []).slice().sort(function (a, b) { return a.id < b.id ? -1 : 1; }), b: p.brief || null } : null); } catch (e) { return ''; } }
-
-  function calSyncOnce(attempt) {
-    return ghFetch('GET', null, 'calendar.json').then(function (res) {
-      if (res.status === 404) return { sha: null, data: null };
-      if (res.status === 401) throw fail('auth');
-      if (res.status === 403) throw fail('forbidden');
-      if (!res.ok) throw fail('http');
-      return res.json().then(function (j) {
-        var data = null;
-        try { data = JSON.parse(b64dec(j.content)); } catch (e) {}
-        return { sha: j.sha, data: data };
-      });
-    }).then(function (remote) {
-      calMerge(remote.data);
-      if (remote.sha && calNorm(remote.data) === calNorm(calPayload())) return;
-      var body = { message: 'Sync content calendar', content: b64enc(JSON.stringify(calPayload(), null, 1)) };
-      if (remote.sha) body.sha = remote.sha;
-      return ghFetch('PUT', JSON.stringify(body), 'calendar.json').then(function (res) {
-        if (res.status === 409 || res.status === 422) {
-          if (attempt < 3) return calSyncOnce(attempt + 1);
-          throw fail('conflict');
-        }
-        if (res.status === 404) throw fail('norepo');
-        if (res.status === 401) throw fail('auth');
-        if (res.status === 403) throw fail('forbidden');
-        if (!res.ok) throw fail('http');
-      });
-    });
-  }
-
-  // Attached files stay on the device they were added on.
   function cdb() {
     return new Promise(function (res, rej) {
       var r = indexedDB.open('tomato-lab-content', 1);
@@ -3170,21 +2740,6 @@ html[data-layout=rail] .lg-long{display:none}
       var q = db.transaction('files', 'readonly').objectStore('files').getAllKeys();
       q.onsuccess = function () { res(q.result || []); }; q.onerror = function () { rej(q.error); };
     }); });
-  }
-
-  function parseDay(s) { var a = s.split('-'); return new Date(+a[0], +a[1] - 1, +a[2]); }
-  function keyOf(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
-  function addDays(key, n) { var d = parseDay(key); d.setDate(d.getDate() + n); return keyOf(d); }
-  function dayDiff(key) { return Math.round((parseDay(key) - parseDay(dayKey())) / 86400000); }
-  function mondayOf(key) { var d = parseDay(key); var w = (d.getDay() + 6) % 7; d.setDate(d.getDate() - w); return keyOf(d); }
-  function prettyDate(key) { return parseDay(key).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' }); }
-
-  function calBadge() {
-    var lim = addDays(dayKey(), 7);
-    var n = calState.posts.filter(function (p) { return p.kind !== 'support' && p.kind !== 'reminder' && !p.ready && p.date && p.date <= lim; }).length;
-    var b = document.getElementById('calCount');
-    b.hidden = n === 0; b.textContent = n ? String(n) : '';
-    document.getElementById('calHandle').setAttribute('aria-label', n ? 'Content calendar, ' + n + ' not ready yet' : 'Content calendar');
   }
 
   function cleanUrl(v) {
@@ -3278,427 +2833,7 @@ html[data-layout=rail] .lg-long{display:none}
   if (window.__learnRefresh) window.__learnRefresh();
   if (window.__learnPaint) window.__learnPaint();
 
-  function fmtSize(n) { return n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; }
-
-  function mkBtn(label, cls, fn) {
-    var b = el('button', 'cal-act' + (cls ? ' ' + cls : ''), label);
-    b.type = 'button'; b.addEventListener('click', fn); return b;
-  }
-
-  function buildPost(p) {
-    var today = dayKey(), diff = p.date ? dayDiff(p.date) : null;
-    var card = el('article', 'cal-post' + (p.kind === 'support' ? ' support' : '') + (p.ready ? ' is-ready' : ''));
-    if (!p.ready && diff !== null && p.kind !== 'support') {
-      if (diff === 0) card.classList.add('today');
-      else if (diff < 0) card.classList.add('late');
-      else if (diff <= 7) card.classList.add('soon');
-    }
-    var tick = el('button', 'cal-tick');
-    tick.type = 'button';
-    tick.setAttribute('aria-pressed', p.ready ? 'true' : 'false');
-    tick.title = p.ready ? 'Ready. Tap to undo' : 'Tap when this post is written, made and approved';
-    tick.setAttribute('aria-label', (p.ready ? 'Ready: ' : 'Mark ready: ') + p.title);
-    tick.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-    tick.addEventListener('click', function () { p.ready = !p.ready; calTouch(p); });
-    card.appendChild(tick);
-
-    var main = el('div', 'cal-main');
-    var meta = el('div', 'cal-meta');
-    meta.appendChild(el('span', 'cal-date', p.date ? prettyDate(p.date) : 'No date yet'));
-    if (p.ready) meta.appendChild(el('span', 'cal-tag ok', 'Ready'));
-    else if (diff === 0) meta.appendChild(el('span', 'cal-tag', 'Today'));
-    else if (diff !== null && diff < 0) meta.appendChild(el('span', 'cal-tag', Math.abs(diff) + (Math.abs(diff) === 1 ? ' day' : ' days') + ' late'));
-    else if (diff === 1) meta.appendChild(el('span', 'cal-tag', 'Tomorrow'));
-    else if (diff !== null && diff <= 7) meta.appendChild(el('span', 'cal-tag', 'In ' + diff + ' days'));
-    if (PILLARS[p.pillar]) {
-      var pl = el('span');
-      var dot = el('span', 'pdot'); dot.style.background = PILLARS[p.pillar].c;
-      pl.appendChild(dot); pl.appendChild(document.createTextNode(PILLARS[p.pillar].n));
-      meta.appendChild(pl);
-    } else if (p.kind === 'support') meta.appendChild(document.createTextNode('Optional'));
-    main.appendChild(meta);
-    if (calUI.edit === p.id) {
-      var ef = el('div', 'cal-editform');
-      var eti = el('input', 'cal-in cal-edit'); eti.type = 'text'; eti.maxLength = 120; eti.value = p.title; eti.setAttribute('aria-label', 'Post title');
-      var er = el('div', 'cal-editrow');
-      var edi = el('input', 'cal-in cal-edit'); edi.type = 'date'; edi.value = p.date || ''; edi.setAttribute('aria-label', 'Date');
-      var esel = el('select', 'cal-in cal-edit'); esel.setAttribute('aria-label', 'Pillar');
-      var opt0 = el('option', null, 'No pillar'); opt0.value = ''; esel.appendChild(opt0);
-      Object.keys(PILLARS).forEach(function (k) { var o = el('option', null, PILLARS[k].n); o.value = k; if (p.pillar === k) o.selected = true; esel.appendChild(o); });
-      er.appendChild(edi); er.appendChild(esel);
-      var epu = el('textarea', 'cal-notes cal-edit'); epu.rows = 3; epu.maxLength = 600; epu.value = p.purpose || ''; epu.placeholder = 'What this post is for'; epu.setAttribute('aria-label', 'What this post is for');
-      var eb = el('div', 'cal-editrow');
-      var okb = mkBtn('Save', 'go', function () {
-        var t = eti.value.trim(); if (!t) { eti.style.borderColor = '#e5484d'; return; }
-        p.title = t; p.date = edi.value; p.pillar = esel.value; p.purpose = epu.value.trim();
-        calUI.edit = null; calEditing = false; calTouch(p);
-      });
-      eb.appendChild(okb);
-      eb.appendChild(mkBtn('Cancel', '', function () { calUI.edit = null; calEditing = false; calRender(); }));
-      var delb = mkBtn('Delete post', 'del', function () {
-        if (!window.confirm('Delete \u201c' + p.title + '\u201d? This can\u2019t be undone.')) return;
-        cfDel(p.id).catch(function () {});
-        calState.posts = calState.posts.filter(function (x) { return x.id !== p.id; });
-        calState.deleted.push({ id: p.id, updated: Date.now() });
-        calUI.edit = null; calEditing = false;
-        calSave(); calRender(); calBadge();
-      });
-      delb.style.marginLeft = 'auto';
-      eb.appendChild(delb);
-      ef.appendChild(eti); ef.appendChild(er); ef.appendChild(epu); ef.appendChild(eb);
-      ef.addEventListener('focusin', function () { calEditing = true; });
-      ef.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); calUI.edit = null; calEditing = false; calRender(); } });
-      main.appendChild(ef);
-      setTimeout(function () { eti.focus(); calEditing = true; }, 0);
-    } else main.appendChild(el('h4', 'cal-title', p.title));
-    if (calUI.edit !== p.id && p.purpose) {
-      var pur = el('p', 'cal-purpose' + (calUI.open[p.id] ? ' open' : ''), p.purpose);
-      pur.title = 'Tap to show all';
-      pur.addEventListener('click', function () { calUI.open[p.id] = !calUI.open[p.id]; pur.classList.toggle('open', !!calUI.open[p.id]); });
-      main.appendChild(pur);
-    }
-    if (p.kind !== 'support') main.appendChild(el('div', 'cal-chan', 'Facebook · Instagram · Stories'));
-
-    // the file attached on this device, or its name from another device
-    if (p.file) {
-      var fr = el('div', 'cal-file');
-      var nm = el('b', null, p.file.name);
-      fr.appendChild(nm);
-      fr.appendChild(document.createTextNode(fmtSize(p.file.size || 0)));
-      if (calFiles[p.id]) {
-        fr.appendChild(mkBtn('Open', 'go', function () { calOpenFile(p); }));
-      } else {
-        var nd = el('span', null, 'Not on this device. Attach it here to preview.'); nd.style.flexBasis = '100%'; fr.appendChild(nd);
-      }
-      fr.appendChild(mkBtn('Remove', 'del', function () {
-        cfDel(p.id).then(function () { delete calFiles[p.id]; p.file = null; calTouch(p); });
-      }));
-      main.appendChild(fr);
-    }
-    if (p.link && !calUI.link[p.id]) {
-      var lr = el('div', 'cal-file');
-      var host = p.link; try { host = new URL(p.link).hostname.replace(/^www\./, ''); } catch (e) {}
-      lr.appendChild(document.createTextNode('Link'));
-      lr.appendChild(el('b', null, host));
-      lr.appendChild(mkBtn('Open', 'go', function () { openLink(p.link); }));
-      lr.appendChild(mkBtn('Edit', '', function () { calUI.link[p.id] = true; calRender(); }));
-      main.appendChild(lr);
-    }
-    if (calUI.link[p.id]) {
-      var row = el('div', 'cal-linkrow');
-      var inp = el('input', 'cal-in cal-edit'); inp.type = 'url'; inp.placeholder = 'Paste a Drive or Dropbox link'; inp.value = p.link || '';
-      inp.setAttribute('aria-label', 'Link to the finished post');
-      var save = mkBtn('Save', 'go', function () {
-        var u = cleanUrl(inp.value);
-        if (inp.value.trim() && !u) { inp.style.borderColor = '#e5484d'; return; }
-        p.link = u; delete calUI.link[p.id]; calEditing = false; calTouch(p);
-      });
-      inp.addEventListener('focus', function () { calEditing = true; });
-      inp.addEventListener('blur', function () { calEditing = false; });
-      inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); save.click(); } if (e.key === 'Escape') { e.stopPropagation(); delete calUI.link[p.id]; calEditing = false; calRender(); } });
-      row.appendChild(inp); row.appendChild(save);
-      main.appendChild(row);
-      setTimeout(function () { inp.focus(); }, 0);
-    }
-    if (calUI.notes[p.id] || p.notes) {
-      var ta = el('textarea', 'cal-notes cal-edit'); ta.rows = 2; ta.maxLength = 600; ta.value = p.notes || '';
-      ta.placeholder = 'Your idea, caption, hook…';
-      ta.setAttribute('aria-label', 'Notes for ' + p.title);
-      var grow = function () { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; };
-      ta.addEventListener('input', grow);
-      ta.addEventListener('focus', function () { calEditing = true; });
-      ta.addEventListener('blur', function () {
-        calEditing = false;
-        if (ta.value !== (p.notes || '')) { p.notes = ta.value; calTouch(p); }
-        else if (!ta.value) { delete calUI.notes[p.id]; calRender(); }
-      });
-      ta.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); ta.value = p.notes || ''; ta.blur(); } });
-      main.appendChild(ta);
-      setTimeout(grow, 0);
-      if (calUI.notes[p.id] && !p.notes) setTimeout(function () { ta.focus(); }, 0);
-    }
-
-    var acts = el('div', 'cal-acts');
-    if (calUI.edit !== p.id) acts.appendChild(mkBtn('Edit', '', function () { calUI.edit = p.id; calEditing = true; calRender(); }));
-    if (!p.file) acts.appendChild(mkBtn('Attach file', '', function () { calAttachId = p.id; var f = document.getElementById('calFile'); f.value = ''; f.click(); }));
-    if (!p.link && !calUI.link[p.id]) acts.appendChild(mkBtn('Add link', '', function () { calUI.link[p.id] = true; calRender(); }));
-    if (!p.notes && !calUI.notes[p.id]) acts.appendChild(mkBtn('Notes', '', function () { calUI.notes[p.id] = true; calRender(); }));
-    if (p.ready) acts.appendChild(mkBtn('Schedule in Business Suite ↗', 'go', function () { openLink(BS_URL); }));
-    {
-      var di = el('input', 'cal-in cal-edit'); di.type = 'date'; di.value = p.date || ''; di.style.padding = '4px 6px'; di.style.fontSize = '12px';
-      di.setAttribute('aria-label', 'Date for ' + p.title);
-      di.style.display = p.kind === 'core' ? 'none' : '';
-      di.addEventListener('focus', function () { calEditing = true; });
-      di.addEventListener('blur', function () { calEditing = false; });
-      di.addEventListener('change', function () { p.date = di.value; calEditing = false; calTouch(p); });
-      acts.appendChild(di);
-    }
-    main.appendChild(acts);
-    card.appendChild(main);
-    return card;
-  }
-
-  function calRender() {
-    var list = document.getElementById('calList');
-    if (!list) return;
-    list.textContent = '';
-    var posts = calState.posts.filter(function (p) { return p.kind !== 'reminder' && (calUI.all || p.kind !== 'support'); });
-    var dated = posts.filter(function (p) { return p.date; }).sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : (a.title < b.title ? -1 : 1); });
-    var undated = posts.filter(function (p) { return !p.date; });
-    var thisWeek = mondayOf(dayKey()), cur = null;
-    dated.forEach(function (p) {
-      var w = mondayOf(p.date);
-      if (w !== cur) {
-        cur = w;
-        var diffW = Math.round((parseDay(w) - parseDay(thisWeek)) / 604800000);
-        var label = diffW === 0 ? 'This week' : diffW === 1 ? 'Next week' : 'Week of ' + parseDay(w).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
-        list.appendChild(el('div', 'cal-week' + (diffW === 0 ? ' cur' : ''), label));
-      }
-      list.appendChild(buildPost(p));
-    });
-    if (undated.length) {
-      list.appendChild(el('div', 'cal-week', 'No date yet'));
-      undated.forEach(function (p) { list.appendChild(buildPost(p)); });
-    }
-    if (!posts.length) list.appendChild(el('div', 'cal-empty', 'Nothing here yet. Add an idea below.'));
-    document.getElementById('calSegCore').classList.toggle('is-on', !calUI.all);
-    document.getElementById('calSegAll').classList.toggle('is-on', calUI.all);
-  }
-
-  function calOpenFile(p) {
-    cfGet(p.id).then(function (blob) {
-      if (!blob) { delete calFiles[p.id]; calRender(); return; }
-      if (calViewURL) URL.revokeObjectURL(calViewURL);
-      calViewURL = URL.createObjectURL(blob);
-      var body = document.getElementById('calViewBody'); body.textContent = '';
-      var t = (blob.type || p.file.type || '');
-      var node;
-      if (t.indexOf('image/') === 0) { node = document.createElement('img'); node.alt = p.title; }
-      else if (t.indexOf('video/') === 0) { node = document.createElement('video'); node.controls = true; node.autoplay = false; }
-      else { node = document.createElement('iframe'); node.title = p.title; }
-      node.src = calViewURL;
-      body.appendChild(node);
-      document.getElementById('calViewName').textContent = p.title + '  ·  ' + p.file.name;
-      document.getElementById('calView').classList.add('on');
-    });
-  }
-  function calCloseView() {
-    document.getElementById('calView').classList.remove('on');
-    document.getElementById('calViewBody').textContent = '';
-    if (calViewURL) { URL.revokeObjectURL(calViewURL); calViewURL = null; }
-  }
-
-  function calRenderBrief() {
-    var t = (calState.brief && calState.brief.text) || BRIEF_DEFAULT;
-    document.getElementById('calBriefText').textContent = t;
-  }
-  function calBriefEdit(on) {
-    var box = document.getElementById('calBriefEdit'), txt = document.getElementById('calBriefText'), btns = document.getElementById('calBriefBtns');
-    box.hidden = !on; txt.hidden = on; btns.hidden = on;
-    calEditing = on;
-    if (!on) { calRenderBrief(); return; }
-    box.textContent = '';
-    var ta = document.createElement('textarea'); ta.maxLength = 1200; ta.value = (calState.brief && calState.brief.text) || BRIEF_DEFAULT;
-    ta.setAttribute('aria-label', 'Campaign brief');
-    var row = el('div', 'cal-editrow');
-    row.appendChild(mkBtn('Save', 'go', function () {
-      var v = ta.value.trim();
-      calState.brief = { text: v || BRIEF_DEFAULT, updated: Date.now() };
-      calSave(); calBriefEdit(false);
-    }));
-    row.appendChild(mkBtn('Cancel', '', function () { calBriefEdit(false); }));
-    row.appendChild(mkBtn('Back to original', '', function () { ta.value = BRIEF_DEFAULT; }));
-    ta.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); calBriefEdit(false); } });
-    box.appendChild(ta); box.appendChild(row); ta.focus();
-  }
-
-  // --- Reminders: a small top-right button that opens a short list. Edited in Settings. They sync with the calendar data. ---
-  var remDay = '';
-  function remItems() {
-    var today = dayKey();
-    var a = calState.posts.filter(function (p) { return p.kind === 'reminder'; });
-    var byAge = function (x, y) { return (x.created || x.updated || 0) - (y.created || y.updated || 0); };
-    return a.filter(function (p) { return p.doneDay !== today; }).sort(byAge).concat(a.filter(function (p) { return p.doneDay === today; }).sort(byAge));
-  }
-  function remTouch(p) { p.updated = Date.now(); calSave(); renderReminders(); }
-  // In the pop-up Today window the daily reminders live inside it ("Every day"); Rail and HUD keep the corner button.
-  function placeReminders() {
-    var pop = $('remPop'), box = $('dailyBox'), pill = $('remPill'); if (!pop || !box || !pill) return;
-    var inPopup = ['rail', 'hud'].indexOf(curLayout()) < 0;
-    if (inPopup && pop.parentNode !== box) box.appendChild(pop);
-    else if (!inPopup && pop.parentNode === box) pill.parentNode.insertBefore(pop, pill.nextSibling);
-    box.hidden = !inPopup || drawerTab !== 'today' || cfg.remPill === 'off';
-  }
-  function remClose() { var pop = $('remPop'); if (!pop || pop.hidden) return; pop.hidden = true; $('remPill').setAttribute('aria-expanded', 'false'); }
-  function renderReminders() {
-    var pill = $('remPill'), pop = $('remPop');
-    if (!pill) return;
-    var items = remItems(), today = dayKey();
-    remDay = today;
-    var left = items.filter(function (p) { return p.doneDay !== today; }).length;
-    pill.textContent = items.length === 0 ? 'Reminders · add' : left === 0 ? 'Reminders · all done' : 'Reminders · ' + left;
-    pill.hidden = cfg.remPill === 'off';
-    document.body.classList.toggle('rem-on', !pill.hidden);
-    var dn = $('dailyN'); if (dn) dn.textContent = items.length === 0 ? 'Add something you do daily' : left === 0 ? 'All done today' : left + ' left today';
-    placeReminders();
-    if (pill.hidden) remClose();
-    var ul = $('remList'); ul.textContent = '';
-    items.forEach(function (p) {
-      var li = el('li', 'rem-item' + (p.doneDay === today ? ' done' : ''));
-      var tk = el('span', 'rem-tick'); tk.innerHTML = CHECK_SVG;
-      li.setAttribute('role', 'checkbox'); li.tabIndex = 0;
-      li.setAttribute('aria-checked', p.doneDay === today ? 'true' : 'false');
-      var flip = function () { p.doneDay = p.doneDay === today ? '' : today; remTouch(p); };
-      li.addEventListener('click', flip);
-      li.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(); } });
-      var x = el('button', 'rem-x', '✕'); x.type = 'button'; x.title = 'Delete'; x.setAttribute('aria-label', 'Delete: ' + p.title);
-      x.addEventListener('click', function (e) {
-        e.stopPropagation();
-        undoStack.push({ kind: 'rem', item: p }); if (undoStack.length > 10) undoStack.shift(); showUndo('Reminder deleted');
-        calState.posts = calState.posts.filter(function (z) { return z.id !== p.id; });
-        calState.deleted.push({ id: p.id, updated: Date.now() });
-        calSave(); renderReminders();
-      });
-      var ft = focusedTask(), isFoc = !!(ft && ft.remId === p.id);
-      var fb = el('button', 'rem-focus' + (isFoc ? ' on' : ''), isFoc ? 'Focusing' : 'Focus'); fb.type = 'button';
-      fb.title = isFoc ? 'You are focusing on this' : 'Focus on this now';
-      fb.addEventListener('click', function (e) { e.stopPropagation(); if (!isFoc) { remClose(); focusReminder(p); } });
-      if (p.doneDay === today) fb.hidden = true;
-      li.appendChild(tk); li.appendChild(el('span', 'rem-text', p.title)); li.appendChild(fb); li.appendChild(x);
-      ul.appendChild(li);
-    });
-  }
-  function initReminders() {
-    var pill = $('remPill'), pop = $('remPop');
-    pill.addEventListener('click', function (e) {
-      e.stopPropagation();
-      pop.hidden = !pop.hidden; pill.setAttribute('aria-expanded', pop.hidden ? 'false' : 'true');
-      if (!pop.hidden && remItems().length === 0) $('remInput').focus();
-    });
-    document.addEventListener('click', function (e) { if (!pop.hidden && document.contains(e.target) && !pop.contains(e.target) && e.target !== pill) remClose(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') remClose(); });
-    $('remAdd').addEventListener('submit', function (e) {
-      e.preventDefault();
-      var inp = $('remInput'), v = inp.value.trim(); if (!v) return;
-      var now = Date.now();
-      calState.posts.push({ id: 'r' + newId(), kind: 'reminder', title: v, date: '', pillar: '', purpose: '', notes: '', ready: false, link: '', file: null, doneDay: '', created: now, updated: now });
-      inp.value = ''; calSave(); renderReminders(); inp.focus();
-    });
-    renderReminders();
-    setInterval(function () { if (!document.hidden && dayKey() !== remDay) renderReminders(); }, 60000);
-  }
-
-  function openCal() {
-    remClose(); closeFl();
-    if (settingsOpen) closeSettings();
-    closeDrawer();
-    document.body.classList.add('cal-open');
-    document.getElementById('calHandle').setAttribute('aria-expanded', 'true');
-    document.getElementById('cal').setAttribute('aria-hidden', 'false');
-    calRender();
-    var sc = document.getElementById('calScroll');
-    var target = document.querySelector('#calList .cal-post.today') || document.querySelector('#calList .cal-post:not(.is-ready):not(.late)');
-    sc.scrollTop = 0;
-    if (target) {
-      var off = target.getBoundingClientRect().top - sc.getBoundingClientRect().top;
-      if (off > sc.clientHeight - 140) sc.scrollTop = Math.max(0, off + sc.scrollTop - 90);
-    }
-    setTimeout(function () { document.getElementById('calClose').focus(); }, 320);
-  }
-  function closeCal() {
-    if (!document.body.classList.contains('cal-open')) return;
-    calCloseView();
-    document.body.classList.remove('cal-open');
-    document.getElementById('calHandle').setAttribute('aria-expanded', 'false');
-    document.getElementById('cal').setAttribute('aria-hidden', 'true');
-    if (document.activeElement && document.getElementById('cal').contains(document.activeElement)) document.activeElement.blur();
-  }
-
-  function initCal() {
-    calLoad();
-    calBadge();
-    document.getElementById('calHandle').addEventListener('click', openCal);
-    document.getElementById('calClose').addEventListener('click', closeCal);
-    document.getElementById('calBackdrop').addEventListener('click', closeCal);
-    document.getElementById('calViewClose').addEventListener('click', calCloseView);
-    document.getElementById('calBS').addEventListener('click', function () { openLink(BS_URL); });
-    calRenderBrief();
-    document.getElementById('calBriefEditBtn').addEventListener('click', function () { calBriefEdit(true); });
-    document.getElementById('calMore').addEventListener('click', function () {
-      var b = document.getElementById('calBrief'); var on = b.classList.toggle('open');
-      this.textContent = on ? 'Show less' : 'More about the campaign';
-    });
-    function seg(all) { calUI.all = all; try { localStorage.setItem(CAL_UI_KEY, JSON.stringify({ all: all })); } catch (e) {} calRender(); }
-    document.getElementById('calSegCore').addEventListener('click', function () { seg(false); });
-    document.getElementById('calSegAll').addEventListener('click', function () { seg(true); });
-    document.addEventListener('keydown', function (e) {
-      if (e.key !== 'Escape') return;
-      if (document.getElementById('calView').classList.contains('on')) { calCloseView(); return; }
-      if (document.body.classList.contains('cal-open')) closeCal();
-    });
-    document.getElementById('calFile').addEventListener('change', function () {
-      var f = this.files && this.files[0], id = calAttachId; this.value = '';
-      var p = id && calFind(id);
-      if (!f || !p) return;
-      cfPut(id, f).then(function () {
-        calFiles[id] = true;
-        p.file = { name: f.name, size: f.size, type: f.type || '' };
-        calTouch(p);
-      }).catch(function () { window.alert('Couldn’t store that file on this device.'); });
-    });
-    document.getElementById('calAdd').addEventListener('submit', function (e) {
-      e.preventDefault();
-      var ti = document.getElementById('calAddTitle'), da = document.getElementById('calAddDate');
-      var title = ti.value.trim(); if (!title) return;
-      calState.posts.push({ id: 'p' + newId(), date: da.value || '', title: title, pillar: '', kind: 'custom', purpose: '', notes: '', ready: false, link: '', file: null, updated: Date.now() });
-      ti.value = ''; da.value = '';
-      calSave(); calRender(); calBadge();
-    });
-    cfKeys().then(function (keys) { keys.forEach(function (k) { calFiles[k] = true; }); calRender(); }).catch(function () {});
-    calRender();
-    setInterval(calBadge, 3600000);
-  }
-
-  // --- Files: pages you write plus any files you add. They sync through the same private repo as your tasks. ---
-  var FL_KEY = 'tomato-timer-lab-files', FL_MAX = 20 * 1024 * 1024;
-  var flState = { items: [], deleted: [] }, flUI = { q: '', edit: null }, flHave = {}, flViewURL = null, flViewItem = null, flBusy = {};
-  function flLoad() {
-    try { var o = JSON.parse(localStorage.getItem(FL_KEY) || 'null'); if (o && Array.isArray(o.items)) { flState.items = o.items; flState.deleted = Array.isArray(o.deleted) ? o.deleted : []; } } catch (e) {}
-  }
-  function flSaveLocal() { try { localStorage.setItem(FL_KEY, JSON.stringify(flState)); } catch (e) {} }
-  function flSave() { flSaveLocal(); scheduleSync(); }
-  function flFind(id) { for (var i = 0; i < flState.items.length; i++) if (flState.items[i].id === id) return flState.items[i]; }
-  function flNote(msg, bad) { var n = $('flNote'); if (!n) return; n.textContent = msg || ''; n.className = 'fl-note' + (bad ? ' bad' : ''); clearTimeout(flNote.t); if (msg) flNote.t = setTimeout(function () { n.textContent = ''; }, 5000); }
-  function flExt(name) { var m = /\.([a-z0-9]{1,5})$/i.exec(name || ''); return m ? m[1].toUpperCase() : 'FILE'; }
-
-  // Newest edit to each item wins; deletions are remembered so they don't come back.
-  function flMerge(remote) {
-    var ri = remote && Array.isArray(remote.items) ? remote.items : [];
-    var rd = remote && Array.isArray(remote.deleted) ? remote.deleted : [];
-    var tombs = {}, map = {}, cutoff = Date.now() - 120 * 86400000;
-    flState.deleted.concat(rd).forEach(function (d) {
-      if (!d || typeof d.id !== 'string') return;
-      var t = tombs[d.id];
-      if (!t) tombs[d.id] = { id: d.id, updated: d.updated || 0, file: !!d.file, purged: !!d.purged };
-      else { t.updated = Math.max(t.updated, d.updated || 0); t.file = t.file || !!d.file; t.purged = t.purged || !!d.purged; }
-    });
-    flState.items.concat(ri).forEach(function (p) {
-      if (!p || typeof p.id !== 'string' || typeof p.title !== 'string') return;
-      if (!map[p.id] || (p.updated || 0) > (map[p.id].updated || 0)) map[p.id] = p;
-    });
-    var out = [];
-    Object.keys(map).forEach(function (id) { if (tombs[id] && tombs[id].updated >= (map[id].updated || 0)) return; out.push(map[id]); });
-    flState.items = out;
-    flState.deleted = Object.keys(tombs).map(function (id) { return tombs[id]; }).filter(function (t) { return t.updated > cutoff || (t.file && !t.purged); });
-    flSaveLocal();
-    if (!flUI.edit) flRender();
-  }
-  function flPayload() {
-    var by = function (a, b) { return a.id < b.id ? -1 : 1; };
-    return { v: 1, items: flState.items.slice().sort(by), deleted: flState.deleted.slice().sort(by) };
-  }
-  function flNorm(p) { try { var by = function (a, b) { return a.id < b.id ? -1 : 1; }; return JSON.stringify(p && Array.isArray(p.items) ? { i: p.items.slice().sort(by), d: (p.deleted || []).slice().sort(by) } : null); } catch (e) { return ''; } }
-
+  // Shared with the motivation board: read a picture as text for sync, and shrink big photos before saving.
   function flReadB64(blob) {
     return new Promise(function (res, rej) {
       var r = new FileReader();
@@ -3707,189 +2842,6 @@ html[data-layout=rail] .lg-long{display:none}
       r.readAsDataURL(blob);
     });
   }
-  function flRawGet(id) { return ghFetch('GET', null, 'files/' + id, 'application/vnd.github.raw+json'); }
-
-  // Upload files that were added on this device, and remove deleted files from the repo.
-  function flUploadPending() {
-    var todo = flState.items.filter(function (it) { return (it.kind === 'file' || it.kind === 'img') && !it.remote && flHave[it.id]; });
-    var chain = Promise.resolve();
-    todo.forEach(function (it) {
-      chain = chain.then(function () {
-        return cfGet('f:' + it.id).then(function (blob) {
-          if (!blob) return;
-          return flReadB64(blob).then(function (b64) {
-            return ghFetch('PUT', JSON.stringify({ message: 'Add file', content: b64 }), 'files/' + it.id).then(function (res) {
-              if (res.status === 401) throw fail('auth');
-              if (res.ok || res.status === 422) { it.remote = true; it.updated = Date.now(); flSaveLocal(); }
-              else if (res.status === 403) throw fail('forbidden');
-              else if (res.status === 404) throw fail('norepo');
-            });
-          });
-        });
-      });
-    });
-    flState.deleted.filter(function (t) { return t.file && !t.purged; }).forEach(function (t) {
-      chain = chain.then(function () {
-        return ghFetch('GET', null, 'files/' + t.id).then(function (res) {
-          if (res.status === 404) { t.purged = true; return; }
-          if (!res.ok) return;
-          return res.json().then(function (j) {
-            return ghFetch('DELETE', JSON.stringify({ message: 'Remove file', sha: j.sha }), 'files/' + t.id).then(function (r2) { if (r2.ok || r2.status === 404) t.purged = true; });
-          });
-        });
-      });
-    });
-    return chain.then(function () { flSaveLocal(); });
-  }
-
-  function flSyncOnce(attempt) {
-    return ghFetch('GET', null, 'files.json').then(function (res) {
-      if (res.status === 404) return { sha: null, data: null };
-      if (res.status === 401) throw fail('auth');
-      if (res.status === 403) throw fail('forbidden');
-      if (!res.ok) throw fail('http');
-      return res.json().then(function (j) {
-        var data = null;
-        try { data = JSON.parse(b64dec(j.content)); } catch (e) {}
-        return { sha: j.sha, data: data };
-      });
-    }).then(function (remote) {
-      flMerge(remote.data);
-      return flUploadPending().then(function () {
-        if (remote.sha && flNorm(remote.data) === flNorm(flPayload())) return;
-        if (!remote.sha && !flState.items.length && !flState.deleted.length) return;
-        var body = { message: 'Sync files', content: b64enc(JSON.stringify(flPayload(), null, 1)) };
-        if (remote.sha) body.sha = remote.sha;
-        return ghFetch('PUT', JSON.stringify(body), 'files.json').then(function (res) {
-          if (res.status === 409 || res.status === 422) { if (attempt < 3) return flSyncOnce(attempt + 1); throw fail('conflict'); }
-          if (res.status === 404) throw fail('norepo');
-          if (res.status === 401) throw fail('auth');
-          if (res.status === 403) throw fail('forbidden');
-          if (!res.ok) throw fail('http');
-        });
-      });
-    }).then(function () { if (!flUI.edit) flRender(); });
-  }
-
-  function flPrettyDate(ts) { return ts ? new Date(ts).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) : ''; }
-  function flRender() {
-    var list = $('flList'); if (!list) return;
-    list.textContent = '';
-    var q = flUI.q.trim().toLowerCase();
-    var items = flState.items.filter(function (it) {
-      if (it.kind === 'img') return false;
-      if (!q) return true;
-      return (it.title || '').toLowerCase().indexOf(q) >= 0 || (it.name || '').toLowerCase().indexOf(q) >= 0 || (it.body || '').toLowerCase().indexOf(q) >= 0;
-    }).sort(function (a, b) { return (b.updated || 0) - (a.updated || 0); });
-    if (!items.length) {
-      list.appendChild(el('div', 'fl-empty', flState.items.some(function (z) { return z.kind !== 'img'; }) ? 'Nothing matches that search.' : 'Nothing here yet. Add a page for your notes, or add files like PDFs and images. They sync to your other devices.'));
-      return;
-    }
-    items.forEach(function (it) {
-      var isPage = it.kind !== 'file';
-      var row = el('div', 'fl-row' + (isPage ? ' is-page' : ''));
-      row.tabIndex = 0; row.setAttribute('role', 'button');
-      row.appendChild(el('span', 'fl-chip', isPage ? 'PAGE' : flExt(it.name)));
-      var info = el('div', 'fl-info');
-      info.appendChild(el('div', 'fl-name', it.title || (isPage ? 'Untitled page' : it.name)));
-      var meta = isPage ? ((it.body || '').replace(/\s+/g, ' ').trim().slice(0, 70) || (/<img/.test(it.html || '') ? 'Pictures' : 'Empty page')) + '  ·  ' + flPrettyDate(it.updated)
-        : fmtSize(it.size || 0) + '  ·  ' + (flHave[it.id] ? (it.remote ? 'synced' : 'on this device only') : 'in the cloud') + '  ·  ' + flPrettyDate(it.updated);
-      info.appendChild(el('div', 'fl-meta', meta));
-      row.appendChild(info);
-      var x = el('button', 'fl-x', '✕'); x.type = 'button'; x.title = 'Delete'; x.setAttribute('aria-label', 'Delete: ' + (it.title || it.name));
-      x.addEventListener('click', function (e) { e.stopPropagation(); flDelete(it); });
-      row.appendChild(x);
-      var open = function () { if (isPage) flEditPage(it.id); else flOpenFile(it); };
-      row.addEventListener('click', open);
-      row.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); open(); } });
-      list.appendChild(row);
-    });
-  }
-  function flDelete(it) {
-    if (!window.confirm('Delete “' + (it.title || it.name || 'this page') + '”?')) return;
-    flDropItem(it);
-    if (it.kind === 'page') flState.items.filter(function (z) { return z.kind === 'img' && z.page === it.id; }).forEach(flDropItem);
-    flSave(); flRender();
-  }
-  function flDropItem(it) {
-    flState.items = flState.items.filter(function (z) { return z.id !== it.id; });
-    var t = { id: it.id, updated: Date.now() + 1 };
-    if (it.kind === 'file' || it.kind === 'img') { t.file = !!it.remote; cfDel('f:' + it.id); delete flHave[it.id]; }
-    flState.deleted.push(t);
-  }
-
-  // pages
-  var flSaveTimer = null;
-  function flNewPage() {
-    var now = Date.now();
-    var it = { id: 'f' + newId(), kind: 'page', title: '', body: '', created: now, updated: now };
-    flState.items.push(it); flSaveLocal();
-    flEditPage(it.id);
-    setTimeout(function () { $('flTitle').focus(); }, 50);
-  }
-  // The page body is a small, clean subset of HTML. Pictures are separate synced items, referenced by data-fid.
-  var FL_OK = { DIV: 1, P: 1, BR: 1, B: 1, STRONG: 1, I: 1, EM: 1, U: 1, UL: 1, OL: 1, LI: 1, H1: 1, H2: 1, H3: 1 };
-  function flEsc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
-  function flClean(node) {
-    var out = '';
-    Array.prototype.forEach.call(node.childNodes, function (c) {
-      if (c.nodeType === 3) { out += flEsc(c.nodeValue); return; }
-      if (c.nodeType !== 1) return;
-      var tag = c.tagName;
-      if (tag === 'SCRIPT' || tag === 'STYLE') return;
-      if (tag === 'IMG') { var f = c.getAttribute('data-fid'); if (f && /^[\w-]+$/.test(f)) out += '<img data-fid="' + f + '">'; return; }
-      if (tag === 'BR') { out += '<br>'; return; }
-      var inner = flClean(c), t = tag.toLowerCase();
-      out += FL_OK[tag] ? '<' + t + '>' + inner + '</' + t + '>' : inner;
-    });
-    return out;
-  }
-  function flCleanHtml(html) { var d = new DOMParser().parseFromString('<body>' + html + '</body>', 'text/html'); return flClean(d.body); }
-  function flTextToHtml(t) { return String(t || '').split('\n').map(function (l) { return l ? '<div>' + flEsc(l) + '</div>' : '<div><br></div>'; }).join(''); }
-  var flImgURLs = {};
-  function flHydrate() {
-    Array.prototype.forEach.call($('flText').querySelectorAll('img[data-fid]'), function (im) {
-      var id = im.getAttribute('data-fid');
-      if (flImgURLs[id]) { im.src = flImgURLs[id]; return; }
-      var it = flFind(id); if (!it) return;
-      flGetBlob(it).then(function (blob) {
-        if (!blob) return;
-        flImgURLs[id] = URL.createObjectURL(blob);
-        Array.prototype.forEach.call($('flText').querySelectorAll('img[data-fid="' + id + '"]'), function (x) { x.src = flImgURLs[id]; });
-      }).catch(function () {});
-    });
-  }
-  function flEditPage(id) {
-    var it = flFind(id); if (!it) return;
-    flUI.edit = id;
-    $('flTitle').value = it.title || '';
-    $('flText').innerHTML = it.html !== undefined ? flCleanHtml(it.html) : flTextToHtml(it.body);
-    flHydrate();
-    $('fl').classList.add('editing');
-    setTimeout(function () { if (it.title || it.body || it.html) $('flText').focus(); }, 50);
-  }
-  function flSerialize() { return flCleanHtml($('flText').innerHTML); }
-  function flCommitPage() {
-    clearTimeout(flSaveTimer);
-    var it = flFind(flUI.edit); if (!it) return;
-    var t = $('flTitle').value, h = flSerialize(), b = $('flText').innerText.replace(/ /g, ' ').replace(/\n{3,}/g, '\n\n').trim();
-    if (t !== it.title || h !== (it.html || '') || b !== (it.body || '')) { it.title = t; it.html = h; it.body = b; it.updated = Date.now(); flSave(); }
-  }
-  function flBackToList() {
-    flCommitPage();
-    var it = flFind(flUI.edit);
-    if (it) {
-      // drop pictures that are no longer in the page
-      var used = {}; (it.html || '').replace(/data-fid="([\w-]+)"/g, function (m, id) { used[id] = 1; return m; });
-      var gone = flState.items.filter(function (z) { return z.kind === 'img' && z.page === it.id && !used[z.id]; });
-      gone.forEach(flDropItem);
-      if (!it.title.trim() && !it.body.trim() && !/<img/.test(it.html || '')) flDropItem(it);
-      flSave();
-    }
-    flUI.edit = null; $('fl').classList.remove('editing'); flRender();
-  }
-
-  // pictures: paste, drop or pick. Big ones are shrunk first so syncing stays quick.
   function flPrepImage(file) {
     return new Promise(function (res) {
       var type = file.type || '';
@@ -3903,305 +2855,6 @@ html[data-layout=rail] .lg-long{display:none}
       }).catch(function () { res(file); });
     });
   }
-  function flInsertImage(file) {
-    var it = flFind(flUI.edit); if (!it) return Promise.resolve();
-    if (file.size > FL_MAX) { flNote('That picture is over 20 MB.', true); return Promise.resolve(); }
-    return flPrepImage(file).then(function (blob) {
-      var id = 'f' + newId(), now = Date.now(), ext = (blob.type || 'image/png').split('/')[1].replace('jpeg', 'jpg').replace('svg+xml', 'svg');
-      var name = (file.name && /\.\w+$/.test(file.name) && blob === file) ? file.name : 'picture.' + ext;
-      var typed = blob.type ? blob : new Blob([blob], { type: 'image/png' });
-      return cfPut('f:' + id, typed).then(function () {
-        flHave[id] = true;
-        flState.items.push({ id: id, kind: 'img', page: it.id, title: 'Picture', name: name, size: typed.size, type: typed.type, remote: false, created: now, updated: now });
-        flImgURLs[id] = URL.createObjectURL(typed);
-        var ed = $('flText'); ed.focus();
-        if (flRange) { var sel = getSelection(); sel.removeAllRanges(); sel.addRange(flRange); }
-        else { var r = document.createRange(); r.selectNodeContents(ed); r.collapse(false); var sl = getSelection(); sl.removeAllRanges(); sl.addRange(r); }
-        document.execCommand('insertHTML', false, '<img data-fid="' + id + '" src="' + flImgURLs[id] + '"><br>');
-        flRange = null;
-        clearTimeout(flSaveTimer); flSaveTimer = setTimeout(flCommitPage, 300);
-      });
-    }).catch(function () { flNote('Couldn’t add that picture.', true); });
-  }
-  var flRange = null;
-  function flInsertImages(list) {
-    var chain = Promise.resolve();
-    Array.prototype.slice.call(list).filter(function (f) { return /^image\//.test(f.type || ''); }).forEach(function (f) { chain = chain.then(function () { return flInsertImage(f); }); });
-    return chain;
-  }
-
-  // saving a copy out of the app (works for pages and files)
-  function flDownload(name, blob) {
-    if (hostBridge) {
-      flReadB64(blob).then(function (b64) { hostPost('save|' + name.replace(/\|/g, '-') + '|' + b64); });
-      return;
-    }
-    var url = URL.createObjectURL(blob), a = document.createElement('a');
-    a.href = url; a.download = name; document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
-  }
-
-  // files
-  function flAddFiles(files) {
-    var list = Array.prototype.slice.call(files || []), tooBig = 0, chain = Promise.resolve();
-    list.forEach(function (f) {
-      if (f.size > FL_MAX) { tooBig++; return; }
-      chain = chain.then(function () {
-        var id = 'f' + newId(), now = Date.now();
-        return cfPut('f:' + id, f).then(function () {
-          flHave[id] = true;
-          flState.items.push({ id: id, kind: 'file', title: f.name.replace(/\.[^.]+$/, ''), name: f.name, size: f.size, type: f.type || '', remote: false, created: now, updated: now });
-        });
-      }).catch(function () { flNote('Couldn’t store ' + f.name + ' on this device.', true); });
-    });
-    chain.then(function () {
-      flSave(); flRender();
-      if (tooBig) flNote(tooBig + (tooBig === 1 ? ' file was' : ' files were') + ' over 20 MB, so not added.', true);
-    });
-  }
-  function flGetBlob(it) {
-    return cfGet('f:' + it.id).then(function (blob) {
-      if (blob) return blob;
-      if (!it.remote || !syncOn()) return null;
-      return flRawGet(it.id).then(function (res) {
-        if (!res.ok) return null;
-        return res.blob().then(function (b) {
-          var typed = new Blob([b], { type: it.type || b.type });
-          return cfPut('f:' + it.id, typed).then(function () { flHave[it.id] = true; return typed; });
-        });
-      });
-    });
-  }
-  function flOpenFile(it) {
-    if (flBusy[it.id]) return;
-    flBusy[it.id] = true; flNote(flHave[it.id] ? '' : 'Downloading…');
-    flGetBlob(it).then(function (blob) {
-      flBusy[it.id] = false; flNote('');
-      if (!blob) { flNote('Couldn’t get that file. Check you’re online and synced.', true); return; }
-      flShowView(it, blob);
-    }).catch(function () { flBusy[it.id] = false; flNote('Couldn’t get that file. Check you’re online and synced.', true); });
-  }
-  // Previews for zip-based documents (Pages, Numbers, Keynote, Word): read the preview picture or text packed inside.
-  function flZipList(blob) {
-    var size = blob.size, tail = Math.min(size, 66000);
-    return blob.slice(size - tail, size).arrayBuffer().then(function (buf) {
-      var v = new DataView(buf), i;
-      for (i = buf.byteLength - 22; i >= 0; i--) if (v.getUint32(i, true) === 0x06054b50) break;
-      if (i < 0) throw new Error('nozip');
-      var count = v.getUint16(i + 10, true), cdSize = v.getUint32(i + 12, true), cdOff = v.getUint32(i + 16, true);
-      if (count === 0xFFFF || cdOff === 0xFFFFFFFF) throw new Error('zip64');
-      return blob.slice(cdOff, cdOff + cdSize).arrayBuffer().then(function (cb) {
-        var d = new DataView(cb), u8 = new Uint8Array(cb), p = 0, out = [], dec = new TextDecoder();
-        while (p + 46 <= cb.byteLength && d.getUint32(p, true) === 0x02014b50) {
-          var nl = d.getUint16(p + 28, true), el2 = d.getUint16(p + 30, true), cl = d.getUint16(p + 32, true);
-          out.push({ name: dec.decode(u8.subarray(p + 46, p + 46 + nl)), method: d.getUint16(p + 10, true), csize: d.getUint32(p + 20, true), off: d.getUint32(p + 42, true) });
-          p += 46 + nl + el2 + cl;
-        }
-        return out;
-      });
-    });
-  }
-  function flZipRead(blob, e) {
-    if (e.csize === 0xFFFFFFFF || e.off === 0xFFFFFFFF) return Promise.reject(new Error('zip64'));
-    return blob.slice(e.off, e.off + 30).arrayBuffer().then(function (hb) {
-      var h = new DataView(hb), start = e.off + 30 + h.getUint16(26, true) + h.getUint16(28, true);
-      var raw = blob.slice(start, start + e.csize);
-      if (e.method === 0) return raw;
-      if (e.method === 8 && typeof DecompressionStream === 'function') return new Response(raw.stream().pipeThrough(new DecompressionStream('deflate-raw'))).blob();
-      throw new Error('method');
-    });
-  }
-  function flZipPreview(blob, name) {
-    return flZipList(blob).then(function (entries) {
-      var ext = (/\.([a-z0-9]+)$/i.exec(name) || [])[1] || '';
-      ext = ext.toLowerCase();
-      var by = {}; entries.forEach(function (e) { by[e.name.toLowerCase()] = e; });
-      if (ext === 'docx' || ext === 'dotx') {
-        var de = by['word/document.xml']; if (!de) throw new Error('none');
-        return flZipRead(blob, de).then(function (b) { return b.text(); }).then(function (xml) {
-          var t = xml.replace(/<w:tab\/>/g, '\t').replace(/<\/w:p>/g, '\n').replace(/<w:br\/>/g, '\n').replace(/<[^>]+>/g, '')
-            .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
-          return { text: t.trim().slice(0, 60000) };
-        });
-      }
-      var order = ['quicklook/preview.pdf', 'preview.pdf', 'quicklook/preview.png', 'quicklook/preview.jpg', 'preview.jpg', 'preview.png', 'quicklook/thumbnail.jpg', 'quicklook/thumbnail.png', 'docprops/thumbnail.jpeg', 'preview-web.jpg', 'preview-micro.jpg'];
-      var pick = null;
-      order.forEach(function (n) { if (!pick && by[n]) pick = by[n]; });
-      if (!pick) entries.forEach(function (e) { if (!pick && /(^|\/)(preview|thumbnail)[^\/]*\.(jpe?g|png|pdf)$/i.test(e.name)) pick = e; });
-      if (!pick) throw new Error('none');
-      var pe = (/\.([a-z]+)$/i.exec(pick.name) || [])[1].toLowerCase();
-      var type = pe === 'pdf' ? 'application/pdf' : pe === 'png' ? 'image/png' : 'image/jpeg';
-      return flZipRead(blob, pick).then(function (b) { return { blob: new Blob([b], { type: type }), type: type, first: true }; });
-    });
-  }
-
-  function flShowView(it, blob) {
-    flCloseView(true);
-    flViewItem = it;
-    var body = $('flViewBody'); body.textContent = '';
-    $('flViewName').value = it.title || it.name;
-    var t = blob.type || it.type || '', name = (it.name || '').toLowerCase(), node;
-    if (t.indexOf('image/') === 0) { node = document.createElement('img'); node.alt = it.title; }
-    else if (t.indexOf('video/') === 0) { node = document.createElement('video'); node.controls = true; }
-    else if (t === 'application/pdf' || /\.pdf$/.test(name)) { node = document.createElement('iframe'); node.title = it.title; if (t !== 'application/pdf') blob = new Blob([blob], { type: 'application/pdf' }); }
-    if (node) { flViewURL = URL.createObjectURL(blob); node.src = flViewURL; body.appendChild(node); }
-    else if (/^text\//.test(t) || /\.(txt|md|csv|json|log)$/.test(name)) {
-      var pre = document.createElement('pre'); body.appendChild(pre);
-      blob.slice(0, 300000).text().then(function (s) { pre.textContent = s; });
-    } else {
-      var mac = hostBridge && window.__tomatoMac;
-      var nope = function () {
-        if (flViewItem !== it) return;
-        body.textContent = '';
-        var m = el('div', 'fl-msg', 'No preview for this kind of file.\n' + (mac ? 'Use “Open” to open it in another program.' : 'Use “Save a copy” to open it in another program.'));
-        m.style.whiteSpace = 'pre-line'; body.appendChild(m);
-      };
-      if (/\.(pages|numbers|key|docx|dotx|pptx|xlsx|odt|ods|odp)$/.test(name)) {
-        var ld = el('div', 'fl-msg', 'Loading preview…'); body.appendChild(ld);
-        flZipPreview(blob, name).then(function (r) {
-          if (flViewItem !== it) return;
-          body.textContent = '';
-          var wrap = document.createElement('div'); wrap.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;height:100%;min-height:0';
-          if (r.text !== undefined) {
-            var pre = document.createElement('pre'); pre.textContent = r.text || '(No text found in this document.)'; pre.style.flex = '1'; wrap.appendChild(pre);
-          } else {
-            flViewURL = URL.createObjectURL(r.blob);
-            var pn = document.createElement(r.type === 'application/pdf' ? 'iframe' : 'img'); pn.src = flViewURL; pn.style.cssText = 'flex:1;min-height:0;max-width:100%;object-fit:contain;width:' + (r.type === 'application/pdf' ? '100%' : 'auto');
-            wrap.appendChild(pn);
-          }
-          var cap = el('div', 'fl-msg', r.text !== undefined ? 'Text only. ' + (mac ? 'Use “Open” for the full document.' : 'Save a copy for the full document.') : 'Preview of the first page. ' + (mac ? 'Use “Open” for the full document.' : 'Save a copy for the full document.'));
-          cap.style.fontSize = '12px'; wrap.appendChild(cap); body.appendChild(wrap);
-        }).catch(nope);
-      } else nope();
-    }
-    $('flViewSave').onclick = function () { flDownload(it.name || it.title, blob); };
-    var ob = $('flViewOpen'); ob.hidden = !(hostBridge && window.__tomatoMac);
-    ob.onclick = function () { flReadB64(blob).then(function (b64) { hostPost('openfile|' + (it.name || it.title).replace(/\|/g, '-') + '|' + b64); }); };
-    $('flView').classList.add('on');
-  }
-  function flCloseView(quiet) {
-    if (flViewItem && !quiet) flCommitName();
-    $('flView').classList.remove('on'); $('flViewBody').textContent = '';
-    if (flViewURL) { URL.revokeObjectURL(flViewURL); flViewURL = null; }
-    flViewItem = null;
-    if (!quiet) flRender();
-  }
-  function flReplace(it, f) {
-    if (!f) return;
-    if (f.size > FL_MAX) { flNote('That file is over 20 MB.', true); return; }
-    var id = 'f' + newId(), now = Date.now();
-    cfPut('f:' + id, f).then(function () {
-      flHave[id] = true;
-      flState.items.push({ id: id, kind: 'file', title: it.title, name: f.name, size: f.size, type: f.type || '', remote: false, created: it.created || now, updated: now });
-      flState.items = flState.items.filter(function (z) { return z.id !== it.id; });
-      var t = { id: it.id, updated: now + 1 };
-      if (it.kind === 'file') { t.file = !!it.remote; cfDel('f:' + it.id); delete flHave[it.id]; }
-      flState.deleted.push(t);
-      flCloseView(true); flSave(); flRender(); flNote('Replaced.');
-    }).catch(function () { flNote('Couldn’t store that file on this device.', true); });
-  }
-  function flCommitName() {
-    var it = flViewItem; if (!it) return;
-    var v = $('flViewName').value.trim();
-    if (v && v !== it.title) { it.title = v; it.updated = Date.now(); flSave(); }
-  }
-
-  function openFl() {
-    remClose();
-    if (settingsOpen) closeSettings();
-    closeDrawer(); closeCal();
-    document.body.classList.add('fl-open');
-    $('flHandle').setAttribute('aria-expanded', 'true');
-    $('fl').setAttribute('aria-hidden', 'false');
-    flRender();
-    setTimeout(function () { $('flClose').focus(); }, 320);
-  }
-  function closeFl() {
-    if (!document.body.classList.contains('fl-open')) return;
-    if (flUI.edit) flBackToList();
-    flCloseView();
-    document.body.classList.remove('fl-open');
-    $('flHandle').setAttribute('aria-expanded', 'false');
-    $('fl').setAttribute('aria-hidden', 'true');
-    if (document.activeElement && $('fl').contains(document.activeElement)) document.activeElement.blur();
-  }
-  function initFiles() {
-    flLoad();
-    $('flHandle').addEventListener('click', openFl);
-    $('flClose').addEventListener('click', closeFl);
-    $('flBackdrop').addEventListener('click', closeFl);
-    $('flNew').addEventListener('click', flNewPage);
-    $('flAdd').addEventListener('click', function () { $('flFile').click(); });
-    $('flFile').addEventListener('change', function () { var f = this.files; flAddFiles(f); this.value = ''; });
-    $('flSearch').addEventListener('input', function () { flUI.q = this.value; flRender(); });
-    $('flBack').addEventListener('click', flBackToList);
-    ['flTitle', 'flText'].forEach(function (id) { $(id).addEventListener('input', function () { clearTimeout(flSaveTimer); flSaveTimer = setTimeout(flCommitPage, 500); }); });
-    try { document.execCommand('defaultParagraphSeparator', false, 'div'); } catch (e) {}
-    var ed = $('flText');
-    ed.addEventListener('paste', function (e) {
-      var cd = e.clipboardData; if (!cd) return;
-      var imgs = [];
-      Array.prototype.forEach.call(cd.items || [], function (i) { if (i.kind === 'file' && /^image\//.test(i.type)) { var f = i.getAsFile(); if (f) imgs.push(f); } });
-      if (imgs.length) { e.preventDefault(); flInsertImages(imgs); return; }
-      var txt = cd.getData('text/plain');
-      e.preventDefault();
-      if (txt) document.execCommand('insertText', false, txt);
-    });
-    ed.addEventListener('dragover', function (e) { if (e.dataTransfer && Array.prototype.indexOf.call(e.dataTransfer.types || [], 'Files') >= 0) e.preventDefault(); });
-    ed.addEventListener('drop', function (e) {
-      var fs = e.dataTransfer && e.dataTransfer.files; if (!fs || !fs.length) return;
-      e.preventDefault();
-      try {
-        var r = document.caretRangeFromPoint ? document.caretRangeFromPoint(e.clientX, e.clientY) : null;
-        if (r && ed.contains(r.startContainer)) flRange = r;
-      } catch (x) {}
-      flInsertImages(fs);
-    });
-    document.addEventListener('selectionchange', function () {
-      var sel = getSelection();
-      if (sel && sel.rangeCount && ed.contains(sel.anchorNode)) flRange = sel.getRangeAt(0).cloneRange();
-    });
-    ed.addEventListener('click', function (e) {
-      Array.prototype.forEach.call(ed.querySelectorAll('img.sel'), function (x) { x.classList.remove('sel'); });
-      if (e.target && e.target.tagName === 'IMG') {
-        e.target.classList.add('sel');
-        var r = document.createRange(); r.selectNode(e.target); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
-      }
-    });
-    $('flImgBtn').addEventListener('mousedown', function (e) { e.preventDefault(); });
-    $('flImgBtn').addEventListener('click', function () { $('flImgFile').click(); });
-    $('flImgFile').addEventListener('change', function () { var f = this.files; flInsertImages(f).then(function () {}); this.value = ''; });
-    $('flSaveAs').addEventListener('click', function () {
-      flCommitPage();
-      var it = flFind(flUI.edit); if (!it) return;
-      var nm = (it.title.trim() || 'Untitled page').replace(/[\\/:*?"<>|]/g, '-');
-      var ids = []; (it.html || '').replace(/data-fid="([\w-]+)"/g, function (m, id) { ids.push(id); return m; });
-      if (!ids.length) { flDownload(nm + '.txt', new Blob(['﻿' + (it.title ? it.title + '\n\n' : '') + it.body], { type: 'text/plain;charset=utf-8' })); return; }
-      var urls = {};
-      Promise.all(ids.map(function (id) { var im = flFind(id); return im ? flGetBlob(im).then(function (b) { return b ? flReadB64(b).then(function (b64) { urls[id] = 'data:' + (b.type || 'image/png') + ';base64,' + b64; }) : null; }) : null; })).then(function () {
-        var body = (it.html || '').replace(/<img data-fid="([\w-]+)">/g, function (m, id) { return urls[id] ? '<img src="' + urls[id] + '" style="max-width:100%">' : ''; });
-        var doc = '<!doctype html><meta charset="utf-8"><title>' + flEsc(it.title || 'Page') + '</title><body style="font:16px/1.6 -apple-system,Segoe UI,sans-serif;max-width:760px;margin:40px auto;padding:0 16px"><h1>' + flEsc(it.title || '') + '</h1>' + body;
-        flDownload(nm + '.html', new Blob([doc], { type: 'text/html;charset=utf-8' }));
-      });
-    });
-    $('flViewClose').addEventListener('click', function () { flCloseView(); });
-    $('flViewReplace').addEventListener('click', function () { $('flReplaceFile').click(); });
-    $('flReplaceFile').addEventListener('change', function () { var f = this.files && this.files[0], it = flViewItem; this.value = ''; if (f && it) flReplace(it, f); });
-    $('flViewName').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); flCommitName(); this.blur(); } });
-    var panel = $('fl');
-    panel.addEventListener('dragover', function (e) { if (flUI.edit) return; e.preventDefault(); panel.classList.add('drag'); });
-    panel.addEventListener('dragleave', function (e) { if (e.target === panel || !panel.contains(e.relatedTarget)) panel.classList.remove('drag'); });
-    panel.addEventListener('drop', function (e) { e.preventDefault(); panel.classList.remove('drag'); if (!flUI.edit && e.dataTransfer && e.dataTransfer.files.length) flAddFiles(e.dataTransfer.files); });
-    document.addEventListener('keydown', function (e) {
-      if (e.key !== 'Escape') return;
-      if ($('flView').classList.contains('on')) { flCloseView(); return; }
-      if (flUI.edit) { flBackToList(); return; }
-      if (document.body.classList.contains('fl-open')) closeFl();
-    });
-    cfKeys().then(function (keys) { keys.forEach(function (k) { if (String(k).indexOf('f:') === 0) flHave[String(k).slice(2)] = true; }); flRender(); }).catch(function () {});
-    flRender();
-  }
-
   // --- Updates, checked from inside the page (works even if the app's own update check didn't run) ---
   var abNewHtml = null;
   function abSay(msg) { var n = $('abStatus'); if (n) n.textContent = msg || ''; }
@@ -4766,7 +3419,9 @@ html[data-layout=rail] .lg-long{display:none}
     els.time.textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
     var total = modeTotal();
     var pct = total > 0 ? (state.secondsLeft / total) * 100 : 0;
-    els.ring.style.strokeDashoffset = String(100 - pct);
+    // The ring's real length (2 x pi x 46). Safari's engine ignores pathLength, so a 100-unit dash drew only a third of the ring.
+    els.ring.style.strokeDasharray = '289.03';
+    els.ring.style.strokeDashoffset = String(289.03 * (1 - pct / 100));
     if (!dialEl) dialEl = document.querySelector('.dial');
     if (dialEl) dialEl.style.setProperty('--pct', pct + '%');
     document.title = state.running ? els.time.textContent + ' · ' + (state.mode === 'focus' ? 'Focus' : 'Break') : 'Ketchup';
@@ -5031,7 +3686,6 @@ html[data-layout=rail] .lg-long{display:none}
   }
 
   function openDrawer(quiet) {
-    closeCal(); closeFl(); remClose();
     if (window.__learnRefresh) window.__learnRefresh();
     drawerTab = 'today'; renderList();
     els.drawerDate.textContent = new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' });
@@ -5044,9 +3698,9 @@ html[data-layout=rail] .lg-long{display:none}
   // True while something else has your attention, so the list must not barge in by itself.
   function busyElsewhere() {
     var b = document.body.classList, a = document.activeElement;
-    var board = document.getElementById('board'), pop = document.getElementById('remPop');
+    var board = document.getElementById('board');
     if (settingsOpen || taskDragging || b.contains('cal-open') || b.contains('fl-open')) return true;
-    if ((board && !board.hidden) || (pop && !pop.hidden)) return true;
+    if (board && !board.hidden) return true;
     return !!(a && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)));
   }
 
@@ -5105,16 +3759,12 @@ html[data-layout=rail] .lg-long{display:none}
     t.completedAt = done ? Date.now() : null;
     t.updated = Date.now();
     if (done && t.remId === LEARN_ID) { learnFinished(); deleteTask(id, true); return; }
-    if (done && t.remId) {
-      var rp = calFind(t.remId);
-      if (rp) { rp.doneDay = dayKey(); rp.updated = Date.now(); calSave(); }
-    }
     if (done && tasksState.focusId === id) tasksState.focusId = null;
     saveTasks();
     renderTasks();
   }
 
-  // Undo for deletions (tasks and reminders): the toast stays up a few seconds, Ctrl/Cmd+Z works too.
+  // Undo for deletions (tasks, deadlines and board items): the toast stays up a few seconds, Ctrl/Cmd+Z works too.
   var undoStack = [], undoTimer = null;
   function showUndo(msg) {
     var t = document.getElementById('undoToast'); if (!t) return;
@@ -5135,11 +3785,6 @@ html[data-layout=rail] .lg-long{display:none}
       saveTasks(); renderTasks();
     } else if (u.kind === 'board') {
       bdState.deleted = bdState.deleted.filter(function (d) { return d.id !== u.item.id; }); bdState.items.splice(Math.min(u.index, bdState.items.length), 0, u.item); bdSave(u.item); bdRender();
-    } else {
-      u.item.updated = Date.now();
-      calState.deleted = calState.deleted.filter(function (d) { return d.id !== u.item.id; });
-      calState.posts.push(u.item);
-      calSave(); renderReminders();
     }
     if (undoStack.length) showUndo('Restored. Undo again for the one before?'); else if (t) t.classList.remove('show');
   }
@@ -5236,17 +3881,7 @@ html[data-layout=rail] .lg-long{display:none}
     if (!state.running && state.mode !== 'focus') setMode('focus');
   }
 
-  // A reminder you start working on becomes a task in Today (tagged with the reminder). Leaving it unfinished drops the task again; the reminder stays.
-  function focusReminder(p) {
-    var t = null;
-    tasksState.tasks.forEach(function (x) { if (x.remId === p.id && !x.done) t = x; });
-    if (!t) {
-      t = { id: newId(), title: p.title, done: false, day: dayKey(), sessions: 0, updated: Date.now(), later: false, remId: p.id };
-      tasksState.tasks.push(t);
-    }
-    focusOn(t.id);
-  }
-  // Learning works the same way as a reminder you start: a task in Today while you are on it. It is taken away
+  // Learning: a task in Today while you are on it. It is taken away
   // again when the session finishes (that is what marks the day's learning done) or when you leave it unfinished.
   var LEARN_ID = 'learn';
   function focusLearning() {
@@ -5447,7 +4082,7 @@ html[data-layout=rail] .lg-long{display:none}
     if (syncBusy) { syncAgain = true; return Promise.resolve(); }
     syncBusy = true;
     setSyncStatus('Syncing…');
-    return lookSyncOnce(1).then(function () { return syncOnce(1); }).then(function () { return calSyncOnce(1); }).then(function () { return flSyncOnce(1); }).then(function () { return bdSyncOnce(1); }).then(function () { return dlSyncOnce(); }).then(function () {
+    return lookSyncOnce(1).then(function () { return syncOnce(1); }).then(function () { return bdSyncOnce(1); }).then(function () { return dlSyncOnce(); }).then(function () {
       sync.lastOk = Date.now(); saveSync(); syncIdleStatus();
     }).catch(function (e) {
       var c = e && e.code;
@@ -6499,7 +5134,6 @@ html[data-layout=rail] .lg-long{display:none}
   function renderTasks() {
     renderList();
     renderNow();
-    renderReminders();
     var n = openCount();
     els.handleCount.hidden = n === 0;
     els.handleCount.textContent = String(n);
@@ -6587,7 +5221,7 @@ html[data-layout=rail] .lg-long{display:none}
 
   function updateSlPill() {
     var e = document.getElementById('slPill');
-    if (e) e.textContent = 'Focus ' + state.durations.focus + ' · Break ' + state.durations.short + ' · Long ' + state.durations.long;
+    if (e) e.textContent = 'Focus ' + state.durations.focus + ' · Break ' + state.durations.short;
   }
   function persistSettings() {
     updateSlPill();
@@ -6596,7 +5230,7 @@ html[data-layout=rail] .lg-long{display:none}
     } catch (e) {}
   }
 
-  [['focusLen', 'focus'], ['shortLen', 'short'], ['longLen', 'long'], ['roundsLen', 'rounds']].forEach(function (pair) {
+  [['focusLen', 'focus'], ['shortLen', 'short'], ['roundsLen', 'rounds']].forEach(function (pair) {
     els[pair[0]].addEventListener('change', function () {
       var v = parseInt(els[pair[0]].value, 10);
       var min = parseInt(els[pair[0]].min, 10);
@@ -6620,9 +5254,6 @@ html[data-layout=rail] .lg-long{display:none}
   loadTasks();
   renderTasks();
   render();
-  initCal();
-  initReminders();
-  initFiles();
   (function(){var l=document.getElementById('launch');if(l)l.addEventListener('click',function(e){var b=e.target.closest('button[data-app]');if(!b)return;if(hostBridge)hostPost('link|'+b.dataset.app);else openLink(b.dataset.web);});})();
   initMotivation();
   initAutoFloat();
