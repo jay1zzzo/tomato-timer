@@ -101,6 +101,9 @@ final class MiniPanel: NSPanel {
     static let W: CGFloat = 214
     static let H: CGFloat = 44
     static let narrowW: CGFloat = 132
+    let root = NSView(frame: NSRect(x: 0, y: 0, width: 236, height: 58))
+    // A soft dark haze behind the bare timer (no shape, no edge), so it reads on light windows too.
+    let haze = CALayer()
     let blur = NSVisualEffectView(frame: NSRect(x: 0, y: 0, width: 236, height: 58))
     let tint = NSView(frame: NSRect(x: 0, y: 0, width: 236, height: 58))
     let timeLabel = NSTextField(labelWithString: "25:00")
@@ -119,6 +122,14 @@ final class MiniPanel: NSPanel {
     var light = false
     var accentC = NSColor(calibratedRed: 1, green: 0.42, blue: 0.29, alpha: 1)
     var lastAccent = ""
+    // Bare style (the default): no card at all, just the ring, the button and the time, with a soft shadow so they
+    // read on any background. Card style is the frosted glass card.
+    var bare = true
+    func setBare(_ on: Bool) {
+        guard on != bare else { return }
+        bare = on
+        applyColours(animated: false)
+    }
 
     init() {
         super.init(contentRect: NSRect(x: 0, y: 0, width: MiniPanel.W, height: MiniPanel.H),
@@ -140,7 +151,15 @@ final class MiniPanel: NSPanel {
         blur.wantsLayer = true
         blur.layer?.cornerRadius = 6
         blur.layer?.masksToBounds = true
-        contentView = blur
+        contentView = root
+        root.wantsLayer = true
+        haze.shadowColor = NSColor.black.cgColor
+        haze.shadowOffset = .zero
+        haze.shadowRadius = 12
+        haze.shadowOpacity = 0.55
+        root.layer?.addSublayer(haze)
+        blur.autoresizingMask = [.width, .height]
+        root.addSubview(blur)
         tint.wantsLayer = true
         tint.layer?.cornerRadius = 6
         tint.layer?.borderWidth = 1
@@ -160,7 +179,7 @@ final class MiniPanel: NSPanel {
         ringFill.strokeEnd = 1
         // Start at the top and run clockwise (the layer's own y axis points up, so mirror it).
         ringFill.setAffineTransform(CGAffineTransform(a: 0, b: 1, c: 1, d: 0, tx: 0, ty: 0))
-        blur.addSubview(ringHost)
+        root.addSubview(ringHost)
         button.isBordered = false
         button.wantsLayer = true
         button.layer?.cornerRadius = 11
@@ -169,17 +188,17 @@ final class MiniPanel: NSPanel {
         button.toolTip = "Start or pause"
         button.target = self
         button.action = #selector(tapped)
-        blur.addSubview(button)
+        root.addSubview(button)
         setPlayIcon(running: false)
         timeLabel.font = NSFont.monospacedDigitSystemFont(ofSize: 20, weight: .heavy)
         timeLabel.textColor = NSColor(calibratedWhite: 0.98, alpha: 1)
-        blur.addSubview(timeLabel)
+        root.addSubview(timeLabel)
         tagLabel.font = NSFont.systemFont(ofSize: 10.5, weight: .semibold)
         tagLabel.textColor = NSColor(calibratedWhite: 1, alpha: 0.72)
         tagLabel.lineBreakMode = .byTruncatingTail
         tagLabel.maximumNumberOfLines = 1
         tagLabel.isHidden = true
-        blur.addSubview(tagLabel)
+        root.addSubview(tagLabel)
         closeButton.isBordered = false
         if #available(macOS 11.0, *), let img = NSImage(systemSymbolName: "xmark", accessibilityDescription: "Close") {
             closeButton.image = img.withSymbolConfiguration(NSImage.SymbolConfiguration(pointSize: 9, weight: .bold))
@@ -189,9 +208,9 @@ final class MiniPanel: NSPanel {
         closeButton.toolTip = "Close the floating timer"
         closeButton.target = self
         closeButton.action = #selector(closeTapped)
-        blur.addSubview(closeButton)
+        root.addSubview(closeButton)
         closeButton.alphaValue = 0
-        blur.addTrackingArea(NSTrackingArea(rect: .zero, options: [.mouseEnteredAndExited, .activeAlways, .inVisibleRect], owner: self, userInfo: nil))
+        root.addTrackingArea(NSTrackingArea(rect: .zero, options: [.mouseEnteredAndExited, .activeAlways, .inVisibleRect], owner: self, userInfo: nil))
         applyColours(animated: false)
         layout(width: MiniPanel.narrowW, showTask: false)
         if let screen = NSScreen.main {
@@ -223,29 +242,49 @@ final class MiniPanel: NSPanel {
     }
     private func applyColours(animated: Bool) {
         // Focus mode is always the dark red card; otherwise the card follows the look, light or dark.
-        let lightCard = light && !engaged
+        let lightCard = light && !engaged && !bare
         blur.appearance = NSAppearance(named: lightCard ? .aqua : .darkAqua)
         blur.material = lightCard ? .popover : .hudWindow
-        let bg = engaged ? NSColor(calibratedRed: 0.06, green: 0.005, blue: 0.015, alpha: 0.88)
+        // Focus mode matches the dial: carbon black, a thin neon-red ring over a soft red glow, white digits that glow red.
+        let bg = engaged ? NSColor(calibratedRed: 0.035, green: 0.008, blue: 0.014, alpha: 0.93)
                          : toneTint.withAlphaComponent(lightCard ? 0.55 : 0.62)
-        let edge = engaged ? red.withAlphaComponent(0.7) : (lightCard ? NSColor(calibratedWhite: 0, alpha: 0.14) : NSColor(calibratedWhite: 1, alpha: 0.32))
-        let track = engaged ? red.withAlphaComponent(0.22) : (lightCard ? accentC.withAlphaComponent(0.2) : NSColor(calibratedWhite: 1, alpha: 0.24))
+        let edge = engaged ? red.withAlphaComponent(0.55) : (lightCard ? NSColor(calibratedWhite: 0, alpha: 0.14) : NSColor(calibratedWhite: 1, alpha: 0.32))
+        let track = engaged ? red.withAlphaComponent(0.16) : (lightCard ? accentC.withAlphaComponent(0.2) : NSColor(calibratedWhite: 1, alpha: 0.24))
         let fill = engaged ? red : (lightCard ? accentC : NSColor.white)
         let btnBg = engaged ? NSColor.clear : (lightCard ? accentC : NSColor.white)
         timeLabel.textColor = lightCard ? NSColor(calibratedWhite: 0.1, alpha: 1) : NSColor(calibratedWhite: 0.98, alpha: 1)
         tagLabel.textColor = lightCard ? NSColor(calibratedWhite: 0.1, alpha: 0.62) : NSColor(calibratedWhite: 1, alpha: 0.72)
         closeButton.contentTintColor = lightCard ? NSColor(calibratedWhite: 0, alpha: 0.55) : NSColor(calibratedWhite: 1, alpha: 0.7)
+        blur.isHidden = bare
+        haze.isHidden = true   // no haze: the bare timer has no background at all
+        hasShadow = !bare
         set(tint.layer, "backgroundColor", bg.cgColor, animated)
         set(tint.layer, "borderColor", edge.cgColor, animated)
         set(ringTrack, "strokeColor", track.cgColor, animated)
         set(ringFill, "strokeColor", fill.cgColor, animated)
         set(button.layer, "backgroundColor", btnBg.cgColor, animated)
-        button.layer?.borderWidth = engaged ? 1 : 0
+        button.layer?.borderWidth = 0
+        ringFill.lineWidth = engaged ? 1.3 : 2
+        ringTrack.lineWidth = engaged ? 4.5 : 2
+        let halo = NSShadow()
+        halo.shadowColor = NSColor(calibratedWhite: 0, alpha: 0.9)
+        halo.shadowBlurRadius = 3
+        halo.shadowOffset = NSSize(width: 0, height: -1)
+        if engaged {
+            let glow = NSShadow()
+            glow.shadowColor = NSColor(calibratedRed: 1, green: 0.12, blue: 0.24, alpha: bare ? 0.8 : 0.55)
+            glow.shadowBlurRadius = bare ? 9 : 7
+            glow.shadowOffset = .zero
+            timeLabel.shadow = glow
+        } else { timeLabel.shadow = bare ? halo : nil }
+        tagLabel.shadow = bare ? halo : nil
+        ringHost.shadow = bare ? halo : nil
+        closeButton.shadow = bare ? halo : nil
         button.layer?.borderColor = red.withAlphaComponent(0.55).cgColor
         var onAccent = NSColor.white
         if let rgb = accentC.usingColorSpace(.deviceRGB),
            0.2126 * rgb.redComponent + 0.7152 * rgb.greenComponent + 0.0722 * rgb.blueComponent > 0.6 { onAccent = NSColor(calibratedWhite: 0.08, alpha: 1) }
-        button.contentTintColor = engaged ? NSColor(calibratedRed: 1, green: 0.42, blue: 0.49, alpha: 1) : (lightCard ? onAccent : toneInk)
+        button.contentTintColor = engaged ? NSColor(calibratedRed: 1, green: 0.17, blue: 0.27, alpha: 1) : (lightCard ? onAccent : toneInk)
     }
     private func set(_ layer: CALayer?, _ key: String, _ to: CGColor, _ animated: Bool) {
         guard let layer = layer else { return }
@@ -272,6 +311,11 @@ final class MiniPanel: NSPanel {
     }
     private func layout(width W: CGFloat, showTask: Bool) {
         let H = MiniPanel.H
+        let hz = CGRect(x: 10, y: 10, width: W - 20, height: H - 20)
+        CATransaction.begin(); CATransaction.setDisableActions(true)
+        haze.frame = hz.offsetBy(dx: 0, dy: 0)
+        haze.shadowPath = CGPath(roundedRect: CGRect(origin: .zero, size: hz.size), cornerWidth: 10, cornerHeight: 10, transform: nil)
+        CATransaction.commit()
         ringHost.frame = NSRect(x: 8, y: (H - 30) / 2, width: 30, height: 30)
         button.frame = NSRect(x: 12, y: (H - 22) / 2, width: 22, height: 22)
         closeButton.frame = NSRect(x: W - 19, y: (H - 13) / 2, width: 13, height: 13)
@@ -309,7 +353,7 @@ final class MiniPanel: NSPanel {
     }
     func update(time: String, running: Bool, accent: String, tag: String, progress pct: Int = 0) {
         timeLabel.stringValue = time
-        blur.toolTip = tag
+        root.toolTip = tag
         let modeNames = ["focus", "short break", "long break", "break"]
         let showTask = !tag.isEmpty && !modeNames.contains(tag.lowercased())
         tagLabel.stringValue = showTask ? tag : ""
@@ -586,6 +630,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
             mini?.update(time: p[1], running: p[2] == "1", accent: p[3], tag: p[4], progress: p.count > 5 ? (Int(p[5]) ?? 0) : 0)
         } else if kind == "pipmode", p.count >= 2 {
             mini?.setEngaged(p[1] == "1")
+        } else if kind == "pipstyle", p.count >= 2 {
+            mini?.setBare(p[1] != "card")
         } else if kind == "piptone", p.count >= 3 {
             mini?.setTone(tint: p[1], ink: p[2])
         } else if kind == "notify", p.count >= 3 {
@@ -756,7 +802,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
     var lastAsked = ""        // the update the restart question was last shown for (main thread only)
     var builtNative = 0       // native version already rebuilt while this copy is running (update queue only)
     // Bump native-version.txt on GitHub together with TomatoTimer.swift when the Mac app itself changes.
-    let nativeVersion = 20
+    let nativeVersion = 21
 
     // Updates must be signed with the release key kept on Jason's Mac (tools/sign.swift). The app only uses a
     // downloaded page, icon or app code if <file>.sig verifies against this public key for that exact name and

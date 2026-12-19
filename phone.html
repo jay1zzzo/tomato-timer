@@ -982,11 +982,11 @@ applyLook();
       var it = { id: 'b' + newId(), type: 'i', fid: fid, x: 0.25, y: bdNextY(), rot: 0, size: 240 }; bd.items.push(it); bdChanged(it); }); });
   });
 
-  var PHONE_VERSION = 114;        // build number: only for update checks, never shown
+  var PHONE_VERSION = 115;        // build number: only for update checks, never shown
   var VERSION_NAME = '1.2';       // what you see; tools/release.py sets both
   $('ver').textContent = 'Ketchup ' + VERSION_NAME;
   // Once per new version: say what changed. tools/release.py writes WHATS_NEW.
-  var WHATS_NEW = 'A more compact float timer: smaller and tighter (132 wide without a task, 44 high), sharper 6 px corners, a smaller ring and button, and the close button tucked in on the right on hover.';
+  var WHATS_NEW = 'The float timer has no background now: just the ring, the button and the time, with a thin shadow so they read on any window (the frosted card is still in Settings › Floating timer). In focus mode it matches the dial: a thin neon-red ring, white digits glowing red and a red pause icon.';
   (function () {
     var k = 'ketchup-phone-seen-version', seen = 0;
     try { seen = +localStorage.getItem(k) || 0; localStorage.setItem(k, String(PHONE_VERSION)); } catch (e) { return; }

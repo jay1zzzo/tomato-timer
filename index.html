@@ -1946,6 +1946,8 @@ body.timer-running .lod{opacity:0;pointer-events:none}
         <div class="sx-row"><label class="sx-txt" for="sxShort"><span>Break</span><small>Make one break longer or shorter with &minus;/+ while it runs</small></label><span class="sx-num"><input type="number" id="sxShort" data-mirror="shortLen" min="1" max="30"> min</span></div>
       </div>
       <div class="sx-card">
+        <div class="sx-row"><div class="sx-txt"><span>Floating timer</span><small>Bare: just the ring and the time. Card: on a frosted glass card.</small></div></div>
+        <div class="sp-opts" id="optFloatStyle"></div>
         <div class="sx-row"><div class="sx-txt"><span>Task name on the floating timer</span></div><span class="sx-ctl" id="optPipTask"></span></div>
         <div class="sx-row sx-stack"><div class="sx-txt"><span>Session lengths on the main screen</span></div><div class="sp-opts" id="optLenStyle"></div></div>
       </div>
@@ -2220,11 +2222,11 @@ html[data-layout=rail] .lg-long{display:none}
 
 <script>
 (function () {
-  var APP_VERSION = 114;          // build number: only for update checks, never shown
+  var APP_VERSION = 115;          // build number: only for update checks, never shown
   var VERSION_NAME = '1.2';       // what you see; tools/release.py sets both
   var UPDATE_BASE = 'https://raw.githubusercontent.com/jay1zzzo/tomato-timer/main';
   // Once per new version: say what changed. tools/release.py writes WHATS_NEW.
-  var WHATS_NEW = 'A more compact float timer: smaller and tighter (132 wide without a task, 44 high), sharper 6 px corners, a smaller ring and button, and the close button tucked in on the right on hover.';
+  var WHATS_NEW = 'The float timer has no background now: just the ring, the button and the time, with a thin shadow so they read on any window (the frosted card is still in Settings › Floating timer). In focus mode it matches the dial: a thin neon-red ring, white digits glowing red and a red pause icon.';
   // After an update: a short install screen (the steps really happened just before: the app downloaded the
   // new version, checked its signature and installed it), then a What's new card with the changes as points.
   (function () {
@@ -2333,7 +2335,7 @@ html[data-layout=rail] .lg-long{display:none}
   function defaultImages() {
     return VISION_IMAGES.map(function (src, i) { return { id: 'b' + (i + 1), src: src, idb: false, on: true, blur: 0 }; });
   }
-  var cfg = { interval: 9, fade: 1.8, dark: 100, focus: '', brk: '', cal: '', now: '', nowSize: 'm', nowFont: 'default', nowLines: '5', nowStyle: 'box', focusDial: 'ring', glassTone: 'blue', uiStyle: 'round', skin: 'tomato', layout: 'centred', backdrop: 'photos', focusClean: 'on', panels: 'drawer', showCal: 'off', showFiles: 'off', showBoard: 'on', showLearn: 'on', showDeadlines: 'on', mode: '', look: '', density: 'comfortable', text: 'standard', font: 'plex', pipTask: 'on', remPill: 'off', remGone: '', lookAt: '', lookRev: '', lookDirty: '', bgPause: 'off', autoFloat: 'on', startup: 'off', lineDay: 'on', learnDone: '', learnSteps: '', musicUrl: 'https://open.spotify.com/playlist/2sZYutAwhMODqCaS0mYj4Z', lenStyle: 'line', btnStyle: 'quiet', btnSize: 'm', timeFont: 'mono', timeSize: 'm', timeWeight: 'r', images: defaultImages() };
+  var cfg = { interval: 9, fade: 1.8, dark: 100, focus: '', brk: '', cal: '', now: '', nowSize: 'm', nowFont: 'default', nowLines: '5', nowStyle: 'box', focusDial: 'ring', glassTone: 'blue', floatStyle: 'bare', uiStyle: 'round', skin: 'tomato', layout: 'centred', backdrop: 'photos', focusClean: 'on', panels: 'drawer', showCal: 'off', showFiles: 'off', showBoard: 'on', showLearn: 'on', showDeadlines: 'on', mode: '', look: '', density: 'comfortable', text: 'standard', font: 'plex', pipTask: 'on', remPill: 'off', remGone: '', lookAt: '', lookRev: '', lookDirty: '', bgPause: 'off', autoFloat: 'on', startup: 'off', lineDay: 'on', learnDone: '', learnSteps: '', musicUrl: 'https://open.spotify.com/playlist/2sZYutAwhMODqCaS0mYj4Z', lenStyle: 'line', btnStyle: 'quiet', btnSize: 'm', timeFont: 'mono', timeSize: 'm', timeWeight: 'r', images: defaultImages() };
   var photoURLs = {};   // id -> object URL for photos you added
   var bgLayers = [];    // [{id, el}]
   var bgIndex = 0;
@@ -2353,7 +2355,7 @@ html[data-layout=rail] .lg-long{display:none}
         if (typeof raw.brk === 'string') cfg.brk = raw.brk;
         if (typeof raw.cal === 'string') cfg.cal = raw.cal;
         if (typeof raw.now === 'string') cfg.now = raw.now;
-        ['nowSize', 'nowFont', 'nowLines', 'nowStyle', 'focusDial', 'glassTone', 'uiStyle', 'skin', 'layout', 'backdrop', 'focusClean', 'panels', 'showCal', 'showFiles', 'showBoard', 'showLearn', 'showDeadlines', 'mode', 'look', 'lookAt', 'lookRev', 'lookDirty', 'remGone', 'density', 'text', 'font', 'pipTask', 'remPill', 'bgPause', 'autoFloat', 'startup', 'lineDay', 'learnDone', 'learnSteps', 'plSteps', 'learnCourse', 'trimmed', 'musicUrl', 'lenStyle', 'btnStyle', 'btnSize', 'timeFont', 'timeSize', 'timeWeight'].forEach(function (k) { if (typeof raw[k] === 'string') cfg[k] = raw[k]; });
+        ['nowSize', 'nowFont', 'nowLines', 'nowStyle', 'focusDial', 'glassTone', 'floatStyle', 'uiStyle', 'skin', 'layout', 'backdrop', 'focusClean', 'panels', 'showCal', 'showFiles', 'showBoard', 'showLearn', 'showDeadlines', 'mode', 'look', 'lookAt', 'lookRev', 'lookDirty', 'remGone', 'density', 'text', 'font', 'pipTask', 'remPill', 'bgPause', 'autoFloat', 'startup', 'lineDay', 'learnDone', 'learnSteps', 'plSteps', 'learnCourse', 'trimmed', 'musicUrl', 'lenStyle', 'btnStyle', 'btnSize', 'timeFont', 'timeSize', 'timeWeight'].forEach(function (k) { if (typeof raw[k] === 'string') cfg[k] = raw[k]; });
         if (Array.isArray(raw.images)) {
           cfg.images = raw.images.filter(function (m) { return m && m.id && (m.idb || m.src) && !(!m.idb && /^img\/vb-\d\.jpg$/.test(m.src || '')); }).map(function (m) {
             return { id: String(m.id), src: m.src || '', idb: !!m.idb, on: m.on !== false, blur: Math.max(0, Math.min(24, +m.blur || 0)) };
@@ -2544,7 +2546,7 @@ html[data-layout=rail] .lg-long{display:none}
       g.appendChild(b);
     });
   }
-  function setOpt(key, val) { cfg[key] = val; saveCfg(); applyNow(); buildNowOpts(); if (key === 'pipTask') syncPip(); if (key === 'bgPause') applyBgPause(); if (key === 'backdrop') updatePhotoMode(); if (key === 'showDeadlines') renderDeadlines(); }
+  function setOpt(key, val) { cfg[key] = val; saveCfg(); applyNow(); buildNowOpts(); if (key === 'pipTask' || key === 'floatStyle') syncPip(); if (key === 'bgPause') applyBgPause(); if (key === 'backdrop') updatePhotoMode(); if (key === 'showDeadlines') renderDeadlines(); }
   // An on/off setting drawn as a switch. It saves the same values as before ('on'/'off'), so old settings keep working.
   function buildSwitch(id, key, onVal, offVal, label) {
     var box = document.getElementById(id); if (!box) return;
@@ -2609,6 +2611,7 @@ html[data-layout=rail] .lg-long{display:none}
     buildOpts('optBtnStyle', 'btnStyle', [['quiet', 'Quiet'], ['outline', 'Outlined'], ['bold', 'Bold']]);
     buildOpts('optBtnSize', 'btnSize', [['s', 'Small'], ['m', 'Medium'], ['l', 'Large']]);
     buildSwitch('optPipTask', 'pipTask', 'on', 'off');
+    buildOpts('optFloatStyle', 'floatStyle', [['bare', 'Bare'], ['card', 'Card']]);
     buildLook();
     buildOpts('optTimeFont', 'timeFont', [['mono', 'Mono'], ['sans', 'Standard'], ['rounded', 'Rounded'], ['serif', 'Serif'], ['condensed', 'Bold condensed']]);
     buildOpts('optTimeSize', 'timeSize', [['s', 'Small'], ['m', 'Medium'], ['l', 'Large']]);
@@ -3518,6 +3521,7 @@ html[data-layout=rail] .lg-long{display:none}
     var tintC = (cs.getPropertyValue('--glass-solid') || cs.getPropertyValue('--bg') || '#1f3f96').trim();
     var inkC = (cs.getPropertyValue('--pill-on-ink') || cs.getPropertyValue('--on-accent') || '#1b47b5').trim();
     hostPost('piptone|' + tintC + '|' + inkC);
+    hostPost('pipstyle|' + (cfg.floatStyle === 'card' ? 'card' : 'bare'));
   }
   function hostProgress() {
     var total = modeTotal();
