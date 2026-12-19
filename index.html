@@ -1217,6 +1217,41 @@
   .sx-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
   .sx-card.sx-pad { padding: 14px 16px; }
   .sx-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 13px 16px; border-bottom: 1px solid var(--line); }
+  /* ---- Update screen: a ring fills, the install steps tick off, then the app opens out and What's new slides up. ---- */
+  .upd-screen { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: color-mix(in srgb, var(--bg) 70%, #000); color: var(--ink); transition: opacity .55s ease, transform .55s ease; }
+  .upd-screen[hidden] { display: none; }
+  .upd-screen.is-done { opacity: 0; transform: scale(1.04); pointer-events: none; }
+  .upd-core { display: grid; justify-items: center; gap: 6px; text-align: center; }
+  .upd-ring { width: 120px; height: 120px; margin-bottom: 14px; transform: rotate(-90deg); }
+  .upd-track, .upd-fill { fill: none; stroke-width: 5; }
+  .upd-track { stroke: color-mix(in srgb, var(--ink) 14%, transparent); }
+  .upd-fill { stroke: var(--accent, var(--focus)); stroke-linecap: round; stroke-dasharray: 276.46; stroke-dashoffset: 276.46; }
+  .upd-screen.is-run .upd-fill { animation: upd-fill 2.1s cubic-bezier(.45, .05, .25, 1) forwards; }
+  @keyframes upd-fill { 0% { stroke-dashoffset: 276.46; } 30% { stroke-dashoffset: 200; } 55% { stroke-dashoffset: 120; } 80% { stroke-dashoffset: 40; } 100% { stroke-dashoffset: 0; } }
+  .upd-title { margin: 0; font-size: 22px; font-weight: 650; letter-spacing: -0.01em; }
+  .upd-ver { margin: 0 0 16px; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: pre; }
+  .upd-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 14px; text-align: left; min-width: 220px; }
+  .upd-steps li { display: flex; align-items: center; gap: 10px; color: var(--muted); opacity: .45; transition: opacity .25s ease, color .25s ease; }
+  .upd-steps li::before { content: ""; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid currentColor; box-sizing: border-box; flex: none; transition: background-color .25s ease, border-color .25s ease; }
+  .upd-screen.is-run .upd-steps li { animation: upd-step .01s linear forwards; }
+  .upd-screen.is-run .upd-steps li:nth-child(1) { animation-delay: .45s; }
+  .upd-screen.is-run .upd-steps li:nth-child(2) { animation-delay: .95s; }
+  .upd-screen.is-run .upd-steps li:nth-child(3) { animation-delay: 1.45s; }
+  .upd-screen.is-run .upd-steps li:nth-child(4) { animation-delay: 1.95s; }
+  .upd-screen.is-run .upd-steps li::before { animation: upd-tick .01s linear forwards; animation-delay: inherit; }
+  @keyframes upd-step { to { opacity: 1; color: var(--ink); } }
+  @keyframes upd-tick { to { background: var(--accent, var(--focus)) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-4.9' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat; border-color: var(--accent, var(--focus)); } }
+  .upd-new { position: fixed; z-index: 95; left: 50%; bottom: 24px; width: min(460px, calc(100% - 32px)); box-sizing: border-box; padding: 18px 20px 16px; border-radius: 18px;
+    background: color-mix(in srgb, var(--bg) 82%, #000); color: var(--ink); border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); box-shadow: 0 24px 60px -20px rgba(0,0,0,.6);
+    transform: translate(-50%, 24px); opacity: 0; transition: transform .45s cubic-bezier(.2, .9, .2, 1), opacity .3s ease; }
+  .upd-new[hidden] { display: none; }
+  .upd-new.is-in { transform: translate(-50%, 0); opacity: 1; }
+  .upd-new h3 { margin: 0 0 10px; font-size: 16px; font-weight: 650; }
+  .upd-new ul { margin: 0 0 14px; padding-left: 18px; display: grid; gap: 6px; font-size: 13.5px; line-height: 1.45; color: color-mix(in srgb, var(--ink) 85%, transparent); }
+  .upd-new button { font: inherit; font-size: 13.5px; font-weight: 600; padding: 9px 18px; border: 0; border-radius: 999px; cursor: pointer; background: var(--accent, var(--focus)); color: var(--on-accent, #fff); }
+  .upd-new button:focus-visible { outline: 2px solid var(--accent, var(--focus)); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { .upd-new { transition: none; } }
+
   /* "Updated to Ketchup 1.x": shown once after the page updates itself, so you can see each device has the new version. */
   .upd-note { position: fixed; z-index: 90; left: 50%; bottom: 22px; transform: translateX(-50%); max-width: min(520px, calc(100% - 32px)); display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 16px; border-radius: 16px; background: rgba(20,24,36,.92); color: #fff; font: 13.5px/1.4 system-ui, -apple-system, sans-serif; box-shadow: 0 12px 34px rgba(0,0,0,.35); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
   .upd-note[hidden] { display: none; }
@@ -1622,6 +1657,19 @@ body.timer-running .lod{opacity:0;pointer-events:none}
 </div>
 <div class="undo-toast" id="undoToast" role="status" aria-live="polite"><span id="undoMsg">Deleted</span><button type="button" id="undoBtn">Undo</button></div>
 <div class="pip-note" id="pipNote" role="status" aria-live="polite"></div>
+<div class="upd-screen" id="updScreen" role="status" aria-live="polite" hidden>
+  <div class="upd-core">
+    <svg class="upd-ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="upd-track" cx="50" cy="50" r="44"></circle><circle class="upd-fill" cx="50" cy="50" r="44"></circle></svg>
+    <h2 class="upd-title">Updating Ketchup</h2>
+    <p class="upd-ver" id="updVer"></p>
+    <ol class="upd-steps"><li>Downloaded</li><li>Signature checked</li><li>Installed</li><li id="updLast">Starting</li></ol>
+  </div>
+</div>
+<div class="upd-new" id="updNew" role="dialog" aria-labelledby="updNewTitle" hidden>
+  <h3 id="updNewTitle"></h3>
+  <ul id="updNewList"></ul>
+  <button type="button" id="updNewOk">Got it</button>
+</div>
 <div class="upd-note" id="updNote" role="status" hidden><span id="updText"></span><button type="button" id="updOk">OK</button></div>
 
   <details class="settings">
@@ -2049,21 +2097,36 @@ html[data-layout=rail] .lg-long{display:none}
 
 <script>
 (function () {
-  var APP_VERSION = 103;          // build number: only for update checks, never shown
+  var APP_VERSION = 104;          // build number: only for update checks, never shown
   var VERSION_NAME = '1.2';       // what you see; tools/release.py sets both
   var UPDATE_BASE = 'https://raw.githubusercontent.com/jay1zzzo/tomato-timer/main';
   // Once per new version: say what changed. tools/release.py writes WHATS_NEW.
-  var WHATS_NEW = 'Ketchup 1.2, tonight’s updates: focus mode, so starting a focus session shifts the whole app into a warmer, darker tone with one sweep round the timer; a Next up card in Today with one Start button; the timer ring glides smoothly and starts full; faster, more accurate timer; crisper switches and buttons; the content calendar, files panel, reminders and long-break setting are removed (their saved data stays in your private data repo); fewer blurred buttons in Glass.';
+  var WHATS_NEW = 'Ketchup 1.2, tonight’s updates: a proper update screen, then a list of what’s new; focus mode, so starting a focus session shifts the whole app into a warmer, darker tone with one sweep round the timer; a Next up card in Today with one Start button; the timer ring glides smoothly and starts full; faster, more accurate timer; crisper switches and buttons; the content calendar, files panel, reminders and long-break setting are removed (their saved data stays in your private data repo); fewer blurred buttons in Glass.';
+  // After an update: a short install screen (the steps really happened just before: the app downloaded the
+  // new version, checked its signature and installed it), then a What's new card with the changes as points.
   (function () {
-    var k = 'ketchup-seen-version', seen = 0;
-    try { seen = +localStorage.getItem(k) || 0; localStorage.setItem(k, String(APP_VERSION)); } catch (e) { return; }
+    var k = 'ketchup-seen-version', kn = 'ketchup-seen-name', seen = 0, seenName = '';
+    try { seen = +localStorage.getItem(k) || 0; seenName = localStorage.getItem(kn) || ''; localStorage.setItem(k, String(APP_VERSION)); localStorage.setItem(kn, VERSION_NAME); } catch (e) { return; }
     if (!seen || seen >= APP_VERSION) return;
-    var box = document.getElementById('updNote'); if (!box) return;
-    document.getElementById('updText').textContent = 'Updated to Ketchup ' + VERSION_NAME + '. ' + WHATS_NEW;
-    box.hidden = false;
-    var hide = function () { box.hidden = true; };
-    document.getElementById('updOk').addEventListener('click', hide);
-    setTimeout(hide, 15000);
+    var scr = document.getElementById('updScreen'), card = document.getElementById('updNew'); if (!scr || !card) return;
+    document.body.appendChild(scr); document.body.appendChild(card);   // above every panel, whatever is open
+    var items = String(WHATS_NEW).replace(/^Ketchup [\d.]+[^:]*:\s*/, '').split(/;\s*/).map(function (x) { x = x.trim().replace(/\.$/, ''); return x.charAt(0).toUpperCase() + x.slice(1); }).filter(Boolean);
+    document.getElementById('updVer').textContent = seenName && seenName !== VERSION_NAME ? seenName + '  \u2192  ' + VERSION_NAME : 'Ketchup ' + VERSION_NAME;
+    document.getElementById('updLast').textContent = 'Starting Ketchup ' + VERSION_NAME;
+    document.getElementById('updNewTitle').textContent = 'New in Ketchup ' + VERSION_NAME;
+    var ul = document.getElementById('updNewList'); items.forEach(function (x) { var li = document.createElement('li'); li.textContent = x; ul.appendChild(li); });
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var hideCard = function () { card.classList.remove('is-in'); setTimeout(function () { card.hidden = true; }, 300); };
+    var showCard = function () {
+      card.hidden = false; void card.offsetWidth; card.classList.add('is-in');
+      document.getElementById('updNewOk').focus({ preventScroll: true });
+    };
+    document.getElementById('updNewOk').addEventListener('click', hideCard);
+    card.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); hideCard(); } });
+    if (reduce || document.hidden) { showCard(); return; }
+    scr.hidden = false; void scr.offsetWidth; scr.classList.add('is-run');
+    setTimeout(function () { scr.classList.add('is-done'); }, 2300);
+    setTimeout(function () { scr.hidden = true; showCard(); }, 2900);
   })();
   var DEFAULTS = { focus: 25, short: 5, long: 15, rounds: 4 };
 
