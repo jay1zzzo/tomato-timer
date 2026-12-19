@@ -107,6 +107,31 @@ final class MiniPanel: NSPanel {
     var panelH: CGFloat = 56
     var progress: CGFloat = 0
     var isRunning = false
+    // Focus mode on the page: the card turns a dark red with a red edge, fading over 0.6 s.
+    var engaged = false
+    func setEngaged(_ on: Bool) {
+        guard on != engaged else { return }
+        engaged = on
+        let bg = on ? NSColor(calibratedRed: 0.17, green: 0.02, blue: 0.04, alpha: 0.97)
+                    : NSColor(calibratedRed: 0.105, green: 0.11, blue: 0.125, alpha: 0.97)
+        let edge = on ? NSColor(calibratedRed: 0.88, green: 0.07, blue: 0.18, alpha: 0.6)
+                      : NSColor(calibratedWhite: 1, alpha: 0.10)
+        let track = on ? NSColor(calibratedRed: 0.88, green: 0.07, blue: 0.18, alpha: 0.22)
+                       : NSColor(calibratedWhite: 1, alpha: 0.10)
+        fade(box.layer, "backgroundColor", bg.cgColor)
+        fade(box.layer, "borderColor", edge.cgColor)
+        fade(barBack.layer, "backgroundColor", track.cgColor)
+    }
+    private func fade(_ layer: CALayer?, _ key: String, _ to: CGColor) {
+        guard let layer = layer else { return }
+        let a = CABasicAnimation(keyPath: key)
+        a.fromValue = layer.value(forKey: key)
+        a.toValue = to
+        a.duration = 0.6
+        a.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
+        layer.add(a, forKey: key)
+        layer.setValue(to, forKey: key)
+    }
 
     init() {
         super.init(contentRect: NSRect(x: 0, y: 0, width: MiniPanel.W, height: MiniPanel.baseH),
@@ -559,6 +584,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
             if p[1] == "open" { openMini() } else { mini?.close() }
         } else if kind == "state", p.count >= 5 {
             mini?.update(time: p[1], running: p[2] == "1", accent: p[3], tag: p[4], progress: p.count > 5 ? (Int(p[5]) ?? 0) : 0)
+        } else if kind == "pipmode", p.count >= 2 {
+            mini?.setEngaged(p[1] == "1")
         } else if kind == "notify", p.count >= 3 {
             notice(title: p[1], body: p[2])
         } else if kind == "save", p.count >= 3 {
@@ -727,7 +754,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
     var lastAsked = ""        // the update the restart question was last shown for (main thread only)
     var builtNative = 0       // native version already rebuilt while this copy is running (update queue only)
     // Bump native-version.txt on GitHub together with TomatoTimer.swift when the Mac app itself changes.
-    let nativeVersion = 14
+    let nativeVersion = 15
 
     // Updates must be signed with the release key kept on Jason's Mac (tools/sign.swift). The app only uses a
     // downloaded page, icon or app code if <file>.sig verifies against this public key for that exact name and

@@ -1503,38 +1503,81 @@
   html[data-engaged] .dial { transform: scale(1.06); }
   html[data-engaged] .controls { transform: translateY(8px); }
   html[data-engaged] .mode-row { transform: translateY(-10px) scale(.96); }
-  html[data-engaged] #now { transform: translateY(-6px) scale(.97); }
+  html[data-engaged] #now { transform: translateY(-10px); }
+  html[data-engaged] .now-title { transform: scale(1.14); transition: transform 1s cubic-bezier(.2, .8, .2, 1); }
   /* In focus mode the buttons round the edge go away completely, like a video player's controls: move the mouse
      (or press a key) and they fade back in, dimmed, for a few seconds. Your task stays, quieter. */
   :is(.cog-btn, .pip-btn, .drawer-handle, .launch) { transition: opacity .6s ease, transform 1s cubic-bezier(.2, .8, .2, 1); }
-  html[data-engaged] #now:not(:hover):not(:focus-within) { opacity: .5; }
+  html[data-engaged] #now:not(:hover):not(:focus-within) { opacity: .85; }
   html[data-engaged]:not([data-chrome]) :is(.mode-row, .cog-btn, .pip-btn, .drawer-handle, .launch):not(:focus-visible):not(:has(:focus-visible)) { opacity: 0; pointer-events: none; }
   html[data-engaged]:not([data-chrome]) .cog-btn { transform: translate(-6px, -6px); }
   html[data-engaged]:not([data-chrome]) :is(.drawer-handle, .pip-btn) { transform: translate(6px, -6px); }
   html[data-engaged]:not([data-chrome]) .launch { transform: translate(-6px, 6px); }
   html[data-engaged][data-chrome] :is(.mode-row, .cog-btn, .pip-btn, .drawer-handle, .launch):not(:hover):not(:focus-within) { opacity: .5; }
-  /* Dial in focus mode: a near-black carbon face with a hard red ring, white major ticks and red minor ones. */
-  .dial > div { position: relative; }   /* digits above the face layer */
-  html:not([data-look=tomato]):not([data-look=mono]):not([data-layout=hud]) .dial::before { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity .8s ease;
-    background: radial-gradient(circle at 50% 46%, #22070b 0%, #0e0305 58%, #050102 100%);
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sport) 55%, transparent), inset 0 0 46px color-mix(in srgb, var(--sport) 30%, transparent), 0 0 0 1px rgba(0,0,0,.6); }
-  html[data-engaged]:not([data-look=tomato]):not([data-look=mono]):not([data-layout=hud]) .dial::before { opacity: 1; }
-  html[data-engaged] .dial-track { stroke: color-mix(in srgb, var(--sport) 22%, transparent); }
-  .dial-ticks .tick { stroke: var(--sport-hot, var(--sport)); stroke-width: .8; stroke-linecap: butt; opacity: 0; transition: opacity .9s ease .2s; }
-  .dial-ticks .tick.major { stroke: #fff; stroke-width: 1.4; }
-  html[data-engaged] .dial-ticks .tick { opacity: .55; }
-  html[data-engaged] .dial-ticks .tick.major { opacity: .85; }
-  html[data-engaged] .dial-progress { stroke: var(--sport); stroke-width: 4; stroke-linecap: butt; }   /* no glow filter: the ring moves every frame */
+  /* ---- Focus dial. Two styles (Settings > Focus mode dial): Ring, a hairline neon ring floating on the dark with no
+     disc; Bar, big digits over a slanted LED bar, like a race HUD. Both drop the glass disc. ---- */
+  .dial > div { position: relative; }
+  html[data-engaged][data-look=glass] .dial { background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  html[data-look=glass] .dial { transition: box-shadow .8s ease, transform 1s cubic-bezier(.2, .8, .2, 1), opacity .6s ease; }
+  /* Ring: a bright hairline over a soft, wide red tube (the tube is still, so the glow costs nothing per frame). */
+  html[data-engaged] .dial-progress { stroke: #ff2d4a; stroke-width: 1.3; stroke-linecap: butt; }
+  html[data-engaged] .dial-track { stroke: rgba(255, 20, 50, .14); stroke-width: 5; }
+  html[data-look=mono][data-engaged] .dial-progress { stroke: var(--ink); }
+  html[data-look=mono][data-engaged] .dial-track { stroke: var(--line); stroke-width: 2; }
+  /* Minute ticks: 60 round the dial, white every five, red between; they light clockwise on start and go out the
+     other way on pause, like a modded car's dash powering on and off. */
+  .dial-ticks .tick { stroke: #ff2d4a; stroke-width: .5; stroke-linecap: butt; opacity: 0; transition: opacity .9s ease .2s; }
+  .dial-ticks .tick.major { stroke: #fff; stroke-width: .95; }
+  html[data-engaged] .dial-ticks .tick { opacity: .5; }
+  html[data-engaged] .dial-ticks .tick.major { opacity: .9; }
+  html[data-engaging] .dial-ticks .tick { animation: tick-on .5s ease-out calc(var(--i) * 11ms) both; }
+  html[data-engaging] .dial-ticks .tick.major { animation-name: tick-on-major; }
+  @keyframes tick-on { 0% { opacity: 0; stroke: #fff; } 10% { opacity: 1; stroke: #fff; } 45% { opacity: .85; stroke: #ff2d4a; } 100% { opacity: .5; stroke: #ff2d4a; } }
+  @keyframes tick-on-major { 0% { opacity: 0; } 10% { opacity: 1; } 100% { opacity: .9; } }
+  html[data-disengaging] .dial-ticks .tick { animation: tick-off .3s ease-in calc((59 - var(--i)) * 6ms) both; }
+  html[data-disengaging] .dial-ticks .tick.major { animation-name: tick-off-major; }
+  @keyframes tick-off { 0% { opacity: .5; } 100% { opacity: 0; } }
+  @keyframes tick-off-major { 0% { opacity: .9; } 100% { opacity: 0; } }
+  html[data-look=mono] .dial-ticks .tick { stroke: var(--ink); }
+  /* Bar: the ring and ticks fade out, the digits grow, and a slanted LED bar shows the time left. */
+  .hud-bar { display: none; gap: 3px; margin-top: 16px; }
+  .hud-bar i { width: 6px; height: 13px; border-radius: 1px; transform: skewX(-18deg); background: #ff2d4a; box-shadow: 0 0 6px rgba(255, 30, 60, .55); transition: background-color .4s ease, box-shadow .4s ease; }
+  .hud-bar i.off { background: rgba(255, 45, 74, .12); box-shadow: none; }
+  html[data-dial=bar][data-engaged] .hud-bar { display: flex; animation: hud-in .6s cubic-bezier(.2, .8, .2, 1) .15s both; }
+  @keyframes hud-in { from { opacity: 0; transform: scaleX(.6); } to { opacity: 1; transform: none; } }
+  html[data-dial=bar][data-engaged] .dial svg { opacity: 0; }
+  .dial svg { transition: opacity .5s ease; }
+  html[data-dial=bar][data-engaged] .time { transform: scale(1.4); transform-origin: 50% 90%; }
+  html[data-dial=bar] .time { transition: transform 1s cubic-bezier(.2, .8, .2, 1), text-shadow .9s ease, color .6s ease; }
+  html[data-look=mono] .hud-bar i { background: var(--ink); box-shadow: none; }
+  html[data-look=mono] .hud-bar i.off { background: var(--line); }
   html[data-engaged] .time { color: #fff; font-weight: 600; text-shadow: 0 0 26px var(--sport-glow); }
   .time { transition: text-shadow .9s ease, color .6s ease; }
   html[data-engaged] #statusLabel { color: var(--sport-hot, var(--sport)); font-weight: 700; letter-spacing: .16em; }
   #statusLabel { transition: color .6s ease; }
-  html[data-engaged] .btn-primary { background: var(--sport) !important; color: #fff !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 10px 28px -10px var(--sport-glow) !important; transition: background-color .6s ease, color .6s ease; }
+  html[data-engaged] .btn-primary { background: rgba(20, 2, 5, .85) !important; color: #ff6a7c !important; transition: background-color .6s ease, color .6s ease; }
+  html[data-engaged] .btn-primary:hover { background: rgba(60, 4, 12, .9) !important; color: #fff !important; }
   html[data-look=mono][data-engaged] .btn-primary { color: var(--bg) !important; }
   html[data-look=mono][data-engaged] .time { color: var(--ink); }
   html[data-look=mono] { --sport-hot: var(--ink); }
+  /* Controls in focus mode: tighter and sharper, like a dash's buttons. Reset and skip shrink to small round keys
+     and pull in (transforms only, so it stays smooth); Pause becomes a squarer red key with a spaced label. */
+  .controls .btn-ghost, .controls .btn-primary { transition: transform .7s cubic-bezier(.2, .8, .2, 1), border-radius .5s ease, background-color .5s ease, border-color .5s ease, color .5s ease, letter-spacing .5s ease; }
+  html[data-engaged] .controls #resetBtn { transform: translateX(14px) scale(.8); }
+  html[data-engaged] .controls #skipBtn { transform: translateX(-14px) scale(.8); }
+  html[data-engaged] .controls .btn-ghost { border-radius: 50%; border-color: color-mix(in srgb, var(--sport) 45%, transparent); background: rgba(0,0,0,.4); color: rgba(255,255,255,.75); }
+  html[data-engaged] .controls .btn-ghost:hover { border-color: var(--sport-hot, var(--sport)); color: #fff; }
+  html[data-engaged] .controls .btn-primary { transform: scale(.9); border-radius: 7px !important; text-transform: uppercase; letter-spacing: .2em;
+    box-shadow: inset 0 0 0 1px rgba(255, 50, 75, .55), 0 0 12px -2px rgba(200, 0, 30, .35) !important; }
+  html[data-look=mono][data-engaged] .controls .btn-ghost { border-color: var(--line); color: var(--ink); }
+  /* The task's own buttons (Done, Switch task, Unfocus, music) and its "Working on" line go away too, and come back
+     with the mouse like the edge buttons. Pointing at the task brings them back. */
+  .now-actions, .now-eyebrow, .now-edit { transition: opacity .5s ease; }
+  html[data-engaged]:not([data-chrome]) #now:not(:hover):not(:focus-within) :is(.now-actions, .now-eyebrow, .now-edit) { opacity: 0; pointer-events: none; }
   /* The controls stay readable in focus mode (the general running dim is lighter here). */
-  html[data-engaged][data-timer=focus] body.focusing.timer-running .controls:not(:hover):not(:focus-within) { opacity: .78; }
+  html[data-engaged][data-timer=focus] body.focusing.timer-running .controls { opacity: 1; }   /* the red key stays crisp; the side keys are quiet instead */
+  html[data-engaged] .controls .btn-ghost:not(:hover) { color: rgba(255,255,255,.55); }
+  html[data-engaged] ::selection { background: rgba(224, 18, 47, .45); color: #fff; }
   @media (prefers-reduced-motion: reduce) { .engage-tint, .dial, .controls, .mode-row, #now, .time, #statusLabel, .dial-ticks .tick { transition: none; transform: none !important; } }
 
   /* ---- Next up: the one task to do now. A card a step louder than the rest, which sit back a little. ---- */
@@ -1596,6 +1639,7 @@
     <div style="display:flex; flex-direction:column; align-items:center;">
       <div class="time" id="time">25:00</div>
       <div class="label" id="statusLabel">Ready to focus</div>
+      <div class="hud-bar" id="hudBar" aria-hidden="true"></div>
     </div>
   </div>
 
@@ -1841,6 +1885,8 @@ body.timer-running .lod{opacity:0;pointer-events:none}
         <div class="sx-row" id="floatRow"><div class="sx-txt"><span>Float the timer automatically</span><small>Small timer in the bottom-right corner</small></div><span class="sx-ctl" id="optAutoFloat"></span></div>
         <div class="sx-row"><div class="sx-txt"><span>Line of the day</span><small>A short line under the timer</small></div><span class="sx-ctl" id="optLineDay"></span></div>
         <div class="sx-row"><div class="sx-txt"><span>Clean focus mode</span><small>While you focus, everything but the timer and your task fades away</small></div><span class="sx-ctl" id="optFocusClean"></span></div>
+        <div class="sx-row"><div class="sx-txt"><span>Focus mode dial</span><small>Ring: a thin neon ring with minute ticks. Bar: big digits over an LED bar.</small></div></div>
+        <div class="sp-opts" id="optFocusDial"></div>
       </div>
       <div class="sx-label">Extra panels</div>
       <div class="sx-card">
@@ -2136,11 +2182,11 @@ html[data-layout=rail] .lg-long{display:none}
 
 <script>
 (function () {
-  var APP_VERSION = 106;          // build number: only for update checks, never shown
+  var APP_VERSION = 107;          // build number: only for update checks, never shown
   var VERSION_NAME = '1.2';       // what you see; tools/release.py sets both
   var UPDATE_BASE = 'https://raw.githubusercontent.com/jay1zzzo/tomato-timer/main';
   // Once per new version: say what changed. tools/release.py writes WHATS_NEW.
-  var WHATS_NEW = 'Ketchup 1.2, tonight’s updates: focus mode, like a car’s sport mode: when a focus session starts the screen goes dark, the timer turns into a black dial with a hard racing-red ring and tick marks, the view closes in slightly, the buttons round the edge disappear until you move the mouse, and the float timer turns red too; Next up on the timer screen and in Today, with one Start button; a proper update screen, then a list of what’s new; the timer ring glides smoothly and starts full; faster, more accurate timer; crisper switches and buttons; the content calendar, files panel, reminders and long-break setting are removed (their saved data stays in your private data repo); fewer blurred buttons in Glass.';
+  var WHATS_NEW = 'Ketchup 1.2, tonight’s updates: focus mode, like a car’s sport mode, with two dials to choose from in Settings (Ring: a thin neon ring with minute ticks that light up clockwise; Bar: big digits over a slanted LED bar); the view closes in slightly, your task grows a little, the controls tighten into small dark keys, the buttons round the edge and the task’s buttons disappear until you move the mouse, and the float timer turns dark red too; Next up on the timer screen and in Today, with one Start button; a proper update screen, then a list of what’s new; the timer ring glides smoothly and starts full; faster, more accurate timer; crisper switches and buttons; the content calendar, files panel, reminders and long-break setting are removed (their saved data stays in your private data repo); fewer blurred buttons in Glass.';
   // After an update: a short install screen (the steps really happened just before: the app downloaded the
   // new version, checked its signature and installed it), then a What's new card with the changes as points.
   (function () {
@@ -2249,7 +2295,7 @@ html[data-layout=rail] .lg-long{display:none}
   function defaultImages() {
     return VISION_IMAGES.map(function (src, i) { return { id: 'b' + (i + 1), src: src, idb: false, on: true, blur: 0 }; });
   }
-  var cfg = { interval: 9, fade: 1.8, dark: 100, focus: '', brk: '', cal: '', now: '', nowSize: 'm', nowFont: 'default', nowLines: '5', nowStyle: 'box', uiStyle: 'round', skin: 'tomato', layout: 'centred', backdrop: 'photos', focusClean: 'on', panels: 'drawer', showCal: 'off', showFiles: 'off', showBoard: 'on', showLearn: 'on', showDeadlines: 'on', mode: '', look: '', density: 'comfortable', text: 'standard', font: 'plex', pipTask: 'on', remPill: 'off', remGone: '', lookAt: '', lookRev: '', lookDirty: '', bgPause: 'off', autoFloat: 'on', startup: 'off', lineDay: 'on', learnDone: '', learnSteps: '', musicUrl: 'https://open.spotify.com/playlist/2sZYutAwhMODqCaS0mYj4Z', lenStyle: 'line', btnStyle: 'quiet', btnSize: 'm', timeFont: 'mono', timeSize: 'm', timeWeight: 'r', images: defaultImages() };
+  var cfg = { interval: 9, fade: 1.8, dark: 100, focus: '', brk: '', cal: '', now: '', nowSize: 'm', nowFont: 'default', nowLines: '5', nowStyle: 'box', focusDial: 'ring', uiStyle: 'round', skin: 'tomato', layout: 'centred', backdrop: 'photos', focusClean: 'on', panels: 'drawer', showCal: 'off', showFiles: 'off', showBoard: 'on', showLearn: 'on', showDeadlines: 'on', mode: '', look: '', density: 'comfortable', text: 'standard', font: 'plex', pipTask: 'on', remPill: 'off', remGone: '', lookAt: '', lookRev: '', lookDirty: '', bgPause: 'off', autoFloat: 'on', startup: 'off', lineDay: 'on', learnDone: '', learnSteps: '', musicUrl: 'https://open.spotify.com/playlist/2sZYutAwhMODqCaS0mYj4Z', lenStyle: 'line', btnStyle: 'quiet', btnSize: 'm', timeFont: 'mono', timeSize: 'm', timeWeight: 'r', images: defaultImages() };
   var photoURLs = {};   // id -> object URL for photos you added
   var bgLayers = [];    // [{id, el}]
   var bgIndex = 0;
@@ -2269,7 +2315,7 @@ html[data-layout=rail] .lg-long{display:none}
         if (typeof raw.brk === 'string') cfg.brk = raw.brk;
         if (typeof raw.cal === 'string') cfg.cal = raw.cal;
         if (typeof raw.now === 'string') cfg.now = raw.now;
-        ['nowSize', 'nowFont', 'nowLines', 'nowStyle', 'uiStyle', 'skin', 'layout', 'backdrop', 'focusClean', 'panels', 'showCal', 'showFiles', 'showBoard', 'showLearn', 'showDeadlines', 'mode', 'look', 'lookAt', 'lookRev', 'lookDirty', 'remGone', 'density', 'text', 'font', 'pipTask', 'remPill', 'bgPause', 'autoFloat', 'startup', 'lineDay', 'learnDone', 'learnSteps', 'plSteps', 'learnCourse', 'trimmed', 'musicUrl', 'lenStyle', 'btnStyle', 'btnSize', 'timeFont', 'timeSize', 'timeWeight'].forEach(function (k) { if (typeof raw[k] === 'string') cfg[k] = raw[k]; });
+        ['nowSize', 'nowFont', 'nowLines', 'nowStyle', 'focusDial', 'uiStyle', 'skin', 'layout', 'backdrop', 'focusClean', 'panels', 'showCal', 'showFiles', 'showBoard', 'showLearn', 'showDeadlines', 'mode', 'look', 'lookAt', 'lookRev', 'lookDirty', 'remGone', 'density', 'text', 'font', 'pipTask', 'remPill', 'bgPause', 'autoFloat', 'startup', 'lineDay', 'learnDone', 'learnSteps', 'plSteps', 'learnCourse', 'trimmed', 'musicUrl', 'lenStyle', 'btnStyle', 'btnSize', 'timeFont', 'timeSize', 'timeWeight'].forEach(function (k) { if (typeof raw[k] === 'string') cfg[k] = raw[k]; });
         if (Array.isArray(raw.images)) {
           cfg.images = raw.images.filter(function (m) { return m && m.id && (m.idb || m.src) && !(!m.idb && /^img\/vb-\d\.jpg$/.test(m.src || '')); }).map(function (m) {
             return { id: String(m.id), src: m.src || '', idb: !!m.idb, on: m.on !== false, blur: Math.max(0, Math.min(24, +m.blur || 0)) };
@@ -2427,6 +2473,7 @@ html[data-layout=rail] .lg-long{display:none}
     // Light / Dark / Match Mac: only the four main themes have both sides; the others keep their own fixed colours.
     if (MAIN_THEMES.indexOf(cfg.skin || 'tomato') >= 0) de.setAttribute('data-theme', lookIsDark() ? 'dark' : 'light'); else de.removeAttribute('data-theme');
     de.setAttribute('data-focusclean', cfg.focusClean === 'off' ? 'off' : 'on');
+    de.setAttribute('data-dial', cfg.focusDial === 'bar' ? 'bar' : 'ring');
     if (cfg.density === 'compact') de.setAttribute('data-density', 'compact'); else de.removeAttribute('data-density');
     if (cfg.text === 'large') de.setAttribute('data-text', 'large'); else de.removeAttribute('data-text');
     if (cfg.font === 'clean' || cfg.font === 'humanist' || cfg.font === 'technical') de.setAttribute('data-font', cfg.font); else de.removeAttribute('data-font');
@@ -2490,6 +2537,7 @@ html[data-layout=rail] .lg-long{display:none}
     if (window.__courseFill) window.__courseFill();
     buildSwitch('optShowDeadlines', 'showDeadlines', 'on', 'off');
     buildSwitch('optFocusClean', 'focusClean', 'on', 'off');
+    buildOpts('optFocusDial', 'focusDial', [['ring', 'Ring'], ['bar', 'Bar']]);
     buildAccent();
     buildOpts('optDensity', 'density', [['comfortable', 'Comfortable'], ['compact', 'Compact']]);
     buildOpts('optText', 'text', [['standard', 'Standard'], ['large', 'Larger']]);
@@ -3423,6 +3471,7 @@ html[data-layout=rail] .lg-long{display:none}
     var ft = focusedTask();
     var tag = (state.mode === 'focus' && ft && cfg.pipTask !== 'off') ? ft.title : pipModeLabel(state.mode);
     hostPost('state|' + els.time.textContent + '|' + (state.running ? '1' : '0') + '|' + accentHex(state.mode) + '|' + tag.replace(/\|/g, '/') + '|' + hostProgress());
+    hostPost('pipmode|' + (state.running && state.mode === 'focus' ? '1' : '0'));   // the Mac float card turns red in focus mode; older apps ignore it
   }
   function hostProgress() {
     var total = modeTotal();
@@ -3592,6 +3641,12 @@ html[data-layout=rail] .lg-long{display:none}
       ringSet(left, left);
     } else ringSet(state.secondsLeft, 0);
   }
+  var hudLit = -1;
+  (function () { var hb = document.getElementById('hudBar'); if (!hb) return; for (var i = 0; i < 30; i++) hb.appendChild(document.createElement('i')); })();
+  function renderHud(frac) {
+    var n = Math.ceil(Math.max(0, Math.min(1, frac)) * 30); if (n === hudLit) return; hudLit = n;
+    var segs = document.querySelectorAll('#hudBar i'); for (var i = 0; i < segs.length; i++) segs[i].classList.toggle('off', i >= n);
+  }
   function renderClock() {
     var m = Math.floor(state.secondsLeft / 60);
     var s = state.secondsLeft % 60;
@@ -3601,6 +3656,7 @@ html[data-layout=rail] .lg-long{display:none}
     if (REDUCE_MOTION) ringSet(state.secondsLeft, 0);   // reduced motion: the ring steps once a second instead of gliding
     if (!dialEl) dialEl = document.querySelector('.dial');
     if (dialEl) dialEl.style.setProperty('--pct', pct + '%');
+    renderHud(pct / 100);
     document.title = state.running ? els.time.textContent + ' · ' + (state.mode === 'focus' ? 'Focus' : 'Break') : 'Ketchup';
     var less = document.getElementById('adjLess'); if (less) less.disabled = state.secondsLeft <= 60;
   }
@@ -3622,9 +3678,9 @@ html[data-layout=rail] .lg-long{display:none}
   // Tachometer ticks round the dial: they light up in a sweep when focus starts, then stay faintly lit.
   (function () {
     var g = document.getElementById('dialTicks'); if (!g) return;
-    var NS = 'http://www.w3.org/2000/svg', N = 48;
+    var NS = 'http://www.w3.org/2000/svg', N = 60;
     for (var i = 0; i < N; i++) {
-      var a = i / N * Math.PI * 2, major = i % 6 === 0, r1 = major ? 37.5 : 39.5, r2 = 42;
+      var a = i / N * Math.PI * 2, major = i % 5 === 0, r1 = major ? 38 : 40, r2 = 41.8;
       var l = document.createElementNS(NS, 'line');
       l.setAttribute('x1', (50 + r1 * Math.cos(a)).toFixed(2)); l.setAttribute('y1', (50 + r1 * Math.sin(a)).toFixed(2));
       l.setAttribute('x2', (50 + r2 * Math.cos(a)).toFixed(2)); l.setAttribute('y2', (50 + r2 * Math.sin(a)).toFixed(2));
@@ -3639,7 +3695,12 @@ html[data-layout=rail] .lg-long{display:none}
       var de = document.documentElement;
       de.removeAttribute('data-chrome');
       de.removeAttribute('data-engaging'); void de.offsetWidth; de.setAttribute('data-engaging', '');
+      de.removeAttribute('data-disengaging');
       clearTimeout(engageTimer); engageTimer = setTimeout(function () { de.removeAttribute('data-engaging'); }, 1700);
+    } else if (!on && wasEngaged && !REDUCE_MOTION && !document.hidden) {
+      var dd = document.documentElement;
+      dd.removeAttribute('data-engaging'); dd.setAttribute('data-disengaging', '');
+      clearTimeout(engageTimer); engageTimer = setTimeout(function () { dd.removeAttribute('data-disengaging'); }, 900);
     }
     wasEngaged = on;
     // The Next up buttons' words depend on whether a timer is running: keep them right on the timer screen and in the list.
