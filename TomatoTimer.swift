@@ -213,10 +213,23 @@ final class MiniPanel: NSPanel {
         root.addTrackingArea(NSTrackingArea(rect: .zero, options: [.mouseEnteredAndExited, .activeAlways, .inVisibleRect], owner: self, userInfo: nil))
         applyColours(animated: false)
         layout(width: MiniPanel.narrowW, showTask: false)
-        if let screen = NSScreen.main {
-            let f = screen.visibleFrame
-            setFrameOrigin(NSPoint(x: f.maxX - MiniPanel.narrowW - 24, y: f.minY + 24))
-        }
+        pinToCorner(width: MiniPanel.narrowW)
+    }
+    static let margin: CGFloat = 12
+    // Bottom-right corner of the screen Ketchup's window is on, fully on screen.
+    func pinToCorner(width W: CGFloat, on screen: NSScreen? = nil) {
+        guard let sc = screen ?? NSApp.mainWindow?.screen ?? NSScreen.main else { return }
+        let f = sc.visibleFrame
+        setFrame(NSRect(x: f.maxX - W - MiniPanel.margin, y: f.minY + MiniPanel.margin, width: W, height: MiniPanel.H), display: true)
+    }
+    // Keep a rect inside the visible part of its screen (after a resize or a screen change).
+    func onScreen(_ r: NSRect) -> NSRect {
+        guard let sc = screen ?? NSScreen.main else { return r }
+        let f = sc.visibleFrame.insetBy(dx: MiniPanel.margin, dy: MiniPanel.margin)
+        var o = r.origin
+        o.x = min(max(o.x, f.minX), f.maxX - r.width)
+        o.y = min(max(o.y, f.minY), f.maxY - r.height)
+        return NSRect(origin: o, size: r.size)
     }
     // The page's Glass colour: a tint for the card and the ink used on the white play button.
     var lastTone = ""
@@ -361,7 +374,7 @@ final class MiniPanel: NSPanel {
         let W: CGFloat = showTask ? MiniPanel.W : MiniPanel.narrowW
         if abs(frame.size.width - W) > 1 || abs(frame.size.height - MiniPanel.H) > 1 {
             // Keep the right edge where it was, so the card grows or shrinks towards the left.
-            setFrame(NSRect(x: frame.maxX - W, y: frame.origin.y, width: W, height: MiniPanel.H), display: true)
+            setFrame(onScreen(NSRect(x: frame.maxX - W, y: frame.origin.y, width: W, height: MiniPanel.H)), display: true)
         }
         layout(width: W, showTask: showTask)
         if running != isRunning || button.image == nil { setPlayIcon(running: running) }
@@ -745,6 +758,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         }
         m.onClosed = { [weak self] in self?.mini = nil; self?.send("pipclosed") }
         mini = m
+        m.pinToCorner(width: m.frame.width, on: window?.screen)
         m.orderFrontRegardless()
     }
 
@@ -802,7 +816,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
     var lastAsked = ""        // the update the restart question was last shown for (main thread only)
     var builtNative = 0       // native version already rebuilt while this copy is running (update queue only)
     // Bump native-version.txt on GitHub together with TomatoTimer.swift when the Mac app itself changes.
-    let nativeVersion = 21
+    let nativeVersion = 22
 
     // Updates must be signed with the release key kept on Jason's Mac (tools/sign.swift). The app only uses a
     // downloaded page, icon or app code if <file>.sig verifies against this public key for that exact name and
