@@ -94,47 +94,29 @@ final class MiniPanel: NSPanel {
     var onToggle: (() -> Void)?
     var onClosed: (() -> Void)?
     var onShowMain: (() -> Void)?
+    // The float timer, redesigned (Ketchup 1.2): a frosted-glass card like the page's Glass look. The play button wears
+    // the time left as a ring; the time and the task sit beside it. It takes its tint from the page's Glass colour
+    // ("piptone") and turns dark red with a red ring in focus mode ("pipmode").
     static let W: CGFloat = 236
-    static let baseH: CGFloat = 56
+    static let H: CGFloat = 58
+    let blur = NSVisualEffectView(frame: NSRect(x: 0, y: 0, width: 236, height: 58))
+    let tint = NSView(frame: NSRect(x: 0, y: 0, width: 236, height: 58))
     let timeLabel = NSTextField(labelWithString: "25:00")
-    let button = NSButton(frame: NSRect(x: 11, y: 12, width: 34, height: 34))
-    let closeButton = NSButton(frame: NSRect(x: 210, y: 32, width: 16, height: 16))
-    let mailButton = NSButton(frame: NSRect(x: 184, y: 31, width: 20, height: 18))
-    let box = NSView(frame: NSRect(x: 0, y: 0, width: 236, height: 56))
     let tagLabel = NSTextField(labelWithString: "")
-    let barBack = NSView(frame: NSRect(x: 0, y: 0, width: 236, height: 3))
-    let barFill = NSView(frame: NSRect(x: 0, y: 0, width: 0, height: 3))
-    var panelH: CGFloat = 56
-    var progress: CGFloat = 0
+    let button = NSButton(frame: NSRect(x: 15, y: 15, width: 28, height: 28))
+    let ringHost = NSView(frame: NSRect(x: 10, y: 10, width: 38, height: 38))
+    let ringTrack = CAShapeLayer()
+    let ringFill = CAShapeLayer()
+    let closeButton = NSButton(frame: NSRect(x: 210, y: 34, width: 16, height: 16))
+    let mailButton = NSButton(frame: NSRect(x: 186, y: 33, width: 20, height: 18))
     var isRunning = false
-    // Focus mode on the page: the card turns a dark red with a red edge, fading over 0.6 s.
     var engaged = false
-    func setEngaged(_ on: Bool) {
-        guard on != engaged else { return }
-        engaged = on
-        let bg = on ? NSColor(calibratedRed: 0.17, green: 0.02, blue: 0.04, alpha: 0.97)
-                    : NSColor(calibratedRed: 0.105, green: 0.11, blue: 0.125, alpha: 0.97)
-        let edge = on ? NSColor(calibratedRed: 0.88, green: 0.07, blue: 0.18, alpha: 0.6)
-                      : NSColor(calibratedWhite: 1, alpha: 0.10)
-        let track = on ? NSColor(calibratedRed: 0.88, green: 0.07, blue: 0.18, alpha: 0.22)
-                       : NSColor(calibratedWhite: 1, alpha: 0.10)
-        fade(box.layer, "backgroundColor", bg.cgColor)
-        fade(box.layer, "borderColor", edge.cgColor)
-        fade(barBack.layer, "backgroundColor", track.cgColor)
-    }
-    private func fade(_ layer: CALayer?, _ key: String, _ to: CGColor) {
-        guard let layer = layer else { return }
-        let a = CABasicAnimation(keyPath: key)
-        a.fromValue = layer.value(forKey: key)
-        a.toValue = to
-        a.duration = 0.6
-        a.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
-        layer.add(a, forKey: key)
-        layer.setValue(to, forKey: key)
-    }
+    var toneTint = NSColor(calibratedRed: 0.12, green: 0.25, blue: 0.59, alpha: 1)
+    var toneInk = NSColor(calibratedRed: 0.11, green: 0.28, blue: 0.71, alpha: 1)
+    let red = NSColor(calibratedRed: 1, green: 0.176, blue: 0.29, alpha: 1)
 
     init() {
-        super.init(contentRect: NSRect(x: 0, y: 0, width: MiniPanel.W, height: MiniPanel.baseH),
+        super.init(contentRect: NSRect(x: 0, y: 0, width: MiniPanel.W, height: MiniPanel.H),
                    styleMask: [.borderless, .nonactivatingPanel],
                    backing: .buffered, defer: false)
         level = .statusBar
@@ -146,98 +128,128 @@ final class MiniPanel: NSPanel {
         isOpaque = false
         backgroundColor = .clear
         hasShadow = true
-
-        // A quiet rounded card: no coloured outline. The colour lives in the play button and the thin progress line.
-        box.wantsLayer = true
-        box.layer?.cornerRadius = 14
-        box.layer?.masksToBounds = true
-        box.layer?.backgroundColor = NSColor(calibratedRed: 0.105, green: 0.11, blue: 0.125, alpha: 0.97).cgColor
-        box.layer?.borderWidth = 1
-        box.layer?.borderColor = NSColor(calibratedWhite: 1, alpha: 0.10).cgColor
-        contentView = box
-
-        barBack.wantsLayer = true
-        barBack.layer?.backgroundColor = NSColor(calibratedWhite: 1, alpha: 0.10).cgColor
-        barFill.wantsLayer = true
-        barFill.layer?.backgroundColor = NSColor(calibratedRed: 1, green: 0.42, blue: 0.29, alpha: 1).cgColor
-        box.addSubview(barBack)
-        box.addSubview(barFill)
-
+        // Real macOS frosted glass behind everything, with a thin tint and edge on top.
+        blur.material = .hudWindow
+        blur.blendingMode = .behindWindow
+        blur.state = .active
+        blur.wantsLayer = true
+        blur.layer?.cornerRadius = 20
+        blur.layer?.masksToBounds = true
+        contentView = blur
+        tint.wantsLayer = true
+        tint.layer?.cornerRadius = 20
+        tint.layer?.borderWidth = 1
+        tint.autoresizingMask = [.width, .height]
+        blur.addSubview(tint)
+        // Progress ring round the play button: time left, starting full.
+        ringHost.wantsLayer = true
+        let path = CGPath(ellipseIn: CGRect(x: 1.5, y: 1.5, width: 35, height: 35), transform: nil)
+        for l in [ringTrack, ringFill] {
+            l.path = path
+            l.fillColor = NSColor.clear.cgColor
+            l.lineWidth = 2.5
+            l.frame = CGRect(x: 0, y: 0, width: 38, height: 38)
+            ringHost.layer?.addSublayer(l)
+        }
+        ringFill.lineCap = .round
+        ringFill.strokeEnd = 1
+        // Start at the top and run clockwise (the layer's own y axis points up, so mirror it).
+        ringFill.setAffineTransform(CGAffineTransform(a: 0, b: 1, c: 1, d: 0, tx: 0, ty: 0))
+        blur.addSubview(ringHost)
         button.isBordered = false
         button.wantsLayer = true
-        button.layer?.cornerRadius = 17
-        button.layer?.backgroundColor = NSColor(calibratedRed: 1, green: 0.42, blue: 0.29, alpha: 1).cgColor
+        button.layer?.cornerRadius = 14
         button.imagePosition = .imageOnly
         button.imageScaling = .scaleNone
-        button.font = NSFont.systemFont(ofSize: 11, weight: .bold)
-        button.contentTintColor = NSColor(calibratedWhite: 0.08, alpha: 1)
         button.toolTip = "Start or pause"
         button.target = self
         button.action = #selector(tapped)
-        box.addSubview(button)
+        blur.addSubview(button)
         setPlayIcon(running: false)
-
-        timeLabel.font = NSFont.monospacedDigitSystemFont(ofSize: 25, weight: .semibold)
-        timeLabel.textColor = NSColor(calibratedWhite: 0.97, alpha: 1)
-        timeLabel.frame = NSRect(x: 56, y: 13, width: 120, height: 30)
-        box.addSubview(timeLabel)
-
-        // The task you are working on, in small text under the time. Hidden when the page sends only a mode name.
+        timeLabel.font = NSFont.monospacedDigitSystemFont(ofSize: 22, weight: .semibold)
+        timeLabel.textColor = NSColor(calibratedWhite: 0.98, alpha: 1)
+        blur.addSubview(timeLabel)
         tagLabel.font = NSFont.systemFont(ofSize: 11.5, weight: .medium)
-        tagLabel.textColor = NSColor(calibratedWhite: 0.72, alpha: 1)
-        tagLabel.alignment = .left
-        tagLabel.lineBreakMode = .byWordWrapping
-        tagLabel.maximumNumberOfLines = 2
-        tagLabel.cell?.wraps = true
-        tagLabel.cell?.isScrollable = false
-        tagLabel.cell?.truncatesLastVisibleLine = true
-        tagLabel.frame = NSRect(x: 57, y: 9, width: 166, height: 16)
+        tagLabel.textColor = NSColor(calibratedWhite: 1, alpha: 0.72)
+        tagLabel.lineBreakMode = .byTruncatingTail
+        tagLabel.maximumNumberOfLines = 1
         tagLabel.isHidden = true
-        box.addSubview(tagLabel)
-
+        blur.addSubview(tagLabel)
         closeButton.isBordered = false
         if #available(macOS 11.0, *), let img = NSImage(systemSymbolName: "xmark", accessibilityDescription: "Close") {
-            closeButton.image = img.withSymbolConfiguration(NSImage.SymbolConfiguration(pointSize: 10, weight: .semibold))
+            closeButton.image = img.withSymbolConfiguration(NSImage.SymbolConfiguration(pointSize: 9, weight: .bold))
             closeButton.imagePosition = .imageOnly
-        } else {
-            closeButton.title = "\u{2715}"
-            closeButton.font = NSFont.systemFont(ofSize: 10, weight: .bold)
-        }
-        closeButton.contentTintColor = NSColor(calibratedWhite: 0.72, alpha: 1)
+        } else { closeButton.title = "\u{2715}" }
+        closeButton.contentTintColor = NSColor(calibratedWhite: 1, alpha: 0.7)
         closeButton.toolTip = "Close the floating timer"
         closeButton.target = self
         closeButton.action = #selector(closeTapped)
-        box.addSubview(closeButton)
-
-        // Small envelope: opens Gmail in the browser.
+        blur.addSubview(closeButton)
         mailButton.isBordered = false
         if #available(macOS 11.0, *), let img = NSImage(systemSymbolName: "envelope", accessibilityDescription: "Gmail") {
-            mailButton.image = img.withSymbolConfiguration(NSImage.SymbolConfiguration(pointSize: 12, weight: .regular))
+            mailButton.image = img.withSymbolConfiguration(NSImage.SymbolConfiguration(pointSize: 11, weight: .regular))
             mailButton.imagePosition = .imageOnly
-        } else {
-            mailButton.title = "\u{2709}"
-        }
-        mailButton.contentTintColor = NSColor(calibratedWhite: 0.72, alpha: 1)
+        } else { mailButton.title = "\u{2709}" }
+        mailButton.contentTintColor = NSColor(calibratedWhite: 1, alpha: 0.7)
         mailButton.toolTip = "Open Gmail"
         mailButton.target = self
         mailButton.action = #selector(mailTapped)
-        box.addSubview(mailButton)
-
-        // Close and mail stay out of the way until the pointer is over the timer.
+        blur.addSubview(mailButton)
         closeButton.alphaValue = 0
         mailButton.alphaValue = 0
-        box.addTrackingArea(NSTrackingArea(rect: .zero, options: [.mouseEnteredAndExited, .activeAlways, .inVisibleRect], owner: self, userInfo: nil))
-
+        blur.addTrackingArea(NSTrackingArea(rect: .zero, options: [.mouseEnteredAndExited, .activeAlways, .inVisibleRect], owner: self, userInfo: nil))
+        applyColours(animated: false)
+        layout(width: 172, showTask: false)
         if let screen = NSScreen.main {
             let f = screen.visibleFrame
-            setFrameOrigin(NSPoint(x: f.maxX - MiniPanel.W - 24, y: f.minY + 24))
+            setFrameOrigin(NSPoint(x: f.maxX - 172 - 24, y: f.minY + 24))
         }
     }
-
+    // The page's Glass colour: a tint for the card and the ink used on the white play button.
+    var lastTone = ""
+    func setTone(tint t: String, ink: String) {
+        guard t + ink != lastTone else { return }   // the page sends it every second; only act on a change
+        lastTone = t + ink
+        toneTint = hexColor(t, fallback: toneTint)
+        toneInk = hexColor(ink, fallback: toneInk)
+        applyColours(animated: true)
+    }
+    func setEngaged(_ on: Bool) {
+        guard on != engaged else { return }
+        engaged = on
+        applyColours(animated: true)
+    }
+    private func applyColours(animated: Bool) {
+        let bg = engaged ? NSColor(calibratedRed: 0.08, green: 0.008, blue: 0.02, alpha: 0.78) : toneTint.withAlphaComponent(0.42)
+        let edge = engaged ? red.withAlphaComponent(0.5) : NSColor(calibratedWhite: 1, alpha: 0.26)
+        let track = engaged ? red.withAlphaComponent(0.22) : NSColor(calibratedWhite: 1, alpha: 0.24)
+        let fill = engaged ? red : NSColor.white
+        let btnBg = engaged ? NSColor.clear : NSColor.white
+        set(tint.layer, "backgroundColor", bg.cgColor, animated)
+        set(tint.layer, "borderColor", edge.cgColor, animated)
+        set(ringTrack, "strokeColor", track.cgColor, animated)
+        set(ringFill, "strokeColor", fill.cgColor, animated)
+        set(button.layer, "backgroundColor", btnBg.cgColor, animated)
+        button.layer?.borderWidth = engaged ? 1 : 0
+        button.layer?.borderColor = red.withAlphaComponent(0.55).cgColor
+        button.contentTintColor = engaged ? NSColor(calibratedRed: 1, green: 0.42, blue: 0.49, alpha: 1) : toneInk
+    }
+    private func set(_ layer: CALayer?, _ key: String, _ to: CGColor, _ animated: Bool) {
+        guard let layer = layer else { return }
+        if animated {
+            let a = CABasicAnimation(keyPath: key)
+            a.fromValue = layer.presentation()?.value(forKey: key) ?? layer.value(forKey: key)
+            a.toValue = to
+            a.duration = 0.6
+            a.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
+            layer.add(a, forKey: key)
+        }
+        layer.setValue(to, forKey: key)
+    }
     func setPlayIcon(running: Bool) {
         isRunning = running
         if #available(macOS 11.0, *), let img = NSImage(systemSymbolName: running ? "pause.fill" : "play.fill", accessibilityDescription: running ? "Pause" : "Start") {
-            button.image = img.withSymbolConfiguration(NSImage.SymbolConfiguration(pointSize: 13, weight: .bold))
+            button.image = img.withSymbolConfiguration(NSImage.SymbolConfiguration(pointSize: 11, weight: .bold))
             button.title = ""
         } else {
             button.image = nil
@@ -245,7 +257,21 @@ final class MiniPanel: NSPanel {
             button.title = running ? "\u{275A}\u{275A}" : "\u{25B6}"
         }
     }
-
+    private func layout(width W: CGFloat, showTask: Bool) {
+        let H = MiniPanel.H
+        ringHost.frame = NSRect(x: 10, y: (H - 38) / 2, width: 38, height: 38)
+        button.frame = NSRect(x: 15, y: (H - 28) / 2, width: 28, height: 28)
+        if showTask {
+            timeLabel.frame = NSRect(x: 58, y: 25, width: 110, height: 27)
+            tagLabel.frame = NSRect(x: 59, y: 9, width: W - 59 - 14, height: 16)
+            closeButton.frame = NSRect(x: W - 24, y: H - 23, width: 16, height: 16)
+            mailButton.frame = NSRect(x: W - 48, y: H - 24, width: 20, height: 18)
+        } else {
+            timeLabel.frame = NSRect(x: 58, y: (H - 27) / 2, width: 90, height: 27)
+            closeButton.frame = NSRect(x: W - 22, y: H - 21, width: 16, height: 16)
+            mailButton.frame = NSRect(x: W - 24, y: 5, width: 20, height: 18)
+        }
+    }
     func showExtras(_ show: Bool) {
         NSAnimationContext.runAnimationGroup { ctx in
             ctx.duration = 0.15
@@ -255,16 +281,12 @@ final class MiniPanel: NSPanel {
     }
     override func mouseEntered(with event: NSEvent) { showExtras(true) }
     override func mouseExited(with event: NSEvent) { showExtras(false) }
-
     @objc func mailTapped() {
         if let u = URL(string: "https://mail.google.com/") { NSWorkspace.shared.open(u) }
     }
-
     override var canBecomeKey: Bool { return false }
     override var canBecomeMain: Bool { return false }
-
     @objc func tapped() { onToggle?() }
-
     // Double-click the floating timer (not its buttons) to jump back to the main window.
     override func sendEvent(_ event: NSEvent) {
         if event.type == .leftMouseDown, event.clickCount == 2,
@@ -274,66 +296,33 @@ final class MiniPanel: NSPanel {
         }
         super.sendEvent(event)
     }
-
     @objc func closeTapped() { close() }
-
     override func close() {
         super.close()
         onClosed?()
     }
-
     func update(time: String, running: Bool, accent: String, tag: String, progress pct: Int = 0) {
         timeLabel.stringValue = time
-        box.toolTip = tag
-        let modeNames = ["focus", "short break", "long break"]
+        blur.toolTip = tag
+        let modeNames = ["focus", "short break", "long break", "break"]
         let showTask = !tag.isEmpty && !modeNames.contains(tag.lowercased())
         tagLabel.stringValue = showTask ? tag : ""
         tagLabel.isHidden = !showTask
-        // With a task to show the card is wide; without one it shrinks to just the button and the time.
         let W: CGFloat = showTask ? MiniPanel.W : 172
-        var textH: CGFloat = 0
-        if showTask {
-            // The task sits under the time, up to two lines; the card grows to fit.
-            let font = tagLabel.font ?? NSFont.systemFont(ofSize: 11.5, weight: .medium)
-            let r = (tag as NSString).boundingRect(with: NSSize(width: 166, height: 1000),
-                                                    options: [.usesLineFragmentOrigin, .usesFontLeading],
-                                                    attributes: [.font: font])
-            textH = min(ceil(r.height) + 1, 30)
+        if abs(frame.size.width - W) > 1 || abs(frame.size.height - MiniPanel.H) > 1 {
+            // Keep the right edge where it was, so the card grows or shrinks towards the left.
+            setFrame(NSRect(x: frame.maxX - W, y: frame.origin.y, width: W, height: MiniPanel.H), display: true)
         }
-        let wantH = showTask ? 9 + textH + 2 + 30 + 7 : MiniPanel.baseH
-        if abs(frame.size.height - wantH) > 1 || abs(frame.size.width - W) > 1 {
-            // Keep the right edge where it was, so the card shrinks or grows towards the left.
-            setFrame(NSRect(x: frame.maxX - W, y: frame.origin.y, width: W, height: wantH), display: true)
-        }
-        panelH = wantH
-        box.frame = NSRect(x: 0, y: 0, width: W, height: wantH)
-        timeLabel.frame = showTask ? NSRect(x: 56, y: wantH - 7 - 30, width: 120, height: 30)
-                                   : NSRect(x: 56, y: (wantH - 30) / 2 + 1, width: 90, height: 30)
-        tagLabel.frame = NSRect(x: 57, y: 9, width: 166, height: textH > 0 ? textH : 16)
-        button.frame = NSRect(x: 11, y: (wantH - 34) / 2 + 1, width: 34, height: 34)
-        if showTask {
-            closeButton.frame = NSRect(x: W - 26, y: wantH - 25, width: 16, height: 16)
-            mailButton.frame = NSRect(x: W - 52, y: wantH - 26, width: 20, height: 18)
-        } else {
-            // Narrow card: close at the top right, mail under it.
-            closeButton.frame = NSRect(x: W - 22, y: wantH - 22, width: 16, height: 16)
-            mailButton.frame = NSRect(x: W - 24, y: 6, width: 20, height: 18)
-        }
+        layout(width: W, showTask: showTask)
         if running != isRunning || button.image == nil { setPlayIcon(running: running) }
-        let c = hexColor(accent, fallback: NSColor(calibratedRed: 1, green: 0.42, blue: 0.29, alpha: 1))
-        button.layer?.backgroundColor = c.cgColor
-        // Dark symbol on a light accent, white on a dark one.
-        if let rgb = c.usingColorSpace(.deviceRGB) {
-            let lum = 0.2126 * rgb.redComponent + 0.7152 * rgb.greenComponent + 0.0722 * rgb.blueComponent
-            button.contentTintColor = lum > 0.5 ? NSColor(calibratedWhite: 0.08, alpha: 1) : NSColor.white
-        }
-        barFill.layer?.backgroundColor = c.cgColor
-        let f = CGFloat(max(0, min(100, pct))) / 100
-        barBack.frame = NSRect(x: 0, y: 0, width: W, height: 3)
-        barFill.frame = NSRect(x: 0, y: 0, width: W * f, height: 3)
+        // The page sends time used (0-100); the ring shows time left, so it starts full and empties.
+        let left = 1 - CGFloat(max(0, min(100, pct))) / 100
+        CATransaction.begin()
+        CATransaction.setAnimationDuration(0.9)
+        ringFill.strokeEnd = left
+        CATransaction.commit()
     }
 }
-
 final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKUIDelegate, WKNavigationDelegate {
     var window: NSWindow!
     var web: WKWebView!
@@ -586,6 +575,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
             mini?.update(time: p[1], running: p[2] == "1", accent: p[3], tag: p[4], progress: p.count > 5 ? (Int(p[5]) ?? 0) : 0)
         } else if kind == "pipmode", p.count >= 2 {
             mini?.setEngaged(p[1] == "1")
+        } else if kind == "piptone", p.count >= 3 {
+            mini?.setTone(tint: p[1], ink: p[2])
         } else if kind == "notify", p.count >= 3 {
             notice(title: p[1], body: p[2])
         } else if kind == "save", p.count >= 3 {
@@ -754,7 +745,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
     var lastAsked = ""        // the update the restart question was last shown for (main thread only)
     var builtNative = 0       // native version already rebuilt while this copy is running (update queue only)
     // Bump native-version.txt on GitHub together with TomatoTimer.swift when the Mac app itself changes.
-    let nativeVersion = 15
+    let nativeVersion = 16
 
     // Updates must be signed with the release key kept on Jason's Mac (tools/sign.swift). The app only uses a
     // downloaded page, icon or app code if <file>.sig verifies against this public key for that exact name and

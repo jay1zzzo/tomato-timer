@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <title>Ketchup</title>
 <!-- Ketchup was called Tomato Timer. Keep this line: apps already installed only accept an update if the page contains the words "Tomato Timer". -->
-<script>try{var __l=JSON.parse(localStorage.getItem('tomato-timer-lab-look')||'{}');if(__l&&__l.uiStyle==='sharp')document.documentElement.setAttribute('data-style','sharp');if(__l&&__l.skin&&__l.skin!=='tomato')document.documentElement.setAttribute('data-skin',__l.skin);if(__l&&__l.layout&&__l.layout!=='centred')document.documentElement.setAttribute('data-layout',__l.layout);if(__l){var __d=document.documentElement;if(__l.panels==='workspace')__d.setAttribute('data-panels','workspace');if(__l.density==='compact')__d.setAttribute('data-density','compact');if(__l.text==='large')__d.setAttribute('data-text','large');if(__l.font&&__l.font!=='plex')__d.setAttribute('data-font',__l.font);}var __D=document.documentElement;__D.setAttribute('data-showcal',__l&&__l.showCal==='on'?'on':'off');__D.setAttribute('data-showfiles',__l&&__l.showFiles==='on'?'on':'off');__D.setAttribute('data-showboard',__l&&__l.showBoard==='off'?'off':'on');__D.setAttribute('data-showlearn',__l&&__l.showLearn==='off'?'off':'on');if(__l&&['studio','tomato','kitchen','garden','mono','glass'].indexOf(__l.look)>=0){__D.setAttribute('data-look',__l.look);__D.removeAttribute('data-layout');__D.removeAttribute('data-skin');__D.removeAttribute('data-font');__D.removeAttribute('data-style');var __k=__l.mode;if(__k!=='light'&&__k!=='dark')__k='auto';__D.setAttribute('data-theme',(__k==='dark'||(__k==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))?'dark':'light');}else{var __s=(__l&&__l.skin)||'tomato',__m=__l&&__l.mode;if(['tomato','sage','harbour','mono'].indexOf(__s)>=0){if(__m!=='light'&&__m!=='dark'&&__m!=='auto')__m=__s==='tomato'?'auto':'light';__D.setAttribute('data-theme',(__m==='dark'||(__m==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))?'dark':'light');}}}catch(e){}</script>
+<script>try{var __l=JSON.parse(localStorage.getItem('tomato-timer-lab-look')||'{}');if(__l&&__l.uiStyle==='sharp')document.documentElement.setAttribute('data-style','sharp');if(__l&&__l.skin&&__l.skin!=='tomato')document.documentElement.setAttribute('data-skin',__l.skin);if(__l&&__l.layout&&__l.layout!=='centred')document.documentElement.setAttribute('data-layout',__l.layout);if(__l){var __d=document.documentElement;if(__l.panels==='workspace')__d.setAttribute('data-panels','workspace');if(__l.density==='compact')__d.setAttribute('data-density','compact');if(__l.text==='large')__d.setAttribute('data-text','large');if(__l.font&&__l.font!=='plex')__d.setAttribute('data-font',__l.font);}var __D=document.documentElement;if(__l&&(__l.glassTone==='graphite'||__l.glassTone==='black'))__D.setAttribute('data-glasstone',__l.glassTone);__D.setAttribute('data-showcal',__l&&__l.showCal==='on'?'on':'off');__D.setAttribute('data-showfiles',__l&&__l.showFiles==='on'?'on':'off');__D.setAttribute('data-showboard',__l&&__l.showBoard==='off'?'off':'on');__D.setAttribute('data-showlearn',__l&&__l.showLearn==='off'?'off':'on');if(__l&&['studio','tomato','kitchen','garden','mono','glass'].indexOf(__l.look)>=0){__D.setAttribute('data-look',__l.look);__D.removeAttribute('data-layout');__D.removeAttribute('data-skin');__D.removeAttribute('data-font');__D.removeAttribute('data-style');var __k=__l.mode;if(__k!=='light'&&__k!=='dark')__k='auto';__D.setAttribute('data-theme',(__k==='dark'||(__k==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))?'dark':'light');}else{var __s=(__l&&__l.skin)||'tomato',__m=__l&&__l.mode;if(['tomato','sage','harbour','mono'].indexOf(__s)>=0){if(__m!=='light'&&__m!=='dark'&&__m!=='auto')__m=__s==='tomato'?'auto':'light';__D.setAttribute('data-theme',(__m==='dark'||(__m==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))?'dark':'light');}}}catch(e){}</script>
 <meta name="theme-color" content="#c8432b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ketchup">
@@ -1093,6 +1093,16 @@
     --glow:rgba(124,92,255,.5);--crest:rgba(70,130,255,.5);--band:rgba(80,120,240,.3);--w1a:#070d26;--w1b:#0c173e;--w2a:#22489e;--w2b:#152c6a;--wall:linear-gradient(165deg,#101a3e 0%,#0b1026 55%,#141033 100%)}
   html[data-look=glass][data-timer=break]:not([data-theme=dark]){--bg:#0f7f72;--glow:rgba(90,170,255,.45);--crest:rgba(120,230,190,.4);--band:rgba(120,230,200,.3);--w1a:#084a52;--w1b:#0b5c60;--w2a:#22a890;--w2b:#128577;--wall:linear-gradient(165deg,#1a9a84 0%,#0e6f7e 45%,#124a86 100%);--on-accent:#0d6457;--pill-on-ink:#0d6457;--drawer:rgba(4,40,48,.26);--glass-solid:#0f5d63;--veil:rgba(4,44,52,.08)}
   html[data-look=glass][data-theme=dark][data-timer=break]{--glow:rgba(60,200,160,.42);--crest:rgba(40,170,150,.4);--band:rgba(40,150,140,.28);--w2a:#14524f;--w2b:#0f3d42}
+  /* Glass colour (Settings > Look): Blue is the original; Graphite and Black keep the frosted glass over a grey or
+     black backdrop, in light and dark, for focus and break alike. */
+  html[data-look=glass][data-glasstone=graphite][data-glasstone]{--ink:#f4f4f5;--muted:rgba(255,255,255,.72);--line:rgba(255,255,255,.16);--surface:rgba(255,255,255,.07);--focus:#ffffff;--break:#ffffff;--focus-dim:rgba(255,255,255,.16);--break-dim:rgba(255,255,255,.16);--seed-off:rgba(255,255,255,.24);--shadow:none;--on-accent:#1c1d20;--pill-on:#f2f2f3;--pill-on-ink:#1c1d20;--pip-focus:#9a9ea6;--pip-break:#7fb3a6;--glass-drop:rgba(0,0,0,.34);--lens-shade:rgba(0,0,0,.26);--lens-drop:rgba(0,0,0,.55);--drawer-edge:0 30px 90px rgba(0,0,0,.6);color-scheme:dark;--bg:#2a2c30;--drawer:rgba(22,23,26,.38);--glass-solid:#2b2d31;--veil:rgba(0,0,0,.12);--pill:rgba(255,255,255,.1);
+    --glass-edge:rgba(255,255,255,.22);--glass-hi:rgba(255,255,255,.3);--lens-a:rgba(255,255,255,.15);--lens-b:rgba(255,255,255,.03);
+    --glow:rgba(255,255,255,.1);--crest:rgba(210,214,222,.16);--band:rgba(190,195,205,.1);--w1a:#141517;--w1b:#1d1f22;--w2a:#4d5159;--w2b:#34373d;--wall:linear-gradient(165deg,#3c3f45 0%,#2b2d32 45%,#17181b 100%)}
+  html[data-look=glass][data-glasstone=black][data-glasstone]{--ink:#f4f4f5;--muted:rgba(255,255,255,.72);--line:rgba(255,255,255,.16);--surface:rgba(255,255,255,.07);--focus:#ffffff;--break:#ffffff;--focus-dim:rgba(255,255,255,.16);--break-dim:rgba(255,255,255,.16);--seed-off:rgba(255,255,255,.24);--shadow:none;--on-accent:#1c1d20;--pill-on:#f2f2f3;--pill-on-ink:#1c1d20;--pip-focus:#9a9ea6;--pip-break:#7fb3a6;--glass-drop:rgba(0,0,0,.34);--lens-shade:rgba(0,0,0,.26);--lens-drop:rgba(0,0,0,.55);--drawer-edge:0 30px 90px rgba(0,0,0,.6);color-scheme:dark;--bg:#000000;--drawer:rgba(10,10,11,.6);--glass-solid:#111113;--veil:rgba(0,0,0,.3);--pill:rgba(255,255,255,.08);
+    --glass-edge:rgba(255,255,255,.14);--glass-hi:rgba(255,255,255,.18);--lens-a:rgba(255,255,255,.1);--lens-b:rgba(255,255,255,.02);
+    --glow:rgba(255,255,255,.05);--crest:rgba(255,255,255,.07);--band:rgba(255,255,255,.04);--w1a:#000000;--w1b:#050506;--w2a:#1d1e21;--w2b:#0e0f11;--wall:linear-gradient(165deg,#0e0e10 0%,#060607 55%,#000000 100%)}
+  @media (prefers-reduced-transparency:reduce){html[data-look=glass][data-glasstone=graphite][data-glasstone]{--drawer:#2b2d31;--surface:#36383d;--pill:#2b2d31}html[data-look=glass][data-glasstone=black][data-glasstone]{--drawer:#111113;--surface:#1b1b1e;--pill:#111113}}
+  html[data-look=glass]:is([data-glasstone=graphite],[data-glasstone=black]) .next-go { color: #1c1d20; }
   html[data-look=glass]{background:radial-gradient(140% 90% at 12% 120%,var(--w1a) 0%,var(--w1b) 42%,transparent 46%),radial-gradient(120% 100% at 108% 96%,var(--w2a) 0%,var(--w2b) 40%,transparent 45%),radial-gradient(70% 55% at 18% 8%,var(--crest) 0%,transparent 62%),radial-gradient(85% 34% at 58% 44%,var(--band) 0%,transparent 70%),radial-gradient(50% 45% at 92% 6%,var(--glow) 0%,transparent 65%),var(--wall);background-attachment:fixed}
   html[data-look=glass] body{background:transparent}
   /* Inside the Mac app the window itself is see-through: the real desktop, blurred, is the backdrop, washed with
@@ -1602,7 +1612,11 @@
     border: 1px solid color-mix(in srgb, var(--accent, var(--focus)) 40%, transparent); background: color-mix(in srgb, var(--accent, var(--focus)) 8%, transparent); }
   .now-next-info { appearance: none; flex: 1; min-width: 0; display: grid; gap: 2px; text-align: left; padding: 2px 0; border: 0; background: none; color: var(--ink); font: inherit; cursor: pointer; }
   .now-next-title { font-size: 15px; font-weight: 600; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .now-next .next-go { margin: 0; flex: none; }
+  .now-next { appearance: none; font: inherit; color: inherit; text-align: left; cursor: pointer; transition: background-color .2s ease, transform .15s ease; }
+  .now-next:active { transform: scale(.98); }
+  .now-next:focus-visible { outline: 2px solid var(--accent, var(--focus)); outline-offset: 3px; }
+  .now-next-pick { flex: none; font-size: 12.5px; font-weight: 600; color: color-mix(in srgb, var(--ink) 70%, transparent); padding: 0 6px 0 0; }
+  .now-next:hover .now-next-pick { color: var(--ink); }
   .now-next-info:focus-visible { outline: 2px solid var(--accent, var(--focus)); outline-offset: 4px; border-radius: 8px; }
   html[data-look=glass] .now-next { background: var(--pill); border-color: var(--glass-edge); box-shadow: inset 0 1px 0 var(--glass-hi), 0 6px 18px var(--glass-drop); }
   html[data-look=glass] .now-next-title { text-shadow: 0 1px 6px rgba(6,16,60,.25); }
@@ -1927,6 +1941,8 @@ body.timer-running .lod{opacity:0;pointer-events:none}
     <section class="sx-page" data-page="look" hidden>
       <div class="sx-looks" id="sxLooks"></div>
       <div class="sx-modes" id="sxModes" role="radiogroup" aria-label="Light or dark"></div>
+      <div id="glassToneRow"><div class="sx-row"><div class="sx-txt"><span>Glass colour</span><small>The backdrop behind the glass</small></div></div>
+      <div class="sp-opts" id="optGlassTone"></div></div>
       <p class="sp-hint" id="sxModeNote" hidden></p>
       <div class="sx-card">
         <div class="sx-row"><div class="sx-txt"><span>Photos behind the timer</span><small>Your slideshow fades in while you focus</small></div><span class="sx-ctl" id="optPhotos"></span></div>
@@ -2182,11 +2198,11 @@ html[data-layout=rail] .lg-long{display:none}
 
 <script>
 (function () {
-  var APP_VERSION = 107;          // build number: only for update checks, never shown
+  var APP_VERSION = 108;          // build number: only for update checks, never shown
   var VERSION_NAME = '1.2';       // what you see; tools/release.py sets both
   var UPDATE_BASE = 'https://raw.githubusercontent.com/jay1zzzo/tomato-timer/main';
   // Once per new version: say what changed. tools/release.py writes WHATS_NEW.
-  var WHATS_NEW = 'Ketchup 1.2, tonight’s updates: focus mode, like a car’s sport mode, with two dials to choose from in Settings (Ring: a thin neon ring with minute ticks that light up clockwise; Bar: big digits over a slanted LED bar); the view closes in slightly, your task grows a little, the controls tighten into small dark keys, the buttons round the edge and the task’s buttons disappear until you move the mouse, and the float timer turns dark red too; Next up on the timer screen and in Today, with one Start button; a proper update screen, then a list of what’s new; the timer ring glides smoothly and starts full; faster, more accurate timer; crisper switches and buttons; the content calendar, files panel, reminders and long-break setting are removed (their saved data stays in your private data repo); fewer blurred buttons in Glass.';
+  var WHATS_NEW = 'A new float timer: a frosted-glass card like the Glass look, with the time left as a ring round the play button and your task beside it. It takes its tint from your Glass colour and turns dark red in focus mode. Glass now comes in three colours, picked in Settings › Look › Glass colour: Blue (as before), Graphite and Black. The Next up card on the timer screen no longer has its own Start button: click it to work on that task, then press the big Start.';
   // After an update: a short install screen (the steps really happened just before: the app downloaded the
   // new version, checked its signature and installed it), then a What's new card with the changes as points.
   (function () {
@@ -2295,7 +2311,7 @@ html[data-layout=rail] .lg-long{display:none}
   function defaultImages() {
     return VISION_IMAGES.map(function (src, i) { return { id: 'b' + (i + 1), src: src, idb: false, on: true, blur: 0 }; });
   }
-  var cfg = { interval: 9, fade: 1.8, dark: 100, focus: '', brk: '', cal: '', now: '', nowSize: 'm', nowFont: 'default', nowLines: '5', nowStyle: 'box', focusDial: 'ring', uiStyle: 'round', skin: 'tomato', layout: 'centred', backdrop: 'photos', focusClean: 'on', panels: 'drawer', showCal: 'off', showFiles: 'off', showBoard: 'on', showLearn: 'on', showDeadlines: 'on', mode: '', look: '', density: 'comfortable', text: 'standard', font: 'plex', pipTask: 'on', remPill: 'off', remGone: '', lookAt: '', lookRev: '', lookDirty: '', bgPause: 'off', autoFloat: 'on', startup: 'off', lineDay: 'on', learnDone: '', learnSteps: '', musicUrl: 'https://open.spotify.com/playlist/2sZYutAwhMODqCaS0mYj4Z', lenStyle: 'line', btnStyle: 'quiet', btnSize: 'm', timeFont: 'mono', timeSize: 'm', timeWeight: 'r', images: defaultImages() };
+  var cfg = { interval: 9, fade: 1.8, dark: 100, focus: '', brk: '', cal: '', now: '', nowSize: 'm', nowFont: 'default', nowLines: '5', nowStyle: 'box', focusDial: 'ring', glassTone: 'blue', uiStyle: 'round', skin: 'tomato', layout: 'centred', backdrop: 'photos', focusClean: 'on', panels: 'drawer', showCal: 'off', showFiles: 'off', showBoard: 'on', showLearn: 'on', showDeadlines: 'on', mode: '', look: '', density: 'comfortable', text: 'standard', font: 'plex', pipTask: 'on', remPill: 'off', remGone: '', lookAt: '', lookRev: '', lookDirty: '', bgPause: 'off', autoFloat: 'on', startup: 'off', lineDay: 'on', learnDone: '', learnSteps: '', musicUrl: 'https://open.spotify.com/playlist/2sZYutAwhMODqCaS0mYj4Z', lenStyle: 'line', btnStyle: 'quiet', btnSize: 'm', timeFont: 'mono', timeSize: 'm', timeWeight: 'r', images: defaultImages() };
   var photoURLs = {};   // id -> object URL for photos you added
   var bgLayers = [];    // [{id, el}]
   var bgIndex = 0;
@@ -2315,7 +2331,7 @@ html[data-layout=rail] .lg-long{display:none}
         if (typeof raw.brk === 'string') cfg.brk = raw.brk;
         if (typeof raw.cal === 'string') cfg.cal = raw.cal;
         if (typeof raw.now === 'string') cfg.now = raw.now;
-        ['nowSize', 'nowFont', 'nowLines', 'nowStyle', 'focusDial', 'uiStyle', 'skin', 'layout', 'backdrop', 'focusClean', 'panels', 'showCal', 'showFiles', 'showBoard', 'showLearn', 'showDeadlines', 'mode', 'look', 'lookAt', 'lookRev', 'lookDirty', 'remGone', 'density', 'text', 'font', 'pipTask', 'remPill', 'bgPause', 'autoFloat', 'startup', 'lineDay', 'learnDone', 'learnSteps', 'plSteps', 'learnCourse', 'trimmed', 'musicUrl', 'lenStyle', 'btnStyle', 'btnSize', 'timeFont', 'timeSize', 'timeWeight'].forEach(function (k) { if (typeof raw[k] === 'string') cfg[k] = raw[k]; });
+        ['nowSize', 'nowFont', 'nowLines', 'nowStyle', 'focusDial', 'glassTone', 'uiStyle', 'skin', 'layout', 'backdrop', 'focusClean', 'panels', 'showCal', 'showFiles', 'showBoard', 'showLearn', 'showDeadlines', 'mode', 'look', 'lookAt', 'lookRev', 'lookDirty', 'remGone', 'density', 'text', 'font', 'pipTask', 'remPill', 'bgPause', 'autoFloat', 'startup', 'lineDay', 'learnDone', 'learnSteps', 'plSteps', 'learnCourse', 'trimmed', 'musicUrl', 'lenStyle', 'btnStyle', 'btnSize', 'timeFont', 'timeSize', 'timeWeight'].forEach(function (k) { if (typeof raw[k] === 'string') cfg[k] = raw[k]; });
         if (Array.isArray(raw.images)) {
           cfg.images = raw.images.filter(function (m) { return m && m.id && (m.idb || m.src) && !(!m.idb && /^img\/vb-\d\.jpg$/.test(m.src || '')); }).map(function (m) {
             return { id: String(m.id), src: m.src || '', idb: !!m.idb, on: m.on !== false, blur: Math.max(0, Math.min(24, +m.blur || 0)) };
@@ -2474,6 +2490,7 @@ html[data-layout=rail] .lg-long{display:none}
     if (MAIN_THEMES.indexOf(cfg.skin || 'tomato') >= 0) de.setAttribute('data-theme', lookIsDark() ? 'dark' : 'light'); else de.removeAttribute('data-theme');
     de.setAttribute('data-focusclean', cfg.focusClean === 'off' ? 'off' : 'on');
     de.setAttribute('data-dial', cfg.focusDial === 'bar' ? 'bar' : 'ring');
+    de.setAttribute('data-glasstone', ['graphite', 'black'].indexOf(cfg.glassTone) >= 0 ? cfg.glassTone : 'blue');
     if (cfg.density === 'compact') de.setAttribute('data-density', 'compact'); else de.removeAttribute('data-density');
     if (cfg.text === 'large') de.setAttribute('data-text', 'large'); else de.removeAttribute('data-text');
     if (cfg.font === 'clean' || cfg.font === 'humanist' || cfg.font === 'technical') de.setAttribute('data-font', cfg.font); else de.removeAttribute('data-font');
@@ -2538,6 +2555,8 @@ html[data-layout=rail] .lg-long{display:none}
     buildSwitch('optShowDeadlines', 'showDeadlines', 'on', 'off');
     buildSwitch('optFocusClean', 'focusClean', 'on', 'off');
     buildOpts('optFocusDial', 'focusDial', [['ring', 'Ring'], ['bar', 'Bar']]);
+    buildOpts('optGlassTone', 'glassTone', [['blue', 'Blue'], ['graphite', 'Graphite'], ['black', 'Black']]);
+    var gt = document.getElementById('glassToneRow'); if (gt) gt.hidden = curLook() !== 'glass';
     buildAccent();
     buildOpts('optDensity', 'density', [['comfortable', 'Comfortable'], ['compact', 'Compact']]);
     buildOpts('optText', 'text', [['standard', 'Standard'], ['large', 'Larger']]);
@@ -3472,6 +3491,11 @@ html[data-layout=rail] .lg-long{display:none}
     var tag = (state.mode === 'focus' && ft && cfg.pipTask !== 'off') ? ft.title : pipModeLabel(state.mode);
     hostPost('state|' + els.time.textContent + '|' + (state.running ? '1' : '0') + '|' + accentHex(state.mode) + '|' + tag.replace(/\|/g, '/') + '|' + hostProgress());
     hostPost('pipmode|' + (state.running && state.mode === 'focus' ? '1' : '0'));   // the Mac float card turns red in focus mode; older apps ignore it
+    // The float card's tint follows the look (Glass colour, light or dark): the solid glass colour, or the page background.
+    var cs = getComputedStyle(document.documentElement);
+    var tintC = (cs.getPropertyValue('--glass-solid') || cs.getPropertyValue('--bg') || '#1f3f96').trim();
+    var inkC = (cs.getPropertyValue('--pill-on-ink') || cs.getPropertyValue('--on-accent') || '#1b47b5').trim();
+    hostPost('piptone|' + tintC + '|' + inkC);
   }
   function hostProgress() {
     var total = modeTotal();
@@ -5433,17 +5457,16 @@ html[data-layout=rail] .lg-long{display:none}
     }
     var n = openCount(), nx = n ? nextUpTask() : null;
     if (nx) {
-      // Next up, on the timer screen too: the top task and one button that starts on it. The words open the list.
-      var box = el('div', 'now-next');
-      var info = el('button', 'now-next-info');
-      info.type = 'button'; info.title = 'Open the list';
+      // Next up, on the timer screen too: the top task. Clicking it makes it the task you're working on; the big
+      // Start button below then starts it (a second Start here was redundant). Today still opens the full list.
+      var box = el('button', 'now-next');
+      box.type = 'button'; box.title = 'Work on this';
+      var info = el('span', 'now-next-info');
       info.appendChild(el('span', 'next-eyebrow', 'Next up' + (n > 1 ? ' \u00b7 ' + (n - 1) + ' more' : ' \u00b7 last one today')));
       info.appendChild(el('span', 'now-next-title', nx.title));
-      info.addEventListener('click', openDrawer);
-      var go = el('button', 'next-go', state.running ? 'Focus on this' : 'Start ' + state.durations.focus + ' min');
-      go.type = 'button';
-      go.addEventListener('click', function () { var was = state.running; focusOn(nx.id); if (!was) toggleRunning(); });
-      box.appendChild(info); box.appendChild(go);
+      box.appendChild(info);
+      box.appendChild(el('span', 'now-next-pick', 'Work on this'));
+      box.addEventListener('click', function () { focusOn(nx.id); });
       els.now.appendChild(box);
       return;
     }
