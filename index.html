@@ -1517,17 +1517,21 @@
   /* Focus mode is just the timer: the Start/Pause row goes, and Pause appears in the middle of the dial when you point
      at it. Pausing leaves focus mode, so reset and skip come back with the row. */
   html[data-engaged] .controls { opacity: 0 !important; visibility: hidden; pointer-events: none; transition: opacity .5s ease, visibility 0s linear .5s, transform 1s cubic-bezier(.2, .8, .2, 1); }
+  /* The dial is the button (on a computer with a pointer): point at it and the time slides away while Start, Resume
+     or Pause fades in at its centre; click anywhere on the dial. Reset and skip stay in the row underneath (focus mode
+     hides that row too). Touch screens keep the normal row. */
   .dial-pause { display: none; }
-  html[data-engaged] .dial-pause { display: block; position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 2; appearance: none; cursor: pointer;
-    font-family: inherit; font-size: 12px; font-weight: 700; line-height: 1; letter-spacing: .22em; text-transform: uppercase; padding: 12px 22px; border-radius: 7px;
-    background: rgba(20, 2, 5, .88); color: #ff6a7c; border: 0; box-shadow: inset 0 0 0 1px rgba(255, 50, 75, .6), 0 0 16px -2px rgba(200, 0, 30, .45);
-    opacity: 0; scale: .92; pointer-events: none; transition: opacity .2s ease, scale .2s ease, color .2s ease, background-color .2s ease; }
-  html[data-engaged] .dial:hover .dial-pause { opacity: 1; scale: 1; pointer-events: auto; }
-  html[data-engaged] .dial-pause:hover { background: rgba(60, 4, 12, .92); color: #fff; }
-  html[data-engaged] .dial:hover > div { opacity: .35; transition: opacity .2s ease; }
-  html[data-engaged] .dial > div { transition: opacity .3s ease; }
-  html[data-engaged] .dial { cursor: pointer; }
-  @media (hover: none) { html[data-engaged] .controls { opacity: 1 !important; visibility: visible; pointer-events: auto; } html[data-engaged] .dial-pause { display: none; } }
+  @media (hover: hover) {
+    .controls #startBtn { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; white-space: nowrap; }
+    .dial { cursor: pointer; }
+    .dial-pause { display: block; position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 2; margin: 0; min-width: 132px;
+      opacity: 0; scale: .9; pointer-events: none; transition: opacity .25s ease, scale .3s cubic-bezier(.2, .8, .2, 1), background-color .2s ease, color .2s ease; }
+    .dial:hover .dial-pause { opacity: 1; scale: 1; pointer-events: auto; }
+    .dial > div { transition: opacity .25s ease, transform .35s cubic-bezier(.2, .8, .2, 1); }
+    .dial:hover > div { opacity: 0; transform: translateY(-14px) scale(.92); }
+    html[data-engaged] .dial-pause { font-size: 12px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; padding: 13px 24px; border-radius: 7px !important;
+      box-shadow: inset 0 0 0 1px rgba(255, 50, 75, .6), 0 0 16px -2px rgba(200, 0, 30, .45) !important; }
+  }
   html[data-engaged] .mode-row { transform: translateY(-10px) scale(.96); }
   html[data-engaged] #now { transform: translateY(-10px); }
   html[data-engaged] .now-title { transform: scale(1.14); transition: transform 1s cubic-bezier(.2, .8, .2, 1); }
@@ -1671,7 +1675,7 @@
       <div class="label" id="statusLabel">Ready to focus</div>
       <div class="hud-bar" id="hudBar" aria-hidden="true"></div>
     </div>
-    <button type="button" class="dial-pause" id="dialPause" tabindex="-1" aria-hidden="true">Pause</button>
+    <button type="button" class="btn btn-primary dial-pause" id="dialPause" tabindex="-1" aria-hidden="true">Start</button>
   </div>
 
   <div class="controls">
@@ -2215,11 +2219,11 @@ html[data-layout=rail] .lg-long{display:none}
 
 <script>
 (function () {
-  var APP_VERSION = 111;          // build number: only for update checks, never shown
+  var APP_VERSION = 112;          // build number: only for update checks, never shown
   var VERSION_NAME = '1.2';       // what you see; tools/release.py sets both
   var UPDATE_BASE = 'https://raw.githubusercontent.com/jay1zzzo/tomato-timer/main';
   // Once per new version: say what changed. tools/release.py writes WHATS_NEW.
-  var WHATS_NEW = 'Focus mode is now just the timer: the Start/Pause row disappears, and pointing at the dial shows Pause in the middle (click to pause; reset and skip come back when paused). The float timer is sharper: tighter corners, square-ended ring, heavier digits and a crisper edge, with no mail button.';
+  var WHATS_NEW = 'The dial is the button now: point at it and the time slides away while Start, Resume or Pause appears in the middle; click anywhere on the dial. Reset and skip stay underneath (and hide in focus mode).';
   // After an update: a short install screen (the steps really happened just before: the app downloaded the
   // new version, checked its signature and installed it), then a What's new card with the changes as points.
   (function () {
@@ -3689,10 +3693,10 @@ html[data-layout=rail] .lg-long{display:none}
     var segs = document.querySelectorAll('#hudBar i'); for (var i = 0; i < segs.length; i++) segs[i].classList.toggle('off', i >= n);
   }
   (function () {
-    // In focus mode the dial itself pauses: point at it to see Pause, click anywhere on it.
+    // The dial starts, resumes and pauses: point at it to see the button, click anywhere on it.
     var dp = document.getElementById('dialPause'), dl = document.querySelector('.dial');
     if (!dp || !dl) return;
-    dl.addEventListener('click', function () { if (document.documentElement.hasAttribute('data-engaged') && state.running) toggleRunning(); });
+    dl.addEventListener('click', function () { if (window.matchMedia('(hover: hover)').matches) toggleRunning(); });
   })();
   function renderClock() {
     var m = Math.floor(state.secondsLeft / 60);
@@ -3771,6 +3775,7 @@ html[data-layout=rail] .lg-long{display:none}
     });
 
     els.startBtn.textContent = state.running ? 'Pause' : (state.secondsLeft === modeTotal() ? 'Start' : 'Resume');
+    var dpb = document.getElementById('dialPause'); if (dpb) dpb.textContent = els.startBtn.textContent;
 
     renderSeeds();
     syncPip();
