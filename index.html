@@ -2226,7 +2226,7 @@ html[data-layout=rail] .lg-long{display:none}
   doneBtn.addEventListener('click', function () { var a = api(); if (!a) return; if (a.pending()) a.done(); else a.undo(); refresh(); });
   window.__learnRefresh = refresh;
   window.__learnClose = function () { setOpen(false); };
-  setInterval(refresh, 60000);
+  setInterval(function () { if (!document.hidden) refresh(); }, 60000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) refresh(); });
 })();
 </script>
@@ -2283,11 +2283,11 @@ html[data-layout=rail] .lg-long{display:none}
 
 <script>
 (function () {
-  var APP_VERSION = 100;          // build number: only for update checks, never shown
-  var VERSION_NAME = '1.1';       // what you see; tools/release.py sets both
+  var APP_VERSION = 101;          // build number: only for update checks, never shown
+  var VERSION_NAME = '1.2';       // what you see; tools/release.py sets both
   var UPDATE_BASE = 'https://raw.githubusercontent.com/jay1zzzo/tomato-timer/main';
   // Once per new version: say what changed. tools/release.py writes WHATS_NEW.
-  var WHATS_NEW = 'Motivation clips: add songs or videos to the motivation board with + Clip, and press the play button at the bottom left for a random one when you need a push.';
+  var WHATS_NEW = 'Faster and more accurate timer: it counts from when the session ends, so it stays right in the background or after sleep; each second only the clock and ring are redrawn; the slideshow and minute checks pause while the window is hidden; no more requests for sample pictures that were never shipped.';
   (function () {
     var k = 'ketchup-seen-version', seen = 0;
     try { seen = +localStorage.getItem(k) || 0; localStorage.setItem(k, String(APP_VERSION)); } catch (e) { return; }
@@ -2373,10 +2373,9 @@ html[data-layout=rail] .lg-long{display:none}
   }
 
   // --- Vision board + settings: photos behind the focus session ---
-  var VISION_IMAGES = [
-    'img/vb-1.jpg', 'img/vb-2.jpg', 'img/vb-3.jpg', 'img/vb-4.jpg',
-    'img/vb-5.jpg', 'img/vb-6.jpg', 'img/vb-7.jpg'
-  ];
+  // The sample pictures (img/vb-*.jpg) were never shipped with the app, so asking for them only failed.
+  // Your own photos are unaffected; the built-in list is empty and old entries for the samples are dropped.
+  var VISION_IMAGES = [];
   var SETTINGS_KEY = 'tomato-timer-lab-look';
   var LEGACY_SETTINGS_KEY = 'tomato-timer-lab-settings';
   var PALETTE = ['#ff6b4a', '#ff4d6d', '#ff9f1c', '#ffd23f', '#a3e635', '#34d399', '#22d3ee', '#5b9bff', '#a78bfa', '#ff6fb5'];
@@ -2407,7 +2406,7 @@ html[data-layout=rail] .lg-long{display:none}
         if (typeof raw.now === 'string') cfg.now = raw.now;
         ['nowSize', 'nowFont', 'nowLines', 'nowStyle', 'uiStyle', 'skin', 'layout', 'backdrop', 'focusClean', 'panels', 'showCal', 'showFiles', 'showBoard', 'showLearn', 'showDeadlines', 'mode', 'look', 'lookAt', 'lookRev', 'lookDirty', 'remGone', 'density', 'text', 'font', 'pipTask', 'remPill', 'bgPause', 'autoFloat', 'startup', 'lineDay', 'learnDone', 'learnSteps', 'plSteps', 'learnCourse', 'trimmed', 'musicUrl', 'lenStyle', 'btnStyle', 'btnSize', 'timeFont', 'timeSize', 'timeWeight'].forEach(function (k) { if (typeof raw[k] === 'string') cfg[k] = raw[k]; });
         if (Array.isArray(raw.images)) {
-          cfg.images = raw.images.filter(function (m) { return m && m.id && (m.idb || m.src); }).map(function (m) {
+          cfg.images = raw.images.filter(function (m) { return m && m.id && (m.idb || m.src) && !(!m.idb && /^img\/vb-\d\.jpg$/.test(m.src || '')); }).map(function (m) {
             return { id: String(m.id), src: m.src || '', idb: !!m.idb, on: m.on !== false, blur: Math.max(0, Math.min(24, +m.blur || 0)) };
           });
         }
@@ -2496,6 +2495,8 @@ html[data-layout=rail] .lg-long{display:none}
   function stopBgRotation() {
     if (bgInterval) { clearInterval(bgInterval); bgInterval = null; }
   }
+  // No slideshow while the window can't be seen; it carries on when you come back.
+  document.addEventListener('visibilitychange', function () { if (document.hidden) stopBgRotation(); else startBgRotationIfOn(); });
 
   function updatePhotoMode() {
     var on = (state.mode === 'focus' || settingsOpen) && cfg.backdrop !== 'colour';
@@ -3584,7 +3585,7 @@ html[data-layout=rail] .lg-long{display:none}
       inp.value = ''; calSave(); renderReminders(); inp.focus();
     });
     renderReminders();
-    setInterval(function () { if (dayKey() !== remDay) renderReminders(); }, 60000);
+    setInterval(function () { if (!document.hidden && dayKey() !== remDay) renderReminders(); }, 60000);
   }
 
   function openCal() {
@@ -4756,17 +4757,27 @@ html[data-layout=rail] .lg-long{display:none}
     }
   }
 
-  function render() {
+  // The per-second paint: only the digits, the ring, the progress bar and the tab title change.
+  // It never touches settings that apply to the whole page, so the page isn't restyled every second.
+  var dialEl = null;
+  function renderClock() {
     var m = Math.floor(state.secondsLeft / 60);
     var s = state.secondsLeft % 60;
     els.time.textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
-    els.status.textContent = statusText(state.mode, state.running);
-    document.body.classList.toggle('timer-running', !!state.running);
-
     var total = modeTotal();
     var pct = total > 0 ? (state.secondsLeft / total) * 100 : 0;
     els.ring.style.strokeDashoffset = String(100 - pct);
-    document.documentElement.style.setProperty('--pct', pct + '%');
+    if (!dialEl) dialEl = document.querySelector('.dial');
+    if (dialEl) dialEl.style.setProperty('--pct', pct + '%');
+    document.title = state.running ? els.time.textContent + ' · ' + (state.mode === 'focus' ? 'Focus' : 'Break') : 'Ketchup';
+    var less = document.getElementById('adjLess'); if (less) less.disabled = state.secondsLeft <= 60;
+  }
+
+  function render() {
+    renderClock();
+    els.status.textContent = statusText(state.mode, state.running);
+    document.body.classList.toggle('timer-running', !!state.running);
+
     document.documentElement.style.setProperty('--accent', accentVar(state.mode));
     document.documentElement.setAttribute('data-timer', state.mode === 'focus' ? 'focus' : 'break');
     applyColours();
@@ -4776,10 +4787,8 @@ html[data-layout=rail] .lg-long{display:none}
     });
 
     els.startBtn.textContent = state.running ? 'Pause' : (state.secondsLeft === modeTotal() ? 'Start' : 'Resume');
-    document.title = state.running ? els.time.textContent + ' · ' + (state.mode === 'focus' ? 'Focus' : 'Break') : 'Ketchup';
 
     renderSeeds();
-    var less = document.getElementById('adjLess'); if (less) less.disabled = state.secondsLeft <= 60;
     syncPip();
   }
 
@@ -4880,18 +4889,29 @@ html[data-layout=rail] .lg-long{display:none}
 
   function stopTick() {
     if (state.tick) { clearInterval(state.tick); state.tick = null; }
+    state.endAt = 0;
   }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && state.running) { tickNow(); render(); } });
 
+  // The time left is worked out from when the session should end, so it stays right when macOS slows
+  // a background window or the Mac sleeps. A tick that comes late just catches up.
+  function tickNow() {
+    if (!state.running || !state.endAt) return;
+    var left = Math.max(0, Math.ceil((state.endAt - Date.now()) / 1000));
+    if (left === state.secondsLeft && left > 0) return;
+    state.secondsLeft = left;
+    if (left <= 0) {
+      advance(true);
+      if (state.running) state.endAt = Date.now() + state.secondsLeft * 1000;   // the next session starts now
+      return;
+    }
+    if (!document.hidden) renderClock();
+    syncPip();   // the floating timer still shows the time while the main window is hidden
+  }
   function startTick() {
     stopTick();
-    state.tick = setInterval(function () {
-      state.secondsLeft -= 1;
-      if (state.secondsLeft <= 0) {
-        advance(true);
-        return;
-      }
-      render();
-    }, 1000);
+    state.endAt = Date.now() + state.secondsLeft * 1000;
+    state.tick = setInterval(tickNow, 500);
   }
 
   function toggleRunning() {
@@ -6543,6 +6563,7 @@ html[data-layout=rail] .lg-long{display:none}
     if (sec < 0 && state.secondsLeft <= 60) return;
     state.adj = (state.adj || 0) + sec;
     state.secondsLeft = Math.max(60, state.secondsLeft + sec);
+    if (state.running) state.endAt = Date.now() + state.secondsLeft * 1000;
     render();
   }
   document.getElementById('adjLess').addEventListener('click', function () { nudgeBreak(-60); });

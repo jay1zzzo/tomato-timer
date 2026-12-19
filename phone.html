@@ -982,11 +982,11 @@ applyLook();
       var it = { id: 'b' + newId(), type: 'i', fid: fid, x: 0.25, y: bdNextY(), rot: 0, size: 240 }; bd.items.push(it); bdChanged(it); }); });
   });
 
-  var PHONE_VERSION = 100;        // build number: only for update checks, never shown
-  var VERSION_NAME = '1.1';       // what you see; tools/release.py sets both
+  var PHONE_VERSION = 101;        // build number: only for update checks, never shown
+  var VERSION_NAME = '1.2';       // what you see; tools/release.py sets both
   $('ver').textContent = 'Ketchup ' + VERSION_NAME;
   // Once per new version: say what changed. tools/release.py writes WHATS_NEW.
-  var WHATS_NEW = 'Motivation clips: add songs or videos to the motivation board with + Clip, and press the play button at the bottom left for a random one when you need a push.';
+  var WHATS_NEW = 'Faster and more accurate timer: it counts from when the session ends, so it stays right in the background or after sleep; each second only the clock and ring are redrawn; the slideshow and minute checks pause while the window is hidden; no more requests for sample pictures that were never shipped.';
   (function () {
     var k = 'ketchup-phone-seen-version', seen = 0;
     try { seen = +localStorage.getItem(k) || 0; localStorage.setItem(k, String(PHONE_VERSION)); } catch (e) { return; }
