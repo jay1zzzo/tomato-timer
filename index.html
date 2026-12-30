@@ -1672,7 +1672,8 @@
       <g class="dial-ticks" id="dialTicks"></g>
       <circle class="dial-progress" id="ring" cx="50" cy="50" r="46" stroke-dasharray="289.03" stroke-dashoffset="0"></circle>
     </svg>
-    <div style="display:flex; flex-direction:column; align-items:center;">
+    <div class="done-mark" id="doneMark" role="status"></div>
+    <div class="dial-mid" style="display:flex; flex-direction:column; align-items:center;">
       <div class="time" id="time">25:00</div>
       <div class="lbl-wrap"><div class="label" id="statusLabel">Ready to focus</div><span class="dial-ico" aria-hidden="true"><svg class="ico-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><svg class="ico-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="3.6" height="14" rx=".6" fill="currentColor"/><rect x="13.9" y="5" width="3.6" height="14" rx=".6" fill="currentColor"/></svg></span></div>
       <div class="hud-bar" id="hudBar" aria-hidden="true"></div>
@@ -1874,6 +1875,7 @@ body.timer-running .lod{opacity:0;pointer-events:none}
     <input type="time" id="addDueTime" aria-label="Time (optional)">
     <button type="button" class="when-clear" id="addDueClear">No date</button>
   </div>
+  <button type="button" class="add-typed" id="addTyped" hidden title="Click to keep the words and use no date"><span></span><i aria-hidden="true">&times;</i></button>
   <p class="add-note" id="addNote" aria-live="polite" hidden></p>
   <ul class="task-list" id="taskList"></ul>
   <p class="task-empty" id="taskEmpty">Nothing on today&rsquo;s list yet. Add the few things that would make today a good one.</p>
@@ -2218,16 +2220,44 @@ html[data-layout=rail] .lg-long{display:none}
 .launch button{font:700 13px/1 Georgia,serif;color:inherit;opacity:.5}
 .launch .ln-gpt{font:700 9px/1 system-ui,sans-serif;letter-spacing:.3px}
 .launch button:hover,.launch button:focus-visible{opacity:1}
+  /* End of a focus session */
+  .dial > div.done-mark { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 0 15%; text-align: center; opacity: 0; visibility: hidden; pointer-events: none; color: var(--ink); }
+  .done-mark strong { font-size: clamp(24px, 4.4vh, 40px); line-height: 1.05; font-weight: 700; letter-spacing: -.02em; }
+  .done-mark span { font-size: 15px; line-height: 1.35; font-weight: 500; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+  .done-mark em { font-style: normal; font-size: 13px; color: var(--muted); }
+  body.session-done .done-mark { opacity: 1; visibility: visible; animation: doneIn .45s cubic-bezier(.2,.9,.3,1.15) both; }
+  body.session-done .dial-mid { visibility: hidden; }
+  body.session-done .dial { animation: doneDial .7s cubic-bezier(.32,.72,0,1); }
+  body.session-done #ring { animation: doneRing .7s cubic-bezier(.32,.72,0,1) both; }
+  @keyframes doneIn { from { opacity: 0; transform: scale(.86); } }
+  @keyframes doneDial { 45% { transform: scale(1.025); } }
+  @keyframes doneRing { from { stroke-dashoffset: 289; } to { stroke-dashoffset: 0; } }
+  .add-typed { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 6px 12px; border: 0; border-radius: 999px; background: var(--accent, var(--focus)); color: var(--on-accent, #fff); font: 600 13px/1.2 inherit; font-family: inherit; cursor: pointer; }
+  .add-typed[hidden] { display: none; } .add-typed i { font-style: normal; opacity: .75; } .add-typed:hover i { opacity: 1; }
+  .add-typed:focus-visible { outline: 2px solid var(--accent, var(--focus)); outline-offset: 2px; }
+  li.all-done { list-style: none; display: grid; gap: 3px; padding: 18px 4px 14px; animation: allDone .28s ease-out; }
+  li.all-done strong { font-size: 20px; letter-spacing: -.01em; } li.all-done span { font-size: 13.5px; color: var(--muted); }
+  @keyframes allDone { from { opacity: 0; transform: translateY(6px); } }
+  #taskEmpty { flex: 0 0 auto; margin: 28px auto; max-width: 34ch; text-align: center; font-size: 14px; }
+  /* With a session running, the next task steps back to plain words; it comes forward again when you point at it. */
+  body.timer-running .now-next:not(:hover):not(:focus-visible) { opacity: .5; background: none; border-color: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  body.timer-running .now-next:not(:hover):not(:focus-visible) .now-next-pick { visibility: hidden; }
+  .now-next-title { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  /* One solid button in the list, the one that starts a session. Add fills in once there is something to add. */
+  .dtab.is-on, html[data-look] .dtab.is-on { background: color-mix(in srgb, var(--ink) 15%, transparent); color: var(--ink); }
+  #taskForm:has(#taskInput:placeholder-shown) button[type=submit] { background: color-mix(in srgb, var(--ink) 10%, transparent); color: var(--ink); box-shadow: none; }
+  @media (max-width: 600px), (max-height: 700px) { .lod { display: none; } }
+  @media (prefers-reduced-motion: reduce) { body.session-done .done-mark, body.session-done .dial, body.session-done #ring, li.all-done { animation: none; } }
 </style>
 
 
 <script>
 (function () {
-  var APP_VERSION = 117;          // build number: only for update checks, never shown
+  var APP_VERSION = 118;          // build number: only for update checks, never shown
   var VERSION_NAME = '1.2';       // what you see; tools/release.py sets both
   var UPDATE_BASE = 'https://raw.githubusercontent.com/jay1zzzo/tomato-timer/main';
   // Once per new version: say what changed. tools/release.py writes WHATS_NEW.
-  var WHATS_NEW = 'A study instrumental button in the bottom-left row, after Gmail: the music note opens your study mix on YouTube.';
+  var WHATS_NEW = 'Write tasks faster on your phone: an add box at the bottom, typed dates like fri 3pm, and swipes with undo. Syncing is safer, and focus sessions survive a reload.';
   // After an update: a short install screen (the steps really happened just before: the app downloaded the
   // new version, checked its signature and installed it), then a What's new card with the changes as points.
   (function () {
@@ -2315,7 +2345,7 @@ html[data-layout=rail] .lg-long{display:none}
   }
 
   function statusText(mode, running) {
-    var verb = running ? '' : 'Ready to ';
+    if (!running && state.secondsLeft < modeTotal()) return 'Paused';
     if (mode === 'focus') return running ? 'Focusing' : 'Ready to focus';
     return running ? 'On a break' : 'Ready for a break';
   }
@@ -3206,7 +3236,7 @@ html[data-layout=rail] .lg-long{display:none}
     bdSaveLocal();
   }
   function bdSaveLocal() { try { localStorage.setItem(BD_KEY, JSON.stringify(bdState)); } catch (e) {} }
-  function bdSave(it) { if (it) it.updated = Date.now(); bdSaveLocal(); if (typeof syncOn === 'function' && syncOn()) scheduleSync(); }
+  function bdSave(it) { if (it) it.updated = stamp(it); bdSaveLocal(); if (typeof syncOn === 'function' && syncOn()) scheduleSync(); }
   function bdPayload() { var by = function (a, b) { return a.id < b.id ? -1 : 1; }; return { v: 2, w: bdState.w, items: bdState.items.slice().sort(by), deleted: bdState.deleted.slice().sort(by) }; }
   function bdNorm(p) { try { var by = function (a, b) { return a.id < b.id ? -1 : 1; }; return JSON.stringify(p && Array.isArray(p.items) ? { i: p.items.slice().sort(by), d: (p.deleted || []).slice().sort(by) } : null); } catch (e) { return ''; } }
   function bdMerge(remote) {
@@ -3231,7 +3261,7 @@ html[data-layout=rail] .lg-long{display:none}
           return flReadB64(blob).then(function (b64) {
             return ghFetch('PUT', JSON.stringify({ message: 'Add board picture', content: b64 }), 'board/' + it.fid).then(function (res) {
               if (res.status === 401) throw fail('auth');
-              if (res.ok || res.status === 422) { it.remote = true; bdSaveLocal(); }
+              if (res.ok || res.status === 422) { it.remote = true; it.updated = stamp(it); bdSaveLocal(); }
               else if (res.status === 403) throw fail('forbidden');
               else if (res.status === 404) throw fail('norepo');
             });
@@ -3247,7 +3277,7 @@ html[data-layout=rail] .lg-long{display:none}
       if (res.status === 401) throw fail('auth');
       if (res.status === 403) throw fail('forbidden');
       if (!res.ok) throw fail('http');
-      return res.json().then(function (j) { var d = null; try { d = JSON.parse(b64dec(j.content)); } catch (e) {} return { sha: j.sha, data: d }; });
+      return readList(res, 'board.json', 'items');
     }).then(function (remote) {
       bdMerge(remote.data);
       return bdUploadPending().then(function () {
@@ -3785,7 +3815,9 @@ html[data-layout=rail] .lg-long{display:none}
 
     renderSeeds();
     syncPip();
+    if (sessionReady) saveSession();
   }
+  var sessionReady = false;   // nothing is saved until the last session has been read back
 
   function setMode(mode, resetTime) {
     if (mode === 'long') mode = 'short';   // no long break any more: one kind of break
@@ -3867,16 +3899,17 @@ html[data-layout=rail] .lg-long{display:none}
 
   function advance(completed) {
     var finishingFocus = state.mode === 'focus';
+    var did = finishingFocus && completed ? focusedTask() : null, mins = state.durations.focus;
     if (finishingFocus && completed) creditSession();
     chime(finishingFocus ? 'toBreak' : 'toFocus');
     notify(
       finishingFocus ? 'Focus session done' : 'Break’s over',
       finishingFocus ? 'Time for a break.' : 'Ready to focus again.'
     );
-    if (finishingFocus && completed) goHome(true);
     if (finishingFocus) {
       state.round += 1;
       setMode('short');
+      if (completed) sessionMoment(mins, did);
     } else {
       setMode('focus');
     }
@@ -3897,11 +3930,13 @@ html[data-layout=rail] .lg-long{display:none}
     var jumped = Math.abs(state.secondsLeft - 1 - left) > 1;   // the Mac slept or the window was held back
     state.secondsLeft = left;
     if (left <= 0) {
+      if (Date.now() - state.endAt > 600000) { overslept(); return; }
       advance(true);
-      if (state.running) { state.endAt = Date.now() + state.secondsLeft * 1000; ringSync(); }   // the next session starts now
+      if (state.running) { state.endAt = Date.now() + state.secondsLeft * 1000; ringSync(); saveSession(); }   // the next session starts now
       return;
     }
     if (jumped) ringSync();
+    if (left % 10 === 0) saveSession();
     if (!document.hidden) renderClock();
     syncPip();   // the floating timer still shows the time while the main window is hidden
   }
@@ -3909,6 +3944,48 @@ html[data-layout=rail] .lg-long{display:none}
     stopTick();
     state.endAt = Date.now() + state.secondsLeft * 1000;
     state.tick = setInterval(tickNow, 250);
+  }
+
+  // The end came and went more than ten minutes ago: the computer was asleep. That was not focus, so it is not counted,
+  // and nothing new starts by itself.
+  function overslept() {
+    var was = state.mode; state.running = false; stopTick(); setMode('focus');
+    if (was === 'focus') notify('Session stopped', 'The computer was asleep, so it was not counted.');
+  }
+  // The running session is saved, so a reload, a crash or an update does not lose it. Back within two minutes it carries
+  // on; after that it waits, paused at the last time seen.
+  var SESS_KEY = 'ketchup-session';
+  function saveSession() {
+    try {
+      if (!state.running && state.secondsLeft === modeTotal()) { localStorage.removeItem(SESS_KEY); return; }
+      localStorage.setItem(SESS_KEY, JSON.stringify({ mode: state.mode, round: state.round, adj: state.adj || 0, left: state.secondsLeft, running: state.running, endAt: state.running ? state.endAt : 0, at: Date.now() }));
+    } catch (e) {}
+  }
+  function restoreSession() {
+    var s = null; try { s = JSON.parse(localStorage.getItem(SESS_KEY) || 'null'); } catch (e) {}
+    if (!s || (s.mode !== 'focus' && s.mode !== 'short') || !(s.left > 0) || !(Date.now() - s.at < 12 * 3600000)) return false;
+    state.round = +s.round || 0; setMode(s.mode); state.adj = +s.adj || 0; state.secondsLeft = Math.min(modeTotal(), Math.round(s.left));
+    if (s.running && Date.now() - s.at < 120000 && s.endAt > Date.now()) { state.secondsLeft = Math.min(modeTotal(), Math.ceil((s.endAt - Date.now()) / 1000)); state.running = true; startTick(); }
+    render(); return true;
+  }
+
+  // The end of a focus session: for a moment the dial says what you just did, then the list opens for the break.
+  // Any click or key skips it. If the timer is not what you are looking at, it goes straight on.
+  var momentTimer = 0;
+  function sessionMoment(mins, t) {
+    var b = document.body, m = document.getElementById('doneMark');
+    if (!m || document.hidden || b.classList.contains('drawer-open') || busyElsewhere()) { goHome(true); return; }
+    m.innerHTML = ''; m.appendChild(el('strong', null, mins + (mins === 1 ? ' minute' : ' minutes')));
+    m.appendChild(el('span', null, t ? t.title : 'Done'));
+    if (t && t.sessions > 1) m.appendChild(el('em', null, t.sessions + ' sessions on this'));
+    b.classList.add('session-done');
+    var end = function () {
+      clearTimeout(momentTimer); document.removeEventListener('pointerdown', end, true); document.removeEventListener('keydown', end, true);
+      if (!b.classList.contains('session-done')) return;
+      b.classList.remove('session-done'); goHome(true);
+    };
+    document.addEventListener('pointerdown', end, true); document.addEventListener('keydown', end, true);
+    clearTimeout(momentTimer); momentTimer = setTimeout(end, 1900);
   }
 
   function toggleRunning() {
@@ -3972,7 +4049,91 @@ html[data-layout=rail] .lg-long{display:none}
   function byDue(a, b) { var x = dueOf(a), y = dueOf(b); return x < y ? -1 : x > y ? 1 : (a.dueTime || '') < (b.dueTime || '') ? -1 : (a.dueTime || '') > (b.dueTime || '') ? 1 : 0; }
   // Heading for a dated task waiting in Later: [label, style].
   function laterGroup(t) { var n = dueDays(t); return n <= 1 ? ['Tomorrow', 'soon'] : n <= 7 ? ['Next 7 days', 'week'] : ['Later on', 'far']; }
-  // ---- end of Ketchup core
+  // Reads a date and time typed into a task: "dentist fri 3pm", "tomorrow call mum", "rent 1 feb".
+// Returns null, or { title, due, time }. Only words at the very start or end count, so "Read Monday report" keeps its
+// words and gets no date. "sat", "sun", "mar" and other short words that mean something else need a hint next to them.
+function parseWhen(text) {
+  var src = String(text || '').replace(/\s+/g, ' ').trim(), s = src, due = '', time = '';
+  var DAY = '(sun(?:day)?|mon(?:day)?|tue(?:s|sday)?|wed(?:s|nesday)?|thu(?:r|rs|rsday)?|fri(?:day)?|sat(?:urday)?)';
+  var MON = '(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)';
+  var pad = function (n) { return String(n).padStart(2, '0'); };
+  // Tries a pattern at the end, then at the start, and takes it out of the text when the reader accepts it.
+  function take(re, fn) {
+    var m = new RegExp('(?:^|[\\s,]+)(?:' + re + ')[.!]?$', 'i').exec(s), rest = m && s.slice(0, m.index);
+    if (!m || !fn(m, true)) {
+      m = new RegExp('^(?:' + re + ')(?=[\\s,:]|$)[\\s,:]*', 'i').exec(s); rest = m && s.slice(m[0].length);
+      if (!m || !fn(m, false)) return false;
+    }
+    s = rest.trim(); return true;
+  }
+  function takeTime() {
+    if (time) return;
+    take('(?:at |by |@ ?)?(\\d{1,2})(?:[:.](\\d{2}))? ?(am|pm)', function (m) {
+      var h = +m[1], n = +(m[2] || 0); if (h < 1 || h > 12 || n > 59) return false;
+      time = pad(h % 12 + (/pm/i.test(m[3]) ? 12 : 0)) + ':' + pad(n); return true;
+    }) || take('(?:at |by |@ ?)?([01]?\\d|2[0-3]):([0-5]\\d)', function (m) { time = pad(+m[1]) + ':' + m[2]; return true; })
+      || take('(?:at |@ ?)(\\d{1,2})', function (m, atEnd) {      // "at 5" is the afternoon, "at 9" the morning
+        var h = +m[1]; if (!atEnd || h < 1 || h > 23) return false; time = pad(h < 8 ? h + 12 : h) + ':00'; return true;
+      }) || take('(?:at )?(noon|midday)', function () { time = '12:00'; return true; });
+  }
+  function takeDay() {
+    if (due) return;
+    take('(?:on |by |due )?(today|tonight|tomorrow|tomoz|tmrw|tmr|tmw)', function (m) { due = plusDays(/^to(day|night)/i.test(m[1]) ? 0 : 1); return true; })
+      || take('in (\\d{1,2}|a|an|one|two|three) (day|week)s?', function (m) {
+        var n = { a: 1, an: 1, one: 1, two: 2, three: 3 }[m[1].toLowerCase()] || +m[1]; due = plusDays(n * (/week/i.test(m[2]) ? 7 : 1)); return true;
+      }) || take('next week', function () { due = plusDays((8 - new Date().getDay()) % 7 || 7); return true; })
+      || take('(on |by |due |this |next )?' + DAY, function (m, atEnd) {
+        var w = m[2].toLowerCase(); if (!m[1] && !time && !atEnd && w.length < 6) return false;
+        if (!m[1] && !time && /^(sun|sat|wed)$/.test(w)) return false;
+        var add = (['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'].indexOf(w.slice(0, 3)) - new Date().getDay() + 7) % 7 || 7;
+        due = plusDays(add); return true;
+      }) || take('(?:on |by |due )?(?:the )?(\\d{1,2})(?:st|nd|rd|th)?(?: of)? ' + MON, function (m) { return date(+m[1], m[2]); })
+      || take('(?:on |by |due )?' + MON + ' (\\d{1,2})(?:st|nd|rd|th)?', function (m) { return date(+m[2], m[1]); });
+  }
+  function date(d, mon) {
+    var i = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'].indexOf(mon.slice(0, 3).toLowerCase());
+    var now = new Date(), x = new Date(now.getFullYear(), i, d);
+    if (d < 1 || x.getMonth() !== i) return false;
+    if (dayKey(x) < dayKey()) x = new Date(now.getFullYear() + 1, i, d);
+    if (x.getMonth() !== i) return false;
+    due = dayKey(x); return true;
+  }
+  takeTime(); takeDay(); takeTime();
+  if (!due && !time) return null;
+  if (!due) { var n = new Date(); due = plusDays(time <= pad(n.getHours()) + ':' + pad(n.getMinutes()) ? 1 : 0); }   // a time on its own: the next time it comes round
+  s = s.replace(/[\s,:\-]+$/, '').replace(/ (on|at|by)$/i, '');
+  return s ? { title: s, due: due, time: time } : null;
+}
+// The time to put on a change. Never older than the copy being changed, so a device whose clock runs slow still wins
+// with an edit or a deletion made after it saw the other one.
+function stamp(t) { return Math.max(Date.now(), ((t && t.updated) || 0) + 1); }
+// One finished focus session. It only nudges the time, so it can never beat a real edit made on another device
+// (mergeTasks carries the count over to whichever copy wins).
+function addSession(t) { t.sessions = (t.sessions || 0) + 1; t.updated = (t.updated || 0) + 1; }
+// Joins this device's tasks with the ones in the file. The newest edit of each task wins; deletions are remembered for
+// over a year, so a device that was away for months does not bring deleted tasks back. Tasks already on this device keep
+// the same object, updated in place, so an editor that is open on one is never left holding a dead copy.
+function mergeTasks(tasks, deleted, remote) {
+  var ok = function (t) { return t && typeof t.id === 'string' && typeof t.title === 'string'; };
+  var tombs = {}, map = {}, order = [], cutoff = Date.now() - 400 * 86400000;
+  (deleted || []).concat(remote && Array.isArray(remote.deleted) ? remote.deleted : []).forEach(function (d) {
+    if (d && typeof d.id === 'string') tombs[d.id] = Math.max(tombs[d.id] || 0, d.updated || 0);
+  });
+  tasks.forEach(function (t) { if (ok(t) && !map[t.id]) { map[t.id] = t; order.push(t.id); } });
+  (remote && Array.isArray(remote.tasks) ? remote.tasks : []).forEach(function (r) {
+    if (!ok(r)) return;
+    var t = map[r.id];
+    if (!t) { map[r.id] = r; order.push(r.id); return; }
+    var n = Math.max(t.sessions || 0, r.sessions || 0);
+    if ((r.updated || 0) > (t.updated || 0)) { Object.keys(t).forEach(function (k) { delete t[k]; }); Object.keys(r).forEach(function (k) { t[k] = r[k]; }); }
+    if (n > (t.sessions || 0)) { t.sessions = n; t.updated = (t.updated || 0) + 1; }
+  });
+  return {
+    tasks: order.map(function (id) { return map[id]; }).filter(function (t) { return !(tombs[t.id] !== undefined && tombs[t.id] >= (t.updated || 0)); }),
+    deleted: Object.keys(tombs).filter(function (id) { return tombs[id] > cutoff; }).map(function (id) { return { id: id, updated: tombs[id] }; })
+  };
+}
+// ---- end of Ketchup core
   // @core-end
   // A dated task parked in Later shows in Today on its day (and stays there while overdue). Decided here, not saved.
   function pinnedToday(t) { var d = dueOf(t); return !!d && d <= dayKey(); }
@@ -4003,7 +4164,7 @@ html[data-layout=rail] .lg-long{display:none}
         });
         tasksState.focusId = raw.focusId || null;
         tasksState.deleted = Array.isArray(raw.deleted) ? raw.deleted : [];
-        tasksState.tasks.forEach(function (t) { if (!t.updated) t.updated = Date.now(); });
+        tasksState.tasks.forEach(function (t) { if (!t.updated) t.updated = stamp(t); });
       }
     } catch (e) {}
     var f = focusedTask();
@@ -4014,8 +4175,7 @@ html[data-layout=rail] .lg-long{display:none}
     var t = focusedTask();
     if (!t) return;
     if (t.remId === LEARN_ID) { learnFinished(); deleteTask(t.id, true); return; }   // a finished Learning session is today's learning done
-    t.sessions = (t.sessions || 0) + 1;
-    t.updated = Date.now();
+    addSession(t);
     saveTasks();
     renderTasks();
   }
@@ -4074,6 +4234,8 @@ html[data-layout=rail] .lg-long{display:none}
     var showing = !document.getElementById('addWhen').hidden;
     var due = showing ? document.getElementById('addDue').value : '', time = showing ? document.getElementById('addDueTime').value : '';
     var t = { id: newId(), title: title, done: false, day: dayKey(), sessions: 0, updated: Date.now(), later: drawerTab !== 'today', starred: newStar };
+    var typed = showing || typedOff ? null : parseWhen(title);   // "dentist fri 3pm"
+    if (typed) { t.title = typed.title; due = typed.due; time = typed.time; }
     setDue(t, due, time);
     tasksState.tasks.push(t);
     setNewStar(false);
@@ -4083,6 +4245,13 @@ html[data-layout=rail] .lg-long{display:none}
     // The date decides the list. If that is not the tab you are on, say where the task went.
     var there = isLater(t) ? 'later' : 'today';
     if (there !== drawerTab) showAddNote(there === 'later' ? 'Added to Later. It moves to Today on ' + dlStamp(dueOf(t), '') + '.' : 'Added to Today.');
+  }
+  // Shows the date read from what you are typing. Clicking it keeps the words as they are, with no date.
+  var typedOff = false;
+  function paintTyped() {
+    var v = els.taskInput.value; if (!v) typedOff = false;
+    var r = typedOff || !document.getElementById('addWhen').hidden ? null : parseWhen(v), b = document.getElementById('addTyped');
+    b.hidden = !r; if (r) b.firstChild.textContent = dueLabel({ due: r.due, dueTime: r.time });
   }
   var addNoteTimer = null;
   function showAddNote(msg) {
@@ -4099,7 +4268,7 @@ html[data-layout=rail] .lg-long{display:none}
     t.done = done;
     t.doneDay = done ? dayKey() : null;
     t.completedAt = done ? Date.now() : null;
-    t.updated = Date.now();
+    t.updated = stamp(t);
     if (done && t.remId === LEARN_ID) { learnFinished(); deleteTask(id, true); return; }
     if (done && tasksState.focusId === id) tasksState.focusId = null;
     saveTasks();
@@ -4121,7 +4290,7 @@ html[data-layout=rail] .lg-long{display:none}
     if (!u) { if (t) t.classList.remove('show'); return; }
     if (u.kind === 'dl') { if (!dlUndo(u)) return doUndo(); }
     else if (u.kind === 'task') {
-      u.item.updated = Date.now();
+      u.item.updated = stamp(u.item);
       tasksState.deleted = (tasksState.deleted || []).filter(function (d) { return d.id !== u.item.id; });
       tasksState.tasks.splice(Math.min(u.index, tasksState.tasks.length), 0, u.item);
       saveTasks(); renderTasks();
@@ -4142,8 +4311,9 @@ html[data-layout=rail] .lg-long{display:none}
   function deleteTask(id, quiet) {
     var idx = tasksState.tasks.findIndex(function (t) { return t.id === id; });
     if (idx >= 0 && !quiet) { undoStack.push({ kind: 'task', item: tasksState.tasks[idx], index: idx }); if (undoStack.length > 10) undoStack.shift(); showUndo('Task deleted'); }
+    var at = stamp(tasksState.tasks[idx]); if (idx >= 0) tasksState.tasks[idx].updated = at;
     tasksState.tasks = tasksState.tasks.filter(function (t) { return t.id !== id; });
-    tasksState.deleted = (tasksState.deleted || []).concat([{ id: id, updated: Date.now() }]);
+    tasksState.deleted = (tasksState.deleted || []).concat([{ id: id, updated: at }]);
     if (tasksState.focusId === id) tasksState.focusId = null;
     saveTasks();
     renderTasks();
@@ -4154,7 +4324,7 @@ html[data-layout=rail] .lg-long{display:none}
     if (!t) return;
     if (dueOf(t)) return; // a dated task's list follows its date (star it to keep a future one in Today)
     t.later = later;
-    t.updated = Date.now();
+    t.updated = stamp(t);
     if (later && tasksState.focusId === id) tasksState.focusId = null;
     saveTasks();
     renderTasks();
@@ -4164,7 +4334,7 @@ html[data-layout=rail] .lg-long{display:none}
     var t = findTask(id);
     if (!t) return;
     t.starred = !t.starred;
-    t.updated = Date.now();
+    t.updated = stamp(t);
     saveTasks();
     renderTasks();
   }
@@ -4232,7 +4402,7 @@ html[data-layout=rail] .lg-long{display:none}
     if (!t) {
       t = { id: newId(), title: title, done: false, day: dayKey(), sessions: 0, updated: Date.now(), later: false, remId: LEARN_ID };
       tasksState.tasks.push(t);
-    } else if (t.title !== title || t.later || dueOf(t)) { t.title = title; t.later = false; setDue(t, '', ''); t.updated = Date.now(); }
+    } else if (t.title !== title || t.later || dueOf(t)) { t.title = title; t.later = false; setDue(t, '', ''); t.updated = stamp(t); }
     focusOn(t.id);
   }
   function learnFinished() {
@@ -4330,42 +4500,35 @@ html[data-layout=rail] .lg-long{display:none}
 
   // Newest edit to each task wins; deletions are remembered so a deleted task doesn't come back.
   function mergeRemote(remote) {
-    var rt = remote && Array.isArray(remote.tasks) ? remote.tasks : [];
-    var rd = remote && Array.isArray(remote.deleted) ? remote.deleted : [];
-    var tombs = {}, map = {}, today = dayKey(), cutoff = Date.now() - 60 * 86400000;
-    (tasksState.deleted || []).concat(rd).forEach(function (d) {
-      if (d && typeof d.id === 'string') tombs[d.id] = Math.max(tombs[d.id] || 0, d.updated || 0);
-    });
-    tasksState.tasks.concat(rt).forEach(function (t) {
-      if (!t || typeof t.id !== 'string' || typeof t.title !== 'string') return;
-      if (!map[t.id] || (t.updated || 0) > (map[t.id].updated || 0)) map[t.id] = t;
-    });
-    var out = [];
-    Object.keys(map).forEach(function (id) {
-      var t = map[id];
-      if (tombs[id] !== undefined && tombs[id] >= (t.updated || 0)) return;
-      out.push(t);
-    });
-    tasksState.tasks = out;
-    tasksState.deleted = Object.keys(tombs).filter(function (id) { return tombs[id] > cutoff; })
-      .map(function (id) { return { id: id, updated: tombs[id] }; });
+    var was = norm(syncPayload()), j = mergeTasks(tasksState.tasks, tasksState.deleted, remote);
+    tasksState.tasks = j.tasks; tasksState.deleted = j.deleted;
+    if (norm(syncPayload()) === was) return;
     var f = focusedTask();
     if (!f || f.done) tasksState.focusId = null;
     saveTasksLocal();
-    renderTasks();
+    // Never redraw the list under your cursor: both editors redraw it themselves when they close.
+    if (editingId || dateEditingId) renderNow(); else renderTasks();
   }
 
+  // Reads one of the list files. If it cannot be read, the sync stops there: carrying on would replace everybody's list
+  // with this device's copy. GitHub leaves the content out of big files (over 1 MB), so those are fetched as plain text.
+  function readList(res, file, key) {
+    return res.json().then(function (j) {
+      var text = j.content ? Promise.resolve(b64dec(j.content)) : ghFetch('GET', null, file, 'application/vnd.github.raw+json').then(function (r) { if (!r.ok) throw fail('http'); return r.text(); });
+      return text.then(function (s) {
+        var d = null; try { d = JSON.parse(s); } catch (e) {}
+        if (!d || !Array.isArray(d[key])) throw fail('unreadable');
+        return { sha: j.sha, data: d };
+      });
+    });
+  }
   function syncOnce(attempt) {
     return ghFetch('GET').then(function (res) {
       if (res.status === 404) return { sha: null, data: null };
       if (res.status === 401) throw fail('auth');
       if (res.status === 403) throw fail('forbidden');
       if (!res.ok) throw fail('http');
-      return res.json().then(function (j) {
-        var data = null;
-        try { data = JSON.parse(b64dec(j.content)); } catch (e) {}
-        return { sha: j.sha, data: data };
-      });
+      return readList(res, 'tasks.json', 'tasks');
     }).then(function (remote) {
       var before = norm(remote.data);
       mergeRemote(remote.data);
@@ -4431,6 +4594,7 @@ html[data-layout=rail] .lg-long{display:none}
       if (c === 'auth') setSyncStatus('GitHub rejected the token. Make a new one and paste it again.', 'bad');
       else if (c === 'forbidden') setSyncStatus('GitHub refused access. Check the token can read and write this repo’s contents.', 'bad');
       else if (c === 'norepo') setSyncStatus('Couldn’t find that repo. Check the name, and that the token has access to it.', 'bad');
+      else if (c === 'unreadable') setSyncStatus('GitHub’s copy could not be read, so nothing was changed there. It will retry.', 'bad');
       else if (c === 'conflict') setSyncStatus('Two changes collided. It will retry shortly.', 'bad');
       else setSyncStatus('Offline or GitHub unreachable. It will retry.', 'bad');
     }).then(function () {
@@ -4539,14 +4703,14 @@ html[data-layout=rail] .lg-long{display:none}
       title.addEventListener('change', function () {
         var v = title.value.trim();
         if (!v) { title.value = t.title; return; }
-        t.title = v; t.updated = Date.now(); saveTasks(); renderTasks();
+        t.title = v; t.updated = stamp(t); saveTasks(); renderTasks();
       });
       var meta = el('div', 'hist-meta');
       var date = document.createElement('input');
       date.type = 'date'; date.value = k; date.setAttribute('aria-label', 'Date finished');
       date.addEventListener('change', function () {
         if (!date.value) { date.value = doneDayOf(t); return; }
-        t.doneDay = date.value; t.updated = Date.now(); saveTasks(); renderTasks(); renderHistory();
+        t.doneDay = date.value; t.updated = stamp(t); saveTasks(); renderTasks(); renderHistory();
       });
       meta.appendChild(date);
       var bits = [];
@@ -4659,7 +4823,7 @@ html[data-layout=rail] .lg-long{display:none}
     var t = findTask(id);
     editingId = null;
     var v = (value || '').trim();
-    if (t && v && v !== t.title) { t.title = v; t.updated = Date.now(); saveTasks(); }
+    if (t && v && v !== t.title) { t.title = v; t.updated = stamp(t); saveTasks(); }
     renderTasks();
   }
 
@@ -4868,7 +5032,7 @@ html[data-layout=rail] .lg-long{display:none}
     var clear = el('button', 'when-clear', dueOf(t) ? 'No date' : 'Cancel'); clear.type = 'button';
     var done = function (due, time) {
       dateEditingId = null;
-      if ((due || '') !== dueOf(t) || (due && (time || '') !== (t.dueTime || ''))) { setDue(t, due, time); t.updated = Date.now(); saveTasks(); }
+      if ((due || '') !== dueOf(t) || (due && (time || '') !== (t.dueTime || ''))) { setDue(t, due, time); t.updated = stamp(t); saveTasks(); }
       renderTasks();
     };
     save.addEventListener('click', function () { done(d.value, tm.value); });
@@ -5247,7 +5411,7 @@ html[data-layout=rail] .lg-long{display:none}
   function dlReopen(t, made) {
     if (!made) { setDone(t.id, false); return; }
     tasksState.tasks = tasksState.tasks.filter(function (x) { return x.id !== t.id; });
-    tasksState.deleted = (tasksState.deleted || []).concat([{ id: t.id, updated: Date.now() }]);
+    tasksState.deleted = (tasksState.deleted || []).concat([{ id: t.id, updated: stamp(t) }]);
     if (tasksState.focusId === t.id) tasksState.focusId = null;
     saveTasks(); renderTasks();
   }
@@ -5273,9 +5437,9 @@ html[data-layout=rail] .lg-long{display:none}
         var t = findTask(rec.t);
         if (t && rec.made) {
           tasksState.tasks = tasksState.tasks.filter(function (x) { return x.id !== t.id; });
-          tasksState.deleted = (tasksState.deleted || []).concat([{ id: t.id, updated: Date.now() }]);
+          tasksState.deleted = (tasksState.deleted || []).concat([{ id: t.id, updated: stamp(t) }]);
           touched = true;
-        } else if (t && t.done) { t.done = false; t.doneDay = null; t.completedAt = null; t.updated = Date.now(); touched = true; }
+        } else if (t && t.done) { t.done = false; t.doneDay = null; t.completedAt = null; t.updated = stamp(t); touched = true; }
       }
       if (u.was[i]) dlTidy[k] = u.was[i]; else delete dlTidy[k];
       did++; title = row.d.title;
@@ -5332,16 +5496,24 @@ html[data-layout=rail] .lg-long{display:none}
       e.preventDefault(); dlTakeOff([li.dataset.key]);
     });
     // "Tomorrow" becomes "Today" at midnight, and a timed one turns red when its time passes, without waiting for a click.
-    var stale = function () { if (!document.hidden && !dlPending && dlSigNow() !== dlSig) renderDeadlines(); };
+    var stale = function () { if (!document.hidden && !dlPending && dlSigNow() !== dlSig) renderDeadlines(); newDay(); };
     setInterval(stale, 30000);
     document.addEventListener('visibilitychange', stale);
     // Another window of the app on this device changed what is taken off: follow it.
     window.addEventListener('storage', function (e) { if (e.key === DL_TIDY_KEY) { dlTidy = dlLoadTidy(); renderDeadlines(); } });
   })();
 
+  // After midnight the list moves on by itself: finished tasks clear out, today's dated ones come in, the date changes.
+  var drawnDay = '';
+  function newDay() {
+    if (document.hidden || drawnDay === dayKey() || taskDragging || editingId || dateEditingId) return;
+    renderTasks(); els.drawerDate.textContent = new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' });
+  }
+
   function renderList() {
     dlOpenCache = null;
     if (taskDragging) return;
+    drawnDay = dayKey();
     renderDeadlines();
     els.taskList.innerHTML = '';
     syncAddWhen();
@@ -5370,6 +5542,12 @@ html[data-layout=rail] .lg-long{display:none}
       if (nextT) order = [nextT].concat(order.filter(function (t) { return t !== nextT; }));
       order.forEach(put);
       if (nextT) markNext(els.taskList.querySelector('li.task[data-id="' + nextT.id + '"]'), nextT, order.length - 1);
+    }
+    if (drawerTab === 'today' && done.length && !open.length) {
+      var ses = done.reduce(function (n, t) { return n + (t.sessions || 0); }, 0), all = el('li', 'all-done');
+      all.appendChild(el('strong', null, 'All done for today'));
+      all.appendChild(el('span', null, done.length + (done.length === 1 ? ' task' : ' tasks') + (ses ? ', ' + ses + (ses === 1 ? ' focus session' : ' focus sessions') : '')));
+      els.taskList.appendChild(all);
     }
     done.forEach(put);
     els.taskEmpty.hidden = pool.length > 0;
@@ -5538,9 +5716,12 @@ html[data-layout=rail] .lg-long{display:none}
     var title = els.taskInput.value.trim();
     if (!title) return;
     addTask(title);
-    els.taskInput.value = '';
+    els.taskInput.value = ''; paintTyped();
     els.taskInput.focus();
   });
+  els.taskInput.addEventListener('input', paintTyped);
+  document.getElementById('addTyped').addEventListener('click', function () { typedOff = true; paintTyped(); els.taskInput.focus(); });
+  document.getElementById('addDate').addEventListener('click', function () { setTimeout(paintTyped, 0); });
   document.getElementById('tabToday').addEventListener('click', function () { setTab('today'); });
   document.getElementById('tabLater').addEventListener('click', function () { setTab('later'); });
   // Left and Right (Home and End) move between the two tabs, as tabs do everywhere else.
@@ -5649,6 +5830,8 @@ html[data-layout=rail] .lg-long{display:none}
   initSettingsFold();
   initSync();
   initHistory();
-  goHome(true);
+  if (!state.running && state.mode === 'focus') { state.secondsLeft = modeTotal(); render(); }   // your saved session length
+  var resumed = restoreSession(); sessionReady = true;
+  if (!(resumed && state.running)) goHome(true);
 })();
 </script>

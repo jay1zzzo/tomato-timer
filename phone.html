@@ -195,7 +195,6 @@ applyLook();
   html[data-look=glass] :is(li:not(.uphead), .tabs, .dlbox) { border-radius: 18px; }
   html[data-look=glass] .tab { border-radius: 14px; }
   html[data-look=glass] .tsheet { border-radius: 24px; }
-  html[data-look=glass] .addbar { box-shadow: 0 10px 28px rgba(8,20,70,.35); }
   html[data-look=kitchen] { --bg:#e4e8eb; --surface:#f3f5f7; --ink:#12161a; --muted:#56606a; --line:#c7ced5; --accent:#d3241c; --on-accent:#fff; --accent-ink:#b81d16; --ok:#17768a; --bad:#b81d16; --overdue:#b81d16; --soon:#c9660f; }
   html[data-look=kitchen][data-mode=dark] { --bg:#13161a; --surface:#1b2025; --ink:#f0f3f5; --muted:#9aa5b0; --line:#323a42; --accent:#ff4a3d; --on-accent:#150605; --accent-ink:#ff6a5f; --ok:#4fb9cd; --bad:#ff7a7a; --overdue:#ff4a3d; --soon:#ff9b3d; }
   html[data-look=kitchen] h1 { font-family: "DIN Condensed", "Avenir Next Condensed", "Arial Narrow", sans-serif; font-size: 38px; font-weight: 700; letter-spacing: 0; }
@@ -213,15 +212,6 @@ applyLook();
   .lk.on { border-color: var(--accent); }
 
   /* Add bar, plain rows and the task window */
-  /* Add: a round button that floats at the bottom left, where a thumb reaches it easily. */
-  .addbar { position: fixed; z-index: 15; left: max(16px, calc(50% - 264px)); bottom: calc(env(safe-area-inset-bottom) + 18px); display: flex; align-items: center; gap: 8px; height: 56px; padding: 0 22px 0 18px; border: 0; border-radius: 28px; font-size: 16px; font-weight: 700; color: var(--on-accent); background: var(--accent); box-shadow: 0 6px 18px rgba(0,0,0,.28); }
-  .addbar .plus { font-size: 26px; line-height: 1; font-weight: 400; margin-top: -2px; }
-  .addbar:active { transform: scale(.96); }
-  body { padding-bottom: calc(env(safe-area-inset-bottom) + 96px); }
-  body.noscroll .addbar, body:has(.hist.on) .addbar, body:has(.bdp.on) .addbar, body:has(.sheet.on) .addbar { visibility: hidden; }
-  html[data-look=tomato]:not([data-mode=dark]) .addbar { box-shadow: 0 5px 0 rgba(0,0,0,.18), 0 8px 20px rgba(80,10,0,.25); }
-  html[data-look=kitchen] .addbar { border-radius: 6px; }
-  html[data-look=mono] .addbar { border-radius: 0; box-shadow: none; outline: 2px solid var(--bg); }
   li { padding: 6px 6px 6px 12px; gap: 6px; align-items: center; }
   .tbody { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 7px; padding: 10px 6px; background: none; border: 0; color: inherit; text-align: left; }
   .tbody .t { width: 100%; }
@@ -340,11 +330,115 @@ applyLook();
   .sw i { width: 34px; height: 34px; border-radius: 50%; display: block; border: 1px solid var(--line); }
   .sw.on { border-color: var(--accent); color: var(--ink); }
   .sheet .seg { margin-bottom: 4px; }
+  /* Focus timer: optional, on its own screen, opened from the bottom of the page. The pill shows only while one is running. */
+  .fpill { display: block; width: 100%; min-height: 44px; margin-bottom: 12px; border: 1px solid rgba(255,59,85,.45); border-radius: 14px; background: #14070a; color: #ff9aa7; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .fpill.brk { border-color: rgba(111,220,174,.4); background: #07130f; color: #6fdcae; }
+
+  .fv { --r: #ff3b55; --rsoft: rgba(255,59,85,.5); position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column; align-items: center; color: #fff; background: radial-gradient(90% 55% at 50% 40%, #1c060b 0%, #0a0406 60%, #050304 100%); padding: calc(env(safe-area-inset-top) + 8px) 20px calc(env(safe-area-inset-bottom) + 22px); transform: translateY(100%); visibility: hidden; transition: transform .42s cubic-bezier(.32,.72,0,1), visibility 0s .42s; overscroll-behavior: contain; }
+  .fv.brk { --r: #6fdcae; --rsoft: rgba(111,220,174,.35); background: radial-gradient(90% 55% at 50% 40%, #0a1d17 0%, #06100d 60%, #040807 100%); }
+  .fv.on { transform: none; visibility: visible; transition: transform .42s cubic-bezier(.32,.72,0,1), visibility 0s; }
+  .fv-top { width: 100%; touch-action: none; display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; min-height: 52px; }
+  .fv-top button { width: 48px; height: 48px; border: 0; background: none; color: rgba(255,255,255,.75); display: flex; align-items: center; justify-content: center; }
+  .fv-kind { text-align: center; font-size: 16px; font-weight: 700; color: var(--r); }
+  .fv-mid { flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: min(34px, 4vh); }
+  .fv-dial { position: relative; width: min(82vw, 48vh, 360px); aspect-ratio: 1; padding: 0; border: 0; background: none; color: #fff; border-radius: 50%; }
+  .fv-dial::after { content: ''; position: absolute; inset: 3.2%; border-radius: 50%; box-shadow: 0 0 34px var(--rsoft), inset 0 0 26px rgba(255,59,85,.16); opacity: .8; pointer-events: none; transition: opacity .3s; }
+  .fv.brk .fv-dial::after { box-shadow: 0 0 30px var(--rsoft); }
+  .fv.paused .fv-dial::after { opacity: .15; }
+  .fv-dial:focus { outline: none; } .fv-dial:focus-visible { outline: 2px solid rgba(255,255,255,.35); outline-offset: 8px; }
+  .fv-dial svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .fv-dial .trk { fill: none; stroke: rgba(255,255,255,.1); stroke-width: 1; }
+  .fv-dial .prg { fill: none; stroke: var(--r); stroke-width: 2; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; }
+  .fv.paused .prg { opacity: .5; }
+  .fv-dial .tk line { stroke: rgba(255,255,255,.34); stroke-width: .5; } .fv-dial .tk line.maj { stroke: #fff; stroke-width: .9; }
+  .fv.light .tk line { animation: fvTick .22s both; animation-delay: calc(var(--i) * 11ms); }
+  @keyframes fvTick { from { opacity: 0; } }
+  .fv-num { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .fv-time { font-size: min(21vw, 12.5vh, 92px); line-height: 1; font-weight: 600; letter-spacing: -.035em; font-variant-numeric: tabular-nums; text-shadow: 0 0 26px var(--rsoft); }
+  .fv.paused .fv-time { opacity: .6; text-shadow: none; }
+  .fv-hint { margin-top: 10px; font-size: 14px; color: rgba(255,255,255,.62); }
+  .fv-keys { width: 100%; max-width: 400px; display: flex; gap: 10px; }
+  .fv-keys button { flex: 1; min-height: 56px; border-radius: 14px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.07); color: #fff; font-size: 16px; font-weight: 600; padding: 0 8px; }
+  .fv-keys button.main { flex: 1.5; border-color: var(--r); background: color-mix(in srgb, var(--r) 16%, transparent); }
+  /* The end of a session: the ring closes, the number becomes a tick, and it is over in just over a second. */
+  .fv.fin .prg { stroke-width: 3; animation: fvClose .7s cubic-bezier(.32,.72,0,1) both; }
+  @keyframes fvClose { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+  .fv.fin .fv-dial::after { animation: fvGlow 1.1s ease-out both; }
+  @keyframes fvGlow { 0% { opacity: .2; } 55% { opacity: 1; transform: scale(1.035); } 100% { opacity: .7; transform: none; } }
+  .fv.fin .fv-time { animation: fvPop .45s .45s cubic-bezier(.2,.9,.3,1.2) both; }
+  @keyframes fvPop { from { opacity: 0; transform: scale(.7); } }
+
+  /* Quick capture: one box at the bottom, under the thumb. */
+  .cap { display: block; position: fixed; z-index: 18; left: 0; right: 0; bottom: 0; max-width: 560px; margin: 0 auto !important; padding: 8px 12px calc(env(safe-area-inset-bottom) + 10px); }
+  .cap::before { content: ''; position: absolute; z-index: -1; inset: -26px -400px 0; background: linear-gradient(to bottom, transparent, var(--dock, var(--bg)) 34px); pointer-events: none; }
+  .cap.kb { padding-bottom: 8px; }
+  .cap-row { display: flex; align-items: flex-end; gap: 6px; padding: 5px; border-radius: 27px; background: var(--capbg, var(--surface)); border: 1px solid var(--line); box-shadow: 0 6px 22px rgba(0,0,0,.18); }
+  .cap.open .cap-row { border-color: var(--accent); }
+  #capText { flex: 1; min-width: 0; display: block; resize: none; border: 0; background: none; color: var(--ink); font: inherit; font-size: 17px; line-height: 24px; padding: 10px 4px 10px 15px; max-height: 132px; }
+  #capText:focus { outline: none; } #capText::placeholder { color: var(--muted); opacity: 1; }
+  .cap-go { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--accent); color: var(--on-accent); transition: transform .12s ease-out, opacity .15s; }
+  .cap-go:disabled { opacity: .35; } .cap-go:active { transform: scale(.9); }
+  .cap-opts { display: none; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -12px 8px; padding: 0 12px; }
+  .cap-opts::-webkit-scrollbar { display: none; }
+  .cap.open .cap-opts { display: flex; }
+  .cap-opts > * { position: relative; flex: none; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--capbg, var(--surface)); color: var(--ink); font-size: 15px; font-weight: 600; white-space: nowrap; transition: transform .12s ease-out; }
+  .cap-opts > *:active { transform: scale(.95); }
+  .cap-opts > .on, .cap-opts > .typed { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .cap-opts > #capStar { font-size: 19px; padding: 0 13px; } .cap-opts > #capStar.on { background: #ffc83d; border-color: #ffc83d; color: #2b1d00; }
+  .cap-opts:has(#capTyped:not([hidden])) [data-c] { display: none; }
+  .cap-opts input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; }
+  .cap-bg { position: fixed; inset: 0; z-index: 17; background: rgba(0,0,0,.35); opacity: 0; visibility: hidden; transition: opacity .2s, visibility 0s .2s; }
+  .cap-bg.on { opacity: 1; visibility: visible; transition: opacity .2s, visibility 0s; }
+  html { --capbg: #2a241c; } html[data-mode=light] { --capbg: #fff; }
+  html[data-look=studio][data-mode=dark] { --capbg: #24282d; } html[data-look=tomato] { --capbg: #b83522; } html[data-look=tomato][data-mode=dark] { --capbg: #40231c; }
+  html[data-look=glass] { --capbg: #3f6bd0; --dock: #1f4db8; } html[data-look=glass][data-mode=dark] { --capbg: #1c2338; --dock: #0a0e1b; }
+  html[data-look=kitchen][data-mode=dark] { --capbg: #20262c; } html[data-look=garden][data-mode=dark] { --capbg: #233025; } html[data-look=mono][data-mode=dark] { --capbg: #161616; }
+  body.noscroll .cap, body:has(.hist.on) .cap, body:has(.bdp.on) .cap, body:has(.sheet.on) .cap { visibility: hidden; }
+  body { padding-bottom: calc(env(safe-area-inset-bottom) + 104px); }
+  body.capping .undo { bottom: auto; top: calc(env(safe-area-inset-top) + 10px); }
+  .upd-note { bottom: calc(env(safe-area-inset-bottom) + 84px); }
+  @keyframes rowIn { from { opacity: 0; transform: translateY(14px); } }
+  li.fresh { animation: rowIn .34s cubic-bezier(.32,.72,0,1); }
+  .alert { margin: 0 0 12px; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--bad); color: var(--ink); font-size: 14px; line-height: 1.4; }
+  .more { display: flex; justify-content: center; gap: 8px; margin-top: 18px; } .more .link { color: var(--muted); font-weight: 600; font-size: 14px; padding: 0 12px; }
+  /* Easier to hit and to read */
+  .tab { min-height: 44px; } .seg button { min-height: 40px; } .link { min-height: 44px; } .quick button { min-height: 44px; }
+  .chk { width: 44px; height: 44px; margin: 0 -6px 0 -8px; border: 0; background: none; position: relative; }
+  .chk::before { content: ''; position: absolute; inset: 8px; border-radius: 50%; border: 2px solid var(--muted); box-sizing: border-box; }
+  .chk span { position: relative; } li.done .chk { background: none; } li.done .chk::before { background: var(--ok); border-color: var(--ok); }
+  .chip { font-weight: 600; }
+  html[data-mode=dark] .chip:is(.u-overdue, .u-soon) { color: #1c0d00; }
+  html[data-mode=light]:not([data-look=tomato]) .chip.u-soon { background: #a35200; border-color: #a35200; }
+  html[data-look=glass] .sheet { background: var(--sheet); -webkit-backdrop-filter: blur(30px) saturate(170%); backdrop-filter: blur(30px) saturate(170%); }
+  html[data-look=glass][data-mode=dark] .sheet, html[data-look=glass][data-mode=dark] .tsheet { background: rgba(16,22,42,.96); }
+
+  /* Swipe a row: right ticks it off, left moves it to Later (or back to Today). Both can also be done with taps. */
+  #list > li:not(.uphead) { position: relative; touch-action: pan-y; }
+  .swbg { position: absolute; inset: 0; border-radius: inherit; display: flex; align-items: center; padding: 0 20px; font-weight: 700; font-size: 15px; opacity: 0; pointer-events: none; }
+  li.swiping > .chk, li.swiping > .tbody, li.swiping > .st { transform: translateX(var(--sx, 0)); }
+  li.swiping .swbg { opacity: 1; } .swbg.r { background: var(--ok); color: #06130c; } .swbg.l { background: var(--soon); color: #1c0d00; justify-content: flex-end; }
+  li.settle > * { transition: transform .32s cubic-bezier(.32,.72,0,1); }
+  .undo { position: fixed; z-index: 40; left: 16px; right: 16px; bottom: calc(env(safe-area-inset-bottom) + 86px); max-width: 420px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 50px; padding: 0 6px 0 18px; border-radius: 16px; background: rgba(22,24,32,.96); color: #fff; font-size: 15px; box-shadow: 0 10px 30px rgba(0,0,0,.35); transform: translateY(16px); opacity: 0; visibility: hidden; transition: transform .28s cubic-bezier(.32,.72,0,1), opacity .2s, visibility 0s .28s; }
+  .undo.on { transform: none; opacity: 1; visibility: visible; transition: transform .28s cubic-bezier(.32,.72,0,1), opacity .2s, visibility 0s; }
+  .undo span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .undo button { flex: none; min-height: 44px; padding: 0 14px; border: 0; background: none; color: #8cc4ff; font-weight: 700; }
+  /* Press feedback on touch-down */
+  .fv-keys button, .tab, .quick button, .chk, .st, .ts-foot .add, .fv-dial { transition: transform .12s ease-out; }
+  .fv-keys button:active, .quick button:active, .ts-foot .add:active { transform: scale(.96); } .chk:active, .st:active { transform: scale(.86); } .fv-dial:active { transform: scale(.985); }
+  .grab { position: absolute; top: 5px; left: 50%; width: 36px; height: 5px; margin-left: -18px; border-radius: 3px; background: color-mix(in srgb, currentColor 30%, transparent); }
+  .ts-head, .sheet > h2 { position: relative; touch-action: none; } .ts-head { padding-top: 16px; }
+  @media (prefers-reduced-motion: reduce) {
+    .fv, .fv.on, .undo, .undo.on, li.settle > * { transition: opacity .2s; }
+    .fv.light .tk line, .fv.fin .prg, .fv.fin .fv-dial::after, .fv.fin .fv-time { animation: none; }
+  }
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    html[data-look=glass] :is(li:not(.uphead), .tabs, .dlbox) { -webkit-backdrop-filter: none; backdrop-filter: none; border-color: var(--muted); }
+  }
 </style>
 </head>
 <body>
-<header><h1>Today</h1><div class="hdr-r"><div class="date" id="date"></div><button class="cog logo" id="lookOpen" type="button" aria-label="Look: colours and light or dark"><svg viewBox="-34 -42 68 72" width="34" height="34" aria-hidden="true"><g transform="rotate(-10)"><path d="M0-22C11-29 29-21 29 0 28 20 14 27 0 26-15 27-29 19-29 0-30-21-12-28 0-22z" fill="#d8432d"/><path d="M22 8c-3 9-11 15-21 16 12 3 22-5 21-16z" fill="#bf3722"/><path d="M-21-6q2-9 9-12" fill="none" stroke="#f39a84" stroke-width="2.6" stroke-linecap="round"/><path d="M0-24q-2-10 6-13 9-2 9 5-1 5-6 3" fill="none" stroke="#2c7d58" stroke-width="3.2" stroke-linecap="round"/><path d="M0-23l6-7 0 6 9-3-6 6 7 4-9 0-7 5-7-5-9 0 7-4-6-6 9 3 0-6z" fill="#2c7d58"/></g><path d="M0 6q.6-6 0-12M0 6q5 .6 9 0" fill="none" stroke="#fff6ea" stroke-width="3.6" stroke-linecap="round"/><circle cx="0" cy="6" r="2.4" fill="#fff6ea"/></svg></button></div></header>
+<header><h1 id="title">Today</h1><div class="hdr-r"><div class="date" id="date"></div><button class="cog logo" id="lookOpen" type="button" aria-label="Look: colours and light or dark"><svg viewBox="-34 -42 68 72" width="34" height="34" aria-hidden="true"><g transform="rotate(-10)"><path d="M0-22C11-29 29-21 29 0 28 20 14 27 0 26-15 27-29 19-29 0-30-21-12-28 0-22z" fill="#d8432d"/><path d="M22 8c-3 9-11 15-21 16 12 3 22-5 21-16z" fill="#bf3722"/><path d="M-21-6q2-9 9-12" fill="none" stroke="#f39a84" stroke-width="2.6" stroke-linecap="round"/><path d="M0-24q-2-10 6-13 9-2 9 5-1 5-6 3" fill="none" stroke="#2c7d58" stroke-width="3.2" stroke-linecap="round"/><path d="M0-23l6-7 0 6 9-3-6 6 7 4-9 0-7 5-7-5-9 0 7-4-6-6 9 3 0-6z" fill="#2c7d58"/></g><path d="M0 6q.6-6 0-12M0 6q5 .6 9 0" fill="none" stroke="#fff6ea" stroke-width="3.6" stroke-linecap="round"/><circle cx="0" cy="6" r="2.4" fill="#fff6ea"/></svg></button></div></header>
 
+<p class="alert" id="alert" role="status" hidden></p>
 <section class="setup" id="setup" hidden>
   <h2>Connect to Ketchup</h2>
   <p>Paste the same GitHub token you use in Ketchup on your computer, so tasks you add here show up there.</p>
@@ -353,15 +447,14 @@ applyLook();
   <button class="add" id="connect" type="button">Connect</button>
 </section>
 
+<button class="fpill" id="fPill" type="button" hidden></button>
 <details class="dlbox" id="dlBox" hidden><summary id="dlSum"><span>Deadlines</span><span id="dlN"></span><span class="dlbang" id="dlBang" hidden>!</span></summary><ul class="dllist" id="dlList"></ul></details>
 <div class="tabs" role="tablist"><button class="tab on" id="tabToday" type="button" role="tab">Today<span class="n" id="nToday"></span></button><button class="tab" id="tabLater" type="button" role="tab">Later<span class="n" id="nLater"></span></button></div>
-<button class="addbar" id="addOpen" type="button"><span class="plus" aria-hidden="true">+</span><span id="addLabel">Add</span></button>
 <ul id="list"></ul>
-<p class="empty" id="empty">Nothing on today&rsquo;s list. When someone gives you a task, type it above.</p>
+<p class="empty" id="empty">Nothing on today&rsquo;s list. When someone gives you a task, type it below.</p>
 
 
-<div class="histlink"><button class="link" id="histOpen" type="button">Past tasks <span id="histN"></span></button></div>
-<div class="histlink bdlink"><button class="link" id="bdOpen" type="button">Motivation board &rarr;</button></div>
+<nav class="more" aria-label="More"><button class="link" id="histOpen" type="button">Past tasks <span id="histN"></span></button><button class="link" id="bdOpen" type="button">Board</button><button class="link" id="fOpen" type="button">Focus timer</button></nav>
 <p class="ver" id="ver"></p>
 <div class="upd-note" id="updNote" role="status" hidden><span id="updText"></span><button type="button" id="updOk">OK</button></div>
 
@@ -386,11 +479,23 @@ applyLook();
   </div>
 </section>
 
+<section class="fv" id="fv" role="dialog" aria-modal="true" aria-label="Focus timer" aria-hidden="true">
+  <div class="fv-top" id="fvTop"><button type="button" id="fvMin" aria-label="Back to tasks, the timer keeps going"><svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l9 8 9-8"/></svg></button><div class="fv-kind" id="fvKind" role="status"></div><span></span></div>
+  <div class="fv-mid"><button class="fv-dial" id="fvDial" type="button"><svg viewBox="0 0 200 200" aria-hidden="true"><g class="tk" id="fvTicks"></g><circle class="trk" cx="100" cy="100" r="94"/><circle class="prg" id="fvPrg" cx="100" cy="100" r="94" pathLength="100" stroke-dasharray="100"/></svg><span class="fv-num"><span class="fv-time" id="fvTime"></span><span class="fv-hint" id="fvHint"></span></span></button>
+  </div>
+  <div class="fv-keys" id="fvKeys"></div>
+</section>
+<div class="cap-bg" id="capBg"></div>
+<form class="cap" id="cap" autocomplete="off">
+  <div class="cap-opts" id="capOpts"><button type="button" id="capTyped" class="typed" hidden aria-label="Date read from your words. Tap to keep the words and use no date"><span id="capTypedT"></span><span aria-hidden="true">✕</span></button><button type="button" id="capStar" aria-label="Favourite" aria-pressed="false"><span>☆</span></button><button type="button" data-c="today">Today</button><button type="button" data-c="1">Tomorrow</button><button type="button" data-c="mon">Next Mon</button><button type="button" data-c="later">Later</button><label id="capDateL"><span id="capDateT">Pick a day</span><input type="date" id="capDate" aria-label="Pick a day"></label></div>
+  <div class="cap-row"><textarea id="capText" rows="1" maxlength="4000" placeholder="Add a task" aria-label="Add a task" autocapitalize="sentences"></textarea><button class="cap-go" id="capGo" type="submit" aria-label="Add task" disabled><svg width="18" height="20" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V2M2 9l7-7 7 7"/></svg></button></div>
+</form>
+<div class="undo" id="undo" role="status"><span id="undoT"></span><button type="button" id="undoB">Undo</button></div>
 <div class="sheet-bg" id="tsBg"></div>
 <section class="tsheet" id="ts" role="dialog" aria-modal="true" aria-labelledby="tsTitle" aria-hidden="true">
-  <div class="ts-head"><button class="link" id="tsCancel" type="button">Cancel</button><h2 id="tsTitle">New task</h2><span class="ts-headpad" aria-hidden="true"></span></div>
+  <div class="ts-head" id="tsHead"><i class="grab" aria-hidden="true"></i><button class="link" id="tsCancel" type="button">Cancel</button><h2 id="tsTitle">New task</h2><span class="ts-headpad" aria-hidden="true"></span></div>
   <div class="ts-body">
-    <textarea id="tsText" maxlength="600" rows="4" placeholder="What needs doing?" aria-label="Task"></textarea>
+    <textarea id="tsText" maxlength="600" rows="3" enterkeyhint="done" placeholder="What needs doing?" aria-label="Task"></textarea>
     <div class="lbl">When</div>
     <div class="quick" id="tsQuick"><button type="button" data-q="none">No date</button><button type="button" data-q="0">Today</button><button type="button" data-q="1">Tomorrow</button><button type="button" data-q="mon">Next Mon</button></div>
     <div class="ts-when"><input type="date" id="tsDue" aria-label="Date"><input type="time" id="tsTime" aria-label="Time (optional)"></div>
@@ -402,8 +507,8 @@ applyLook();
 </section>
 
 <div class="sheet-bg" id="sheetBg"></div>
-<section class="sheet" id="sheet" aria-label="Look" aria-hidden="true">
-  <h2>Look <button class="link" id="lookDone" type="button">Done</button></h2>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Look" aria-hidden="true">
+  <h2 id="lookHead"><i class="grab" aria-hidden="true"></i>Look <button class="link" id="lookDone" type="button">Done</button></h2>
   <div class="lks" id="lks"></div>
   <div class="lbl">Light or dark</div>
   <div class="seg" id="modeSeg"><button type="button" data-m="light">Light</button><button type="button" data-m="dark">Dark</button><button type="button" data-m="auto">Match iPhone</button></div>
@@ -417,7 +522,7 @@ applyLook();
   var TASKS_KEY = 'tomato-phone-tasks', SYNC_KEY = 'tomato-phone-sync';
   var state = { tasks: [], deleted: [] };
   var sync = { repo: '', token: '', lastOk: 0 };
-  var tab = 'today';
+  var tab = 'today', drawnDay = '';
   var busy = false, again = false, timer = null;
   function $(id) { return document.getElementById(id); }
 
@@ -437,7 +542,7 @@ applyLook();
   function saveSync() { try { localStorage.setItem(SYNC_KEY, JSON.stringify(sync)); } catch (e) {} }
   function syncOn() { return !!(sync.repo && sync.token); }
 
-  function status(msg, kind) { $('st').textContent = msg; $('bar').className = 'bar' + (kind ? ' ' + kind : ''); }
+  function status(msg, kind) { $('alert').hidden = kind !== 'bad'; if (kind === 'bad') $('alert').textContent = msg; $('st').textContent = msg; $('bar').className = 'bar' + (kind ? ' ' + kind : ''); }
   function idleStatus() {
     if (!syncOn()) { status('Not connected · tasks stay on this phone'); return; }
     var t = sync.lastOk ? new Date(sync.lastOk).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
@@ -459,32 +564,30 @@ applyLook();
   }
 
   function merge(remote) {
-    var rt = remote && Array.isArray(remote.tasks) ? remote.tasks : [];
-    var rd = remote && Array.isArray(remote.deleted) ? remote.deleted : [];
-    var tombs = {}, map = {}, today = dayKey(), cutoff = Date.now() - 60 * 86400000;
-    state.deleted.concat(rd).forEach(function (d) { if (d && typeof d.id === 'string') tombs[d.id] = Math.max(tombs[d.id] || 0, d.updated || 0); });
-    state.tasks.concat(rt).forEach(function (t) {
-      if (!t || typeof t.id !== 'string' || typeof t.title !== 'string') return;
-      if (!map[t.id] || (t.updated || 0) > (map[t.id].updated || 0)) map[t.id] = t;
-    });
-    var out = [];
-    Object.keys(map).forEach(function (id) {
-      var t = map[id];
-      if (tombs[id] !== undefined && tombs[id] >= (t.updated || 0)) return;
-      out.push(t);
-    });
-    state.tasks = out;
-    state.deleted = Object.keys(tombs).filter(function (id) { return tombs[id] > cutoff; }).map(function (id) { return { id: id, updated: tombs[id] }; });
-    saveLocal(); render();
+    var was = norm(payload()), today = dayKey(), m = mergeTasks(state.tasks, state.deleted, remote);
+    state.tasks = m.tasks; state.deleted = m.deleted;
+    if (norm(payload()) !== was) { saveLocal(); render(); } else if (drawnDay !== today) render();
   }
 
+  // Reads one of the list files. If it cannot be read, the sync stops there: carrying on would replace everybody's list
+  // with this device's copy. GitHub leaves the content out of big files (over 1 MB), so those are fetched as plain text.
+  function readList(res, file, key) {
+    return res.json().then(function (j) {
+      var text = j.content ? Promise.resolve(b64dec(j.content)) : ghf('GET', null, file, 'application/vnd.github.raw+json').then(function (r) { if (!r.ok) throw fail('http'); return r.text(); });
+      return text.then(function (s) {
+        var d = null; try { d = JSON.parse(s); } catch (e) {}
+        if (!d || !Array.isArray(d[key])) throw fail('unreadable');
+        return { sha: j.sha, data: d };
+      });
+    });
+  }
   function once(n) {
     return gh('GET').then(function (res) {
       if (res.status === 404) return { sha: null, data: null };
       if (res.status === 401) throw fail('auth');
       if (res.status === 403) throw fail('forbidden');
       if (!res.ok) throw fail('http');
-      return res.json().then(function (j) { var d = null; try { d = JSON.parse(b64dec(j.content)); } catch (e) {} return { sha: j.sha, data: d }; });
+      return readList(res, 'tasks.json', 'tasks');
     }).then(function (remote) {
       var before = norm(remote.data);
       merge(remote.data);
@@ -506,7 +609,7 @@ applyLook();
     busy = true; status('Syncing…');
     return lookOnce(1).then(function () { return once(1); }).then(function () { return bdOnce(1); }).then(function () { return dlOnce(); }).then(function () { sync.lastOk = Date.now(); saveSync(); idleStatus(); }).catch(function (e) {
       var c = e && e.code;
-      status(c === 'auth' ? 'Token rejected. Disconnect and paste a new one.' : c === 'forbidden' ? 'GitHub refused access. The token needs Contents: Read and write.' : c === 'norepo' ? 'Repo not found. Check the name.' : c === 'conflict' ? 'Collision, retrying…' : 'Offline. Will retry.', 'bad');
+      status(c === 'auth' ? 'Token rejected. Disconnect and paste a new one.' : c === 'forbidden' ? 'GitHub refused access. The token needs Contents: Read and write.' : c === 'norepo' ? 'Repo not found. Check the name.' : c === 'unreadable' ? 'GitHub’s copy could not be read, so nothing was changed there. It will retry.' : c === 'conflict' ? 'Collision, retrying…' : 'Offline. Will retry.', 'bad');
     }).then(function () { busy = false; if (again) { again = false; schedule(800); } });
   }
   function schedule(d) { if (!syncOn()) return; clearTimeout(timer); timer = setTimeout(doSync, d == null ? 1000 : d); }
@@ -543,15 +646,99 @@ applyLook();
   function byDue(a, b) { var x = dueOf(a), y = dueOf(b); return x < y ? -1 : x > y ? 1 : (a.dueTime || '') < (b.dueTime || '') ? -1 : (a.dueTime || '') > (b.dueTime || '') ? 1 : 0; }
   // Heading for a dated task waiting in Later: [label, style].
   function laterGroup(t) { var n = dueDays(t); return n <= 1 ? ['Tomorrow', 'soon'] : n <= 7 ? ['Next 7 days', 'week'] : ['Later on', 'far']; }
-  // ---- end of Ketchup core
+  // Reads a date and time typed into a task: "dentist fri 3pm", "tomorrow call mum", "rent 1 feb".
+// Returns null, or { title, due, time }. Only words at the very start or end count, so "Read Monday report" keeps its
+// words and gets no date. "sat", "sun", "mar" and other short words that mean something else need a hint next to them.
+function parseWhen(text) {
+  var src = String(text || '').replace(/\s+/g, ' ').trim(), s = src, due = '', time = '';
+  var DAY = '(sun(?:day)?|mon(?:day)?|tue(?:s|sday)?|wed(?:s|nesday)?|thu(?:r|rs|rsday)?|fri(?:day)?|sat(?:urday)?)';
+  var MON = '(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)';
+  var pad = function (n) { return String(n).padStart(2, '0'); };
+  // Tries a pattern at the end, then at the start, and takes it out of the text when the reader accepts it.
+  function take(re, fn) {
+    var m = new RegExp('(?:^|[\\s,]+)(?:' + re + ')[.!]?$', 'i').exec(s), rest = m && s.slice(0, m.index);
+    if (!m || !fn(m, true)) {
+      m = new RegExp('^(?:' + re + ')(?=[\\s,:]|$)[\\s,:]*', 'i').exec(s); rest = m && s.slice(m[0].length);
+      if (!m || !fn(m, false)) return false;
+    }
+    s = rest.trim(); return true;
+  }
+  function takeTime() {
+    if (time) return;
+    take('(?:at |by |@ ?)?(\\d{1,2})(?:[:.](\\d{2}))? ?(am|pm)', function (m) {
+      var h = +m[1], n = +(m[2] || 0); if (h < 1 || h > 12 || n > 59) return false;
+      time = pad(h % 12 + (/pm/i.test(m[3]) ? 12 : 0)) + ':' + pad(n); return true;
+    }) || take('(?:at |by |@ ?)?([01]?\\d|2[0-3]):([0-5]\\d)', function (m) { time = pad(+m[1]) + ':' + m[2]; return true; })
+      || take('(?:at |@ ?)(\\d{1,2})', function (m, atEnd) {      // "at 5" is the afternoon, "at 9" the morning
+        var h = +m[1]; if (!atEnd || h < 1 || h > 23) return false; time = pad(h < 8 ? h + 12 : h) + ':00'; return true;
+      }) || take('(?:at )?(noon|midday)', function () { time = '12:00'; return true; });
+  }
+  function takeDay() {
+    if (due) return;
+    take('(?:on |by |due )?(today|tonight|tomorrow|tomoz|tmrw|tmr|tmw)', function (m) { due = plusDays(/^to(day|night)/i.test(m[1]) ? 0 : 1); return true; })
+      || take('in (\\d{1,2}|a|an|one|two|three) (day|week)s?', function (m) {
+        var n = { a: 1, an: 1, one: 1, two: 2, three: 3 }[m[1].toLowerCase()] || +m[1]; due = plusDays(n * (/week/i.test(m[2]) ? 7 : 1)); return true;
+      }) || take('next week', function () { due = plusDays((8 - new Date().getDay()) % 7 || 7); return true; })
+      || take('(on |by |due |this |next )?' + DAY, function (m, atEnd) {
+        var w = m[2].toLowerCase(); if (!m[1] && !time && !atEnd && w.length < 6) return false;
+        if (!m[1] && !time && /^(sun|sat|wed)$/.test(w)) return false;
+        var add = (['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'].indexOf(w.slice(0, 3)) - new Date().getDay() + 7) % 7 || 7;
+        due = plusDays(add); return true;
+      }) || take('(?:on |by |due )?(?:the )?(\\d{1,2})(?:st|nd|rd|th)?(?: of)? ' + MON, function (m) { return date(+m[1], m[2]); })
+      || take('(?:on |by |due )?' + MON + ' (\\d{1,2})(?:st|nd|rd|th)?', function (m) { return date(+m[2], m[1]); });
+  }
+  function date(d, mon) {
+    var i = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'].indexOf(mon.slice(0, 3).toLowerCase());
+    var now = new Date(), x = new Date(now.getFullYear(), i, d);
+    if (d < 1 || x.getMonth() !== i) return false;
+    if (dayKey(x) < dayKey()) x = new Date(now.getFullYear() + 1, i, d);
+    if (x.getMonth() !== i) return false;
+    due = dayKey(x); return true;
+  }
+  takeTime(); takeDay(); takeTime();
+  if (!due && !time) return null;
+  if (!due) { var n = new Date(); due = plusDays(time <= pad(n.getHours()) + ':' + pad(n.getMinutes()) ? 1 : 0); }   // a time on its own: the next time it comes round
+  s = s.replace(/[\s,:\-]+$/, '').replace(/ (on|at|by)$/i, '');
+  return s ? { title: s, due: due, time: time } : null;
+}
+// The time to put on a change. Never older than the copy being changed, so a device whose clock runs slow still wins
+// with an edit or a deletion made after it saw the other one.
+function stamp(t) { return Math.max(Date.now(), ((t && t.updated) || 0) + 1); }
+// One finished focus session. It only nudges the time, so it can never beat a real edit made on another device
+// (mergeTasks carries the count over to whichever copy wins).
+function addSession(t) { t.sessions = (t.sessions || 0) + 1; t.updated = (t.updated || 0) + 1; }
+// Joins this device's tasks with the ones in the file. The newest edit of each task wins; deletions are remembered for
+// over a year, so a device that was away for months does not bring deleted tasks back. Tasks already on this device keep
+// the same object, updated in place, so an editor that is open on one is never left holding a dead copy.
+function mergeTasks(tasks, deleted, remote) {
+  var ok = function (t) { return t && typeof t.id === 'string' && typeof t.title === 'string'; };
+  var tombs = {}, map = {}, order = [], cutoff = Date.now() - 400 * 86400000;
+  (deleted || []).concat(remote && Array.isArray(remote.deleted) ? remote.deleted : []).forEach(function (d) {
+    if (d && typeof d.id === 'string') tombs[d.id] = Math.max(tombs[d.id] || 0, d.updated || 0);
+  });
+  tasks.forEach(function (t) { if (ok(t) && !map[t.id]) { map[t.id] = t; order.push(t.id); } });
+  (remote && Array.isArray(remote.tasks) ? remote.tasks : []).forEach(function (r) {
+    if (!ok(r)) return;
+    var t = map[r.id];
+    if (!t) { map[r.id] = r; order.push(r.id); return; }
+    var n = Math.max(t.sessions || 0, r.sessions || 0);
+    if ((r.updated || 0) > (t.updated || 0)) { Object.keys(t).forEach(function (k) { delete t[k]; }); Object.keys(r).forEach(function (k) { t[k] = r[k]; }); }
+    if (n > (t.sessions || 0)) { t.sessions = n; t.updated = (t.updated || 0) + 1; }
+  });
+  return {
+    tasks: order.map(function (id) { return map[id]; }).filter(function (t) { return !(tombs[t.id] !== undefined && tombs[t.id] >= (t.updated || 0)); }),
+    deleted: Object.keys(tombs).filter(function (id) { return tombs[id] > cutoff; }).map(function (id) { return { id: id, updated: tombs[id] }; })
+  };
+}
+// ---- end of Ketchup core
   // @core-end
   // A dated task in Later shows in Today on its day, and stays there while overdue. Worked out here; nothing is rewritten.
   function pinned(t) { var d = dueOf(t); return !!d && d <= dayKey(); }
-  function move(t, later) { if (dueOf(t)) return; t.later = later; t.updated = Date.now(); changed(); }
-  function toggle(t) { t.done = !t.done; t.doneDay = t.done ? dayKey() : null; t.completedAt = t.done ? Date.now() : null; t.updated = Date.now(); changed(); }
+  function move(t, later) { if (dueOf(t)) return; t.later = later; t.updated = stamp(t); changed(); }
+  function toggle(t) { t.done = !t.done; t.doneDay = t.done ? dayKey() : null; t.completedAt = t.done ? Date.now() : null; t.updated = stamp(t); changed(); }
   function remove(t) {
     state.tasks = state.tasks.filter(function (x) { return x.id !== t.id; });
-    state.deleted.push({ id: t.id, updated: Date.now() });
+    t.updated = stamp(t); state.deleted.push({ id: t.id, updated: t.updated });
     changed();
   }
 
@@ -602,12 +789,11 @@ applyLook();
   function tsSave() {
     var title = $('tsText').value.replace(/\s+/g, ' ').trim();
     if (!title) { $('tsText').focus(); return; }
-    var t = ts.task, due = $('tsDue').value, time = due ? $('tsTime').value : '';
+    var t = ts.task && (taskById(ts.task.id) || (state.tasks.push(ts.task), ts.task)), due = $('tsDue').value, time = due ? $('tsTime').value : '';
     if (!t) { t = { id: newId(), title: title, done: false, day: dayKey(), sessions: 0, updated: Date.now(), later: ts.list === 'later', starred: ts.star }; setDue(t, due, time); state.tasks.push(t); }
-    else { t.title = title; t.later = ts.list === 'later'; t.starred = ts.star; setDue(t, due, time); t.updated = Date.now(); }
+    else { t.title = title; t.later = ts.list === 'later'; t.starred = ts.star; setDue(t, due, time); t.updated = stamp(t); }
     tsClose(); changed();
   }
-  $('addOpen').addEventListener('click', function () { tsOpen(null); });
   $('tsCancel').addEventListener('click', tsClose);
   $('tsBg').addEventListener('click', tsClose);
   $('tsSave').addEventListener('click', tsSave);
@@ -620,8 +806,241 @@ applyLook();
     tsSync();
   });
   $('tsDue').addEventListener('change', tsSync);
-  $('tsDelete').addEventListener('click', function () { var t = ts.task; if (t && window.confirm('Delete "' + t.title + '"?')) { tsClose(); remove(t); } });
+  $('tsDelete').addEventListener('click', function () {
+    var t = ts.task; if (!t) return; tsClose(); remove(t);
+    say('Deleted', t, function () { if (!taskById(t.id)) { state.deleted = state.deleted.filter(function (d) { return d.id !== t.id; }); t.updated = stamp(t); state.tasks.push(t); changed(); } });
+  });
+  $('tsText').addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); tsSave(); } });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('ts').className.indexOf('on') >= 0) tsClose(); });
+
+
+  // --- Focus timer: optional, on its own screen. The end time is saved, never a count, so locking the phone or reopening
+  // the page keeps it right. A web page cannot ring while the phone is locked, so the screen stays on while it is showing.
+  var F_KEY = 'ketchup-phone-focus', F_LEN = 'ketchup-phone-focus-len';
+  var f = null, fTick = 0, fLock = null, fAudio = null, fLen = 25;
+  try { fLen = +localStorage.getItem(F_LEN) || 25; } catch (e) {}
+  function fSave() { try { if (f) localStorage.setItem(F_KEY, JSON.stringify(f)); else localStorage.removeItem(F_KEY); } catch (e) {} }
+  function fActive() { return !!f && !f.fin; }
+  function fLeft() { return !f ? fLen * 60000 : f.fin ? 0 : f.paused ? f.left : Math.max(0, f.end - Date.now()); }
+  function taskById(id) { for (var i = 0; i < state.tasks.length; i++) if (state.tasks[i].id === id) return state.tasks[i]; return null; }
+  function fClock(ms) { var x = Math.ceil(ms / 1000), m = Math.floor(x / 60); return String(m).padStart(2, '0') + ':' + String(x % 60).padStart(2, '0'); }
+  function fStart(kind, mins) {
+    f = { kind: kind, len: mins * 60000, end: Date.now() + mins * 60000, left: 0, paused: false };
+    fSave(); fSound(''); var v = $('fv'); v.classList.remove('light'); void v.offsetWidth; v.classList.add('light'); fPaint();
+  }
+  function fPause() {
+    if (!f) { fStart('focus', fLen); return; }
+    if (f.fin) return;
+    if (f.paused) { f.end = Date.now() + f.left; f.paused = false; } else { f.left = fLeft(); f.paused = true; }
+    fSave(); fPaint();
+  }
+  function fEnd() { f = null; fSave(); fPaint(); }
+  function fFinish() {
+    var late = Date.now() - f.end > 30 * 60000; f.fin = true; fSave();
+    if (late) { f = null; fSave(); return; }
+    fSound('end'); if (!$('cap').classList.contains('open') && !document.querySelector('.tsheet.on')) fShow(true);
+  }
+  function fSound(what) {
+    // iPhones only allow sound after a tap, so the tap on Start opens the audio.
+    try {
+      if (!fAudio) { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; fAudio = new AC(); }
+      if (fAudio.state !== 'running') fAudio.resume();
+      if (what !== 'end') return;
+      [659.25, 987.77].forEach(function (hz, i) {
+        var o = fAudio.createOscillator(), g = fAudio.createGain(), at = fAudio.currentTime + .05 + i * .16;
+        o.type = 'sine'; o.frequency.value = hz; o.connect(g); g.connect(fAudio.destination);
+        g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(.22, at + .015); g.gain.exponentialRampToValueAtTime(.0008, at + 1.1);
+        o.start(at); o.stop(at + 1.2);
+      });
+    } catch (e) {}
+  }
+  function fWake() {
+    var want = fActive() && !f.paused && $('fv').classList.contains('on') && !document.hidden;
+    if (!want) { if (fLock) { fLock.release().catch(function () {}); fLock = null; } return; }
+    if (fLock || !navigator.wakeLock) return;
+    fLock = { release: function () { return Promise.resolve(); } };
+    navigator.wakeLock.request('screen').then(function (l) { fLock = l; l.addEventListener('release', function () { if (fLock === l) fLock = null; }); fWake(); }).catch(function () { fLock = null; });
+  }
+  function fShow(on) {
+    var v = $('fv'), was = v.classList.contains('on'); v.style.transform = ''; v.style.transition = '';
+    v.classList.toggle('on', on); v.setAttribute('aria-hidden', on ? 'false' : 'true'); document.body.classList.toggle('noscroll', on);
+    if (on && !was) { $('undo').classList.remove('on'); $('fvDial').focus({ preventScroll: true }); }
+    if (!on && f && f.fin) { f = null; fSave(); }
+    if (on !== was) fPaint();
+  }
+  var fKeysFor = '';
+  function fKeys(list) {
+    var sig = list.map(function (k) { return k[0] + (k[2] || ''); }).join('|'); if (sig === fKeysFor) return; fKeysFor = sig;
+    var box = $('fvKeys'); box.innerHTML = '';
+    list.forEach(function (k) { var b = document.createElement('button'); b.type = 'button'; b.textContent = k[0]; if (k[2]) b.className = k[2]; if (k[3]) { b.setAttribute('aria-label', k[3]); b.setAttribute('aria-pressed', k[2] ? 'true' : 'false'); } b.addEventListener('click', k[1]); box.appendChild(b); });
+  }
+  function fPaint() {
+    if (fActive() && !f.paused && fLeft() <= 0) fFinish();
+    var v = $('fv'), left = fLeft(), run = fActive(), brk = !!f && f.kind === 'break', paused = run && f.paused, fin = !!f && !!f.fin;
+    v.classList.toggle('brk', brk); v.classList.toggle('paused', !f || paused); v.classList.toggle('fin', fin);
+    $('fvTime').textContent = fin ? '✓' : fClock(left);
+    $('fvPrg').style.opacity = f ? '' : 0; $('fvPrg').style.strokeDashoffset = fin || !f ? (f ? 0 : 100) : (100 * (1 - left / f.len)).toFixed(2);
+    var kind = !f ? 'Focus timer' : fin ? (brk ? 'Break over' : 'Session done') : paused ? 'Paused' : brk ? 'Break' : 'Focusing';
+    if ($('fvKind').textContent !== kind) $('fvKind').textContent = kind;
+    $('fvHint').textContent = !f ? 'Tap to start' : fin ? Math.round(f.len / 60000) + ' minutes' : paused ? 'Tap to resume' : 'Tap to pause';
+    $('fvDial').setAttribute('aria-label', fin ? kind : (!f ? 'Start' : paused ? 'Resume' : 'Pause') + ', ' + Math.ceil(left / 60000) + ' minutes left');
+    if (!f) fKeys([15, 25, 50].map(function (n) { return [String(n), function () { fLen = n; try { localStorage.setItem(F_LEN, String(n)); } catch (e) {} fPaint(); }, n === fLen ? 'main' : '', n + ' minutes']; }));
+    else if (fin) fKeys([['Done', function () { fShow(false); }], brk ? ['Focus ' + fLen, function () { fStart('focus', fLen); }, 'main'] : ['5 min break', function () { fStart('break', 5); }, 'main']]);
+    else fKeys([['End', fEnd], [paused ? 'Resume' : 'Pause', fPause, 'main']]);
+    var pill = $('fPill'); pill.hidden = !run; pill.className = 'fpill' + (brk ? ' brk' : '');
+    if (run) { var tx = kind + '  ' + fClock(left); if (pill.textContent !== tx) pill.textContent = tx; }
+    fWake(); clearTimeout(fTick);
+    if (run && !paused && !document.hidden) fTick = setTimeout(fPaint, Math.min(250, left + 5));
+  }
+  (function () {
+    var g = $('fvTicks'), h = '';
+    for (var i = 0; i < 60; i++) { var maj = i % 5 === 0; h += '<line x1="100" y1="' + (maj ? 13 : 15) + '" x2="100" y2="21" class="' + (maj ? 'maj' : '') + '" style="--i:' + i + '" transform="rotate(' + i * 6 + ' 100 100)"/>'; }
+    g.innerHTML = h;
+  })();
+  $('fPill').addEventListener('click', function () { fShow(true); });
+  $('fOpen').addEventListener('click', function () { fShow(true); });
+  $('fvDial').addEventListener('click', fPause);
+  $('fvMin').addEventListener('click', function () { fShow(false); });
+  document.addEventListener('visibilitychange', fPaint);
+
+  // --- Quick capture: the box at the bottom. Return adds the task and keeps the box ready for the next one. What you have
+  // typed is saved as you go, so closing the app half way through a thought never loses it. Typed dates are read (parseWhen).
+  var CAP_KEY = 'ketchup-phone-draft';
+  var cap = { pick: '', date: '', star: false, plain: false };   // pick: '' = follow the tab, or 'today' / 'later' / 'date'
+  var capEl = $('capText');
+  function capRead() { return cap.plain || cap.pick ? null : parseWhen(capEl.value.split('\n')[0]); }
+  function capOpen(on) { $('cap').classList.toggle('open', on); $('capBg').classList.toggle('on', on); document.body.classList.toggle('capping', on); capFit(); }
+  function capFit() {
+    capEl.style.height = 'auto'; capEl.style.height = Math.min(132, capEl.scrollHeight) + 'px';
+    var vv = window.visualViewport, h = vv ? window.innerHeight - (vv.offsetTop + vv.height) : 0;
+    $('cap').style.bottom = h > 40 ? h + 'px' : ''; $('cap').classList.toggle('kb', h > 40);
+  }
+  function capPaint() {
+    var r = capRead(), has = !!capEl.value.trim(), def = tab === 'later' ? 'later' : 'today', on = r ? 'typed' : cap.pick || def;
+    $('capTyped').hidden = !r; if (r) $('capTypedT').textContent = dueLabel({ due: r.due, dueTime: r.time });
+    Array.prototype.forEach.call($('capOpts').querySelectorAll('[data-c]'), function (b) {
+      var c = b.getAttribute('data-c'), y = on === c || (on === 'date' && cap.date === (c === '1' ? plusDays(1) : c === 'mon' ? nextMonday() : ''));
+      b.classList.toggle('on', y); b.setAttribute('aria-pressed', y ? 'true' : 'false');
+    });
+    var own = on === 'date' && cap.date !== plusDays(1) && cap.date !== nextMonday();
+    $('capDateL').classList.toggle('on', own); $('capDateT').textContent = own ? dueLabel({ due: cap.date }) : 'Pick a day';
+    $('capStar').classList.toggle('on', cap.star); $('capStar').setAttribute('aria-pressed', cap.star ? 'true' : 'false'); $('capStar').firstChild.textContent = cap.star ? '★' : '☆';
+    $('capGo').disabled = !has; $('cap').classList.toggle('has', has);
+    capFit();
+  }
+  function capDraft() { try { if (capEl.value) localStorage.setItem(CAP_KEY, capEl.value); else localStorage.removeItem(CAP_KEY); } catch (e) {} }
+  function capAdd() {
+    var lines = capEl.value.split('\n').map(function (x) { return x.replace(/^\s*(?:[-*•]|\[ ?\]|\d+[.)])\s+/, '').replace(/\s+/g, ' ').trim(); }).filter(Boolean);
+    if (!lines.length) return;
+    var now = Date.now(), added = lines.map(function (line, i) {
+      var r = cap.plain || cap.pick ? null : parseWhen(line);
+      var t = { id: newId() + i, title: (r ? r.title : line).slice(0, 600), done: false, day: dayKey(), sessions: 0, updated: now + i, later: cap.pick === 'later' || (!cap.pick && tab === 'later'), starred: cap.star };
+      if (r) setDue(t, r.due, r.time); else if (cap.pick === 'date') setDue(t, cap.date, '');
+      state.tasks.push(t); return t;
+    });
+    capEl.value = ''; cap = { pick: '', date: '', star: false, plain: false }; $('capDate').value = ''; capDraft();
+    fresh = added.map(function (t) { return t.id; }); changed(); fresh = []; capPaint();
+    var one = added[0], where = isLater(one) ? (dueOf(one) ? dueLabel(one) : 'Later') : 'Today';
+    say(added.length > 1 ? 'Added ' + added.length + ' tasks' : 'Added to ' + where, added.length > 1 ? null : one, function () { added.forEach(function (t) { var x = taskById(t.id); if (x) remove(x); }); });
+  }
+  var fresh = [];
+  capEl.addEventListener('focus', function () { capOpen(true); });
+  capEl.addEventListener('input', function () { cap.plain = cap.plain && !!capEl.value; capDraft(); capPaint(); });
+  capEl.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); capAdd(); } else if (e.key === 'Escape') { capEl.blur(); capOpen(false); } });
+  $('cap').addEventListener('submit', function (e) { e.preventDefault(); capAdd(); capEl.focus(); });
+  // Tapping a choice must not close the keyboard.
+  $('cap').addEventListener('mousedown', function (e) { if (e.target !== capEl && e.target !== $('capDate')) e.preventDefault(); });
+  $('capBg').addEventListener('click', function () { capEl.blur(); capOpen(false); });
+  $('capOpts').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button') : null; if (!b) return;
+    var c = b.getAttribute('data-c');
+    if (b.id === 'capTyped') cap.plain = true;
+    else if (b.id === 'capStar') cap.star = !cap.star;
+    else if (c === '1' || c === 'mon') { cap.pick = 'date'; cap.date = c === '1' ? plusDays(1) : nextMonday(); }
+    else if (c) cap.pick = c;
+    capPaint();
+  });
+  $('capDate').addEventListener('change', function () { if (this.value) { cap.pick = 'date'; cap.date = this.value; } capPaint(); });
+  if (window.visualViewport) { visualViewport.addEventListener('resize', capFit); visualViewport.addEventListener('scroll', capFit); }
+
+  // Drag a sheet down by its top to close it. It follows the finger, and where it would coast to decides.
+  function dragDown(handle, panel, close) {
+    var y0 = 0, dy = 0, pts = [], id = null, moved = false;
+    handle.addEventListener('pointerdown', function (e) { if (id !== null) return; id = e.pointerId; y0 = e.clientY; dy = 0; moved = false; pts = [[e.timeStamp, y0]]; });
+    handle.addEventListener('pointermove', function (e) {
+      if (e.pointerId !== id) return; dy = e.clientY - y0;
+      if (!moved) { if (Math.abs(dy) < 8) return; moved = true; handle.setPointerCapture(id); }
+      pts.push([e.timeStamp, e.clientY]); if (pts.length > 6) pts.shift();
+      panel.style.transition = 'none'; panel.style.transform = 'translateY(' + (dy > 0 ? dy : dy * .12) + 'px)';
+    });
+    var up = function (e) {
+      if (e.pointerId !== id) return; id = null; if (!moved) return;
+      var a = pts[0], b = pts[pts.length - 1], v = b[0] > a[0] ? (b[1] - a[1]) / (b[0] - a[0]) : 0;   // px per ms
+      void panel.offsetWidth; panel.style.transition = ''; panel.style.transform = '';
+      if (e.type === 'pointerup' && dy + v * 200 > panel.offsetHeight * .4) close();
+    };
+    handle.addEventListener('pointerup', up); handle.addEventListener('pointercancel', up);
+    // A drag that began on a button must not also press it.
+    handle.addEventListener('click', function (e) { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+  }
+  dragDown($('fvTop'), $('fv'), function () { $('fvMin').click(); });
+  dragDown($('tsHead'), $('ts'), tsClose);
+  dragDown($('lookHead'), $('sheet'), function () { $('lookDone').click(); });
+  document.addEventListener('touchstart', function () {}, { passive: true });   // lets iPhones show the pressed look
+
+  // A short note with Undo after a task is ticked off or deleted.
+  var sayT = 0, sayFn = null;
+  function say(msg, t, undo) {
+    $('undoT').textContent = t ? msg + ': ' + t.title : msg; $('undo').classList.add('on');
+    sayFn = undo || function () { var x = taskById(t.id); if (x && x.done) toggle(x); };
+    clearTimeout(sayT); sayT = setTimeout(function () { $('undo').classList.remove('on'); }, 5000);
+  }
+  $('undoB').addEventListener('click', function () { $('undo').classList.remove('on'); if (sayFn) sayFn(); sayFn = null; });
+
+  // Swipe a row. Nothing is redrawn while a finger is on it (see render).
+  var sw = null;
+  function swipeRow(li, id, done) {
+    li.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse' && e.button) return; sw = { li: li, id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, on: false, t: e.timeStamp }; });
+    li.addEventListener('pointermove', function (e) {
+      if (!sw || sw.li !== li || e.pointerId !== sw.id) return;
+      var dx = e.clientX - sw.x, dy = e.clientY - sw.y;
+      if (!sw.on) {
+        if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { sw = null; flush(); return; }
+        if (Math.abs(dx) < 12) return;
+        sw.on = true; li.setPointerCapture(sw.id); li.classList.add('swiping');
+        sw.bg = document.createElement('span'); li.insertBefore(sw.bg, li.firstChild);
+      }
+      if (done && dx < 0) dx = 0;                       // a finished task has nowhere to go
+      sw.dx = dx; var hit = Math.abs(dx) > 92;
+      sw.bg.className = 'swbg ' + (dx >= 0 ? 'r' : 'l'); sw.bg.textContent = dx >= 0 ? (done ? 'Not done' : 'Done') : tab === 'later' ? 'Today' : canWait(id) ? 'Tomorrow' : 'Later';
+      sw.bg.style.opacity = hit ? 1 : Math.min(.75, Math.abs(dx) / 120);
+      li.style.setProperty('--sx', dx + 'px');
+    });
+    var end = function (e) {
+      if (!sw || sw.li !== li || e.pointerId !== sw.id) return;
+      var s = sw; sw = null; if (!s.on) { flush(); return; }
+      swiped = Date.now();
+      var v = s.dx / Math.max(1, e.timeStamp - s.t), go = e.type === 'pointerup' && (Math.abs(s.dx) > 92 || (Math.abs(s.dx) > 36 && Math.abs(v) > .55));
+      li.classList.add('settle'); li.style.setProperty('--sx', go ? (s.dx > 0 ? '100%' : '-100%') : '0px');
+      setTimeout(function () {
+        var t = taskById(id);
+        if (go && t) { if (s.dx > 0) { toggle(t); if (t.done) say('Ticked off', t); } else shift(t); } else render();
+      }, go ? 180 : 320);
+    };
+    li.addEventListener('pointerup', end); li.addEventListener('pointercancel', end);
+  }
+  // Later for a plain task, tomorrow for one with a date; from Later, back to Today.
+  function canWait(id) { var t = taskById(id); return !!(t && dueOf(t)); }
+  function shift(t) {
+    var old = { due: dueOf(t), time: t.dueTime || '', later: t.later === true, star: !!t.starred };
+    if (tab === 'later') { if (old.due) setDue(t, dayKey(), old.time); t.later = false; }
+    else { if (old.due) setDue(t, plusDays(1), old.time); else t.later = true; if (old.due) t.starred = false; }
+    t.updated = stamp(t); changed();
+    say(tab === 'later' ? 'Moved to Today' : old.due ? 'Moved to tomorrow' : 'Moved to Later', t, function () { var x = taskById(t.id); if (!x) return; setDue(x, old.due, old.time); x.later = old.later; x.starred = old.star; x.updated = stamp(x); changed(); });
+  }
+  var swiped = 0, waiting = false;
+  function flush() { if (waiting) { waiting = false; render(); } }
+  $('list').addEventListener('click', function (e) { if (Date.now() - swiped < 350) { e.stopPropagation(); e.preventDefault(); } }, true);
 
   // Deadlines: read-only, from deadlines.json in the sync repo (written by the workspace, never by the app).
   // The red ! shows when one is flagged urgent, overdue, or due within 2 days. Open/closed is remembered on this phone.
@@ -662,6 +1081,7 @@ applyLook();
   $('dlBox').addEventListener('toggle', function () { try { localStorage.setItem(DL_OPEN_KEY, $('dlBox').open ? '1' : '0'); } catch (e) {} });
 
   function render() {
+    if (sw && sw.on) { waiting = true; return; }   // a finger is on a row
     renderDeadlines();
     var list = $('list'); list.innerHTML = '';
     var today = dayKey();
@@ -669,9 +1089,9 @@ applyLook();
     var nT = all.filter(function (t) { return !isLater(t) && !t.done; }).length, nL = all.filter(function (t) { return isLater(t) && !t.done; }).length;
     $('nToday').textContent = nT ? ' ' + nT : ''; $('nLater').textContent = nL ? ' ' + nL : '';
     $('tabToday').className = 'tab' + (tab === 'today' ? ' on' : ''); $('tabLater').className = 'tab' + (tab === 'later' ? ' on' : '');
-    $('addLabel').textContent = 'Add';
-    $('addOpen').setAttribute('aria-label', tab === 'later' ? 'Add something for later, or give it a date' : 'Add a task');
-    $('empty').textContent = tab === 'later' ? 'Nothing waiting. Park things here, or give a task a date and it comes back to Today on its day.' : false ? 'Nothing dated yet. Add one with its date; it moves into Today on the day.' : 'Nothing on today’s list. When someone gives you a task, add it above.';
+    $('title').textContent = tab === 'later' ? 'Later' : 'Today'; $('date').textContent = new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' }); drawnDay = today;
+    $('tabToday').setAttribute('aria-selected', tab === 'today' ? 'true' : 'false'); $('tabLater').setAttribute('aria-selected', tab === 'later' ? 'true' : 'false');
+    $('empty').textContent = tab === 'later' ? 'Nothing waiting. Park things here, or give a task a date and it comes back to Today on its day.' : 'Nothing on today’s list. Type below the moment something comes up.';
     var items;
     items = all.filter(function (t) { return tab === 'later' ? isLater(t) : !isLater(t); });
     var plain = function (a, b) { return (a.done - b.done) || ((b.starred ? 1 : 0) - (a.starred ? 1 : 0)) || ((a.updated || 0) - (b.updated || 0)); };
@@ -691,12 +1111,12 @@ applyLook();
         if (g[0] !== lastHead) { lastHead = g[0]; var h = document.createElement('li'); h.className = 'uphead u-' + g[1]; h.textContent = g[0]; list.appendChild(h); }
       }
       // A plain row: tick, the task (tap it to change anything), its date, and the favourite star.
-      var li = document.createElement('li'); li.className = t.done ? 'done' : (t.starred ? 'starred' : '');
-      var c = document.createElement('button'); c.type = 'button'; c.className = 'chk'; c.textContent = t.done ? '✓' : '';
+      var li = document.createElement('li'); li.className = (t.done ? 'done' : t.starred ? 'starred' : '') + (fresh.indexOf(t.id) >= 0 ? ' fresh' : '');
+      var c = document.createElement('button'); c.type = 'button'; c.className = 'chk'; c.innerHTML = t.done ? '<span>✓</span>' : '';
       c.setAttribute('aria-label', (t.done ? 'Mark not done: ' : 'Mark done: ') + t.title);
-      c.addEventListener('click', function () { toggle(t); });
+      c.addEventListener('click', function () { toggle(t); if (t.done) say('Ticked off', t); });
       var body = document.createElement('button'); body.type = 'button'; body.className = 'tbody';
-      body.setAttribute('aria-label', 'Edit: ' + t.title);
+      body.setAttribute('aria-label', 'Edit: ' + t.title + (dueOf(t) ? ', ' + dueLabel(t) : ''));
       var s = document.createElement('span'); s.className = 't'; s.textContent = t.title; body.appendChild(s);
       if (dueOf(t)) { var dc = document.createElement('span'); dc.className = 'chip u-' + urgency(t); dc.textContent = dueLabel(t); body.appendChild(dc); }
       body.addEventListener('click', function () { tsOpen(t); });
@@ -704,13 +1124,13 @@ applyLook();
       if (!t.done) {
         var st = document.createElement('button'); st.type = 'button'; st.className = 'st'; st.textContent = t.starred ? '★' : '☆';
         st.setAttribute('aria-pressed', t.starred ? 'true' : 'false'); st.setAttribute('aria-label', (t.starred ? 'Remove favourite: ' : 'Favourite: ') + t.title);
-        st.addEventListener('click', function () { t.starred = !t.starred; t.updated = Date.now(); changed(); });
+        st.addEventListener('click', function () { t.starred = !t.starred; t.updated = stamp(t); changed(); });
         li.appendChild(st);
       }
-      list.appendChild(li);
+      swipeRow(li, t.id, t.done); list.appendChild(li);
     });
     $('empty').hidden = items.length > 0;
-    var dn = state.tasks.filter(function (t) { return t.done; }).length; $('histN').textContent = dn ? '· ' + dn : '';
+    var dn = state.tasks.filter(function (t) { return t.done; }).length; $('histN').textContent = dn ? dn : '';
     $('setup').hidden = syncOn();
     $('disc').hidden = !syncOn();
   }
@@ -822,9 +1242,9 @@ applyLook();
       } else {
         var main = document.createElement('div');
         var inp = document.createElement('input'); inp.type = 'text'; inp.value = t.title; inp.maxLength = 120;
-        inp.addEventListener('change', function () { var v = inp.value.trim(); if (!v) { inp.value = t.title; return; } t.title = v; t.updated = Date.now(); changed(); });
+        inp.addEventListener('change', function () { var v = inp.value.trim(); if (!v) { inp.value = t.title; return; } t.title = v; t.updated = stamp(t); changed(); });
         var dt = document.createElement('input'); dt.type = 'date'; dt.value = k;
-        dt.addEventListener('change', function () { if (!dt.value) { dt.value = doneDayOf(t); return; } t.doneDay = dt.value; t.updated = Date.now(); changed(); renderHist(); });
+        dt.addEventListener('change', function () { if (!dt.value) { dt.value = doneDayOf(t); return; } t.doneDay = dt.value; t.updated = stamp(t); changed(); renderHist(); });
         main.appendChild(inp); main.appendChild(dt);
         var del = document.createElement('button'); del.type = 'button'; del.className = 'del'; del.textContent = '\u2715'; del.setAttribute('aria-label', 'Delete: ' + t.title);
         del.addEventListener('click', function () { if (window.confirm('Delete "' + t.title + '" from your log?')) { remove(t); renderHist(); } });
@@ -870,7 +1290,7 @@ applyLook();
   var BD_KEY = 'tomato-phone-board', bd = { items: [], deleted: [], w: 1200 }, bdUrls = {}, bdEditing = null;
   try { var _b = JSON.parse(localStorage.getItem(BD_KEY) || 'null'); if (_b && Array.isArray(_b.items)) { bd = _b; if (!Array.isArray(bd.deleted)) bd.deleted = []; } } catch (e) {}
   function bdSaveLocal() { try { localStorage.setItem(BD_KEY, JSON.stringify(bd)); } catch (e) {} }
-  function bdChanged(it) { if (it) it.updated = Date.now(); bdSaveLocal(); bdRender(); schedule(); }
+  function bdChanged(it) { if (it) it.updated = stamp(it); bdSaveLocal(); bdRender(); schedule(); }
   function ghf(method, body, file, accept) {
     var o = { method: method, cache: 'no-store', headers: { 'Authorization': 'Bearer ' + sync.token, 'Accept': accept || 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' } };
     if (body) { o.body = body; o.headers['Content-Type'] = 'application/json'; }
@@ -898,7 +1318,7 @@ applyLook();
       chain = chain.then(function () { return idbGet(it.fid).then(function (blob) { if (!blob) return; return blobB64(blob).then(function (b64) {
         return ghf('PUT', JSON.stringify({ message: 'Add board picture', content: b64 }), 'board/' + it.fid).then(function (res) {
           if (res.status === 401) throw fail('auth'); if (res.status === 403) throw fail('forbidden'); if (res.status === 404) throw fail('norepo');
-          if (res.ok || res.status === 422) { it.remote = true; bdSaveLocal(); }
+          if (res.ok || res.status === 422) { it.remote = true; it.updated = stamp(it); bdSaveLocal(); }
         }); }); }); });
     });
     return chain;
@@ -907,7 +1327,7 @@ applyLook();
     return ghf('GET', null, 'board.json').then(function (res) {
       if (res.status === 404) return { sha: null, data: null };
       if (res.status === 401) throw fail('auth'); if (res.status === 403) throw fail('forbidden'); if (!res.ok) throw fail('http');
-      return res.json().then(function (j) { var d = null; try { d = JSON.parse(b64dec(j.content)); } catch (e) {} return { sha: j.sha, data: d }; });
+      return readList(res, 'board.json', 'items');
     }).then(function (remote) {
       bdMerge(remote.data);
       return bdUpload().then(function () {
@@ -956,7 +1376,7 @@ applyLook();
       c.appendChild(x); box.appendChild(c);
     });
   }
-  function bdRemove(it) { bd.items = bd.items.filter(function (z) { return z.id !== it.id; }); bd.deleted.push({ id: it.id, updated: Date.now() }); bdSaveLocal(); bdRender(); schedule(); }
+  function bdRemove(it) { bd.items = bd.items.filter(function (z) { return z.id !== it.id; }); bd.deleted.push({ id: it.id, updated: stamp(it) }); bdSaveLocal(); bdRender(); schedule(); }
   function bdNextY() { return bd.items.reduce(function (m, z) { return Math.max(m, z.y || 0); }, 0) + 0.1; }
   function bdPrep(file) {
     return new Promise(function (res) {
@@ -982,11 +1402,11 @@ applyLook();
       var it = { id: 'b' + newId(), type: 'i', fid: fid, x: 0.25, y: bdNextY(), rot: 0, size: 240 }; bd.items.push(it); bdChanged(it); }); });
   });
 
-  var PHONE_VERSION = 117;        // build number: only for update checks, never shown
+  var PHONE_VERSION = 118;        // build number: only for update checks, never shown
   var VERSION_NAME = '1.2';       // what you see; tools/release.py sets both
   $('ver').textContent = 'Ketchup ' + VERSION_NAME;
   // Once per new version: say what changed. tools/release.py writes WHATS_NEW.
-  var WHATS_NEW = 'A study instrumental button in the bottom-left row, after Gmail: the music note opens your study mix on YouTube.';
+  var WHATS_NEW = 'Write tasks faster on your phone: an add box at the bottom, typed dates like fri 3pm, and swipes with undo. Syncing is safer, and focus sessions survive a reload.';
   (function () {
     var k = 'ketchup-phone-seen-version', seen = 0;
     try { seen = +localStorage.getItem(k) || 0; localStorage.setItem(k, String(PHONE_VERSION)); } catch (e) { return; }
@@ -1006,24 +1426,25 @@ applyLook();
     verChecked = Date.now();
     fetch('phone.html?check=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (html) {
       var m = /var PHONE_VERSION = (\d+);/.exec(html), v = m ? +m[1] : 0;
-      if (v > PHONE_VERSION && !document.querySelector('.tsheet.on')) location.replace('phone.html?v=' + v);
+      if (v > PHONE_VERSION && !document.querySelector('.tsheet.on') && !fActive() && !$('cap').classList.contains('open')) location.replace('phone.html?v=' + v);
     }).catch(function () {});
   }
   setTimeout(checkNewer, 1500);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) checkNewer(); });
   loadLocal();
-  $('date').textContent = new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' });
-  render(); idleStatus();
+  try { f = JSON.parse(localStorage.getItem(F_KEY) || 'null'); if (f && !(f.len > 0 && (f.paused ? f.left >= 0 : f.end > 0))) f = null; if (f && f.fin) { f = null; fSave(); } } catch (e) { f = null; }
+  try { capEl.value = localStorage.getItem(CAP_KEY) || ''; } catch (e) {}
+  render(); fPaint(); capPaint(); idleStatus();
   $('connect').addEventListener('click', function () {
     var r = $('repo').value.trim().replace(/^https?:\/\/github\.com\//i, '').replace(/\.git$/i, '').replace(/^\/+|\/+$/g, ''), t = $('token').value.trim();
     if (!/^[\w.-]+\/[\w.-]+$/.test(r) || !t) { status('Enter the repo and your token.', 'bad'); return; }
     sync.repo = r; sync.token = t; saveSync(); $('token').value = ''; render(); doSync();
   });
-  $('tabToday').addEventListener('click', function () { tab = 'today'; render(); });
-  $('tabLater').addEventListener('click', function () { tab = 'later'; render(); });
+  $('tabToday').addEventListener('click', function () { tab = 'today'; render(); capPaint(); });
+  $('tabLater').addEventListener('click', function () { tab = 'later'; render(); capPaint(); });
   $('refresh').addEventListener('click', function () { if (syncOn()) doSync(); });
-  $('disc').addEventListener('click', function () { sync.repo = ''; sync.token = ''; sync.lastOk = 0; saveSync(); render(); idleStatus(); });
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) schedule(300); });
+  $('disc').addEventListener('click', function () { if (!window.confirm('Disconnect this phone? Your tasks stay here, but you will need the token to sync again.')) return; sync.repo = ''; sync.token = ''; sync.lastOk = 0; saveSync(); render(); idleStatus(); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { if (drawnDay !== dayKey()) { render(); capPaint(); } schedule(300); } });
   window.addEventListener('focus', function () { schedule(300); });
   setInterval(function () { if (!document.hidden) doSync(); }, 30000);
   if (syncOn()) doSync();
