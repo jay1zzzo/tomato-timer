@@ -1920,6 +1920,7 @@ body.timer-running .lod{opacity:0;pointer-events:none}
     <section class="sx-page" data-page="general">
       <div class="sx-card">
         <div class="sx-row" id="startupRow"><div class="sx-txt"><span>Open when I log in</span><small>Starts with your Mac</small></div><span class="sx-ctl" id="optStartup"></span></div>
+        <div class="sx-row" id="fullRow"><div class="sx-txt"><span>Open in full screen</span><small>From the next time Ketchup opens</small></div><span class="sx-ctl" id="optStartFull"></span></div>
         <div class="sx-row" id="floatRow"><div class="sx-txt"><span>Float the timer automatically</span><small>Small timer in the bottom-right corner</small></div><span class="sx-ctl" id="optAutoFloat"></span></div>
         <div class="sx-row"><div class="sx-txt"><span>Line of the day</span><small>A short line under the timer</small></div><span class="sx-ctl" id="optLineDay"></span></div>
         <div class="sx-row"><div class="sx-txt"><span>Clean focus mode</span><small>While you focus, everything but the timer and your task fades away</small></div><span class="sx-ctl" id="optFocusClean"></span></div>
@@ -2253,11 +2254,11 @@ html[data-layout=rail] .lg-long{display:none}
 
 <script>
 (function () {
-  var APP_VERSION = 118;          // build number: only for update checks, never shown
+  var APP_VERSION = 119;          // build number: only for update checks, never shown
   var VERSION_NAME = '1.2';       // what you see; tools/release.py sets both
   var UPDATE_BASE = 'https://raw.githubusercontent.com/jay1zzzo/tomato-timer/main';
   // Once per new version: say what changed. tools/release.py writes WHATS_NEW.
-  var WHATS_NEW = 'Write tasks faster on your phone: an add box at the bottom, typed dates like fri 3pm, and swipes with undo. Syncing is safer, and focus sessions survive a reload.';
+  var WHATS_NEW = 'Ketchup can open in full screen on your Mac: switch it on in Settings, General. There is also Enter Full Screen in the Window menu.';
   // After an update: a short install screen (the steps really happened just before: the app downloaded the
   // new version, checked its signature and installed it), then a What's new card with the changes as points.
   (function () {
@@ -2366,7 +2367,7 @@ html[data-layout=rail] .lg-long{display:none}
   function defaultImages() {
     return VISION_IMAGES.map(function (src, i) { return { id: 'b' + (i + 1), src: src, idb: false, on: true, blur: 0 }; });
   }
-  var cfg = { interval: 9, fade: 1.8, dark: 100, focus: '', brk: '', cal: '', now: '', nowSize: 'm', nowFont: 'default', nowLines: '5', nowStyle: 'box', focusDial: 'ring', glassTone: 'blue', floatStyle: 'bare', uiStyle: 'round', skin: 'tomato', layout: 'centred', backdrop: 'photos', focusClean: 'on', panels: 'drawer', showCal: 'off', showFiles: 'off', showBoard: 'on', showLearn: 'on', showDeadlines: 'on', mode: '', look: '', density: 'comfortable', text: 'standard', font: 'plex', pipTask: 'on', remPill: 'off', remGone: '', lookAt: '', lookRev: '', lookDirty: '', bgPause: 'off', autoFloat: 'on', startup: 'off', lineDay: 'on', learnDone: '', learnSteps: '', musicUrl: 'https://open.spotify.com/playlist/2sZYutAwhMODqCaS0mYj4Z', lenStyle: 'line', btnStyle: 'quiet', btnSize: 'm', timeFont: 'mono', timeSize: 'm', timeWeight: 'r', images: defaultImages() };
+  var cfg = { interval: 9, fade: 1.8, dark: 100, focus: '', brk: '', cal: '', now: '', nowSize: 'm', nowFont: 'default', nowLines: '5', nowStyle: 'box', focusDial: 'ring', glassTone: 'blue', floatStyle: 'bare', uiStyle: 'round', skin: 'tomato', layout: 'centred', backdrop: 'photos', focusClean: 'on', panels: 'drawer', showCal: 'off', showFiles: 'off', showBoard: 'on', showLearn: 'on', showDeadlines: 'on', mode: '', look: '', density: 'comfortable', text: 'standard', font: 'plex', pipTask: 'on', remPill: 'off', remGone: '', lookAt: '', lookRev: '', lookDirty: '', bgPause: 'off', autoFloat: 'on', startup: 'off', startFull: 'off', lineDay: 'on', learnDone: '', learnSteps: '', musicUrl: 'https://open.spotify.com/playlist/2sZYutAwhMODqCaS0mYj4Z', lenStyle: 'line', btnStyle: 'quiet', btnSize: 'm', timeFont: 'mono', timeSize: 'm', timeWeight: 'r', images: defaultImages() };
   var photoURLs = {};   // id -> object URL for photos you added
   var bgLayers = [];    // [{id, el}]
   var bgIndex = 0;
@@ -2386,7 +2387,7 @@ html[data-layout=rail] .lg-long{display:none}
         if (typeof raw.brk === 'string') cfg.brk = raw.brk;
         if (typeof raw.cal === 'string') cfg.cal = raw.cal;
         if (typeof raw.now === 'string') cfg.now = raw.now;
-        ['nowSize', 'nowFont', 'nowLines', 'nowStyle', 'focusDial', 'glassTone', 'floatStyle', 'uiStyle', 'skin', 'layout', 'backdrop', 'focusClean', 'panels', 'showCal', 'showFiles', 'showBoard', 'showLearn', 'showDeadlines', 'mode', 'look', 'lookAt', 'lookRev', 'lookDirty', 'remGone', 'density', 'text', 'font', 'pipTask', 'remPill', 'bgPause', 'autoFloat', 'startup', 'lineDay', 'learnDone', 'learnSteps', 'plSteps', 'learnCourse', 'trimmed', 'musicUrl', 'lenStyle', 'btnStyle', 'btnSize', 'timeFont', 'timeSize', 'timeWeight'].forEach(function (k) { if (typeof raw[k] === 'string') cfg[k] = raw[k]; });
+        ['nowSize', 'nowFont', 'nowLines', 'nowStyle', 'focusDial', 'glassTone', 'floatStyle', 'uiStyle', 'skin', 'layout', 'backdrop', 'focusClean', 'panels', 'showCal', 'showFiles', 'showBoard', 'showLearn', 'showDeadlines', 'mode', 'look', 'lookAt', 'lookRev', 'lookDirty', 'remGone', 'density', 'text', 'font', 'pipTask', 'remPill', 'bgPause', 'autoFloat', 'startup', 'startFull', 'lineDay', 'learnDone', 'learnSteps', 'plSteps', 'learnCourse', 'trimmed', 'musicUrl', 'lenStyle', 'btnStyle', 'btnSize', 'timeFont', 'timeSize', 'timeWeight'].forEach(function (k) { if (typeof raw[k] === 'string') cfg[k] = raw[k]; });
         if (Array.isArray(raw.images)) {
           cfg.images = raw.images.filter(function (m) { return m && m.id && (m.idb || m.src) && !(!m.idb && /^img\/vb-\d\.jpg$/.test(m.src || '')); }).map(function (m) {
             return { id: String(m.id), src: m.src || '', idb: !!m.idb, on: m.on !== false, blur: Math.max(0, Math.min(24, +m.blur || 0)) };
@@ -2524,6 +2525,7 @@ html[data-layout=rail] .lg-long{display:none}
     applyBgPause();
     updateLod();
     syncStartup();
+    syncStartFull();
     syncFloatRow();
     document.body.setAttribute('data-lenstyle', cfg.lenStyle === 'pill' ? 'pill' : 'line');
     document.body.setAttribute('data-btnstyle', ['quiet', 'outline', 'bold'].indexOf(cfg.btnStyle) >= 0 ? cfg.btnStyle : 'quiet');
@@ -2626,6 +2628,7 @@ html[data-layout=rail] .lg-long{display:none}
     buildOpts('optBgPause', 'bgPause', [['off', 'Playing'], ['on', 'Paused']]);
     buildSwitch('optAutoFloat', 'autoFloat', 'on', 'off');
     buildSwitch('optStartup', 'startup', 'on', 'off');
+    buildSwitch('optStartFull', 'startFull', 'on', 'off');
     var mi = document.getElementById('musicUrl');
     if (mi && document.activeElement !== mi) mi.value = cfg.musicUrl || '';
     if (mi && !mi._bound) {
@@ -3208,6 +3211,15 @@ html[data-layout=rail] .lg-long{display:none}
     var show = !!(typeof hostBridge !== 'undefined' && hostBridge);
     ['startupRow', 'optStartup'].forEach(function (id) { var n = document.getElementById(id); if (n) n.style.display = show ? '' : 'none'; });
     if (show && lastStartup !== v) { lastStartup = v; hostPost('autostart|' + v); }
+  }
+  // "Open in full screen": the Mac app remembers it, because it has to know before the page has loaded. Only Mac apps
+  // that can do it set window.__nativeFull, so older ones, the Windows app and browsers never show the switch.
+  var lastStartFull = null;
+  function syncStartFull() {
+    var v = cfg.startFull === 'on' ? 'on' : 'off';
+    var show = !!(typeof hostBridge !== 'undefined' && hostBridge && window.__nativeFull);
+    ['fullRow', 'optStartFull'].forEach(function (id) { var n = document.getElementById(id); if (n) n.style.display = show ? '' : 'none'; });
+    if (show && lastStartFull !== v) { lastStartFull = v; hostPost('startfull|' + v); }
   }
   var lodPick = -1;
   function updateLod(next) {

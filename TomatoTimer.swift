@@ -403,6 +403,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
       var listeners = [];
       window.chrome = window.chrome || {};
       window.__tomatoMac = true;
+      // 1 = this shell can open in full screen by itself (the "startfull|on" message).
+      window.__nativeFull = 1;
       // 1 = this shell can show a see-through window (the "glass|..." message). Not with Reduce Transparency
       // switched on in System Settings: then the look paints its own backdrop, as it does in a browser.
       window.__nativeGlass = \(NSWorkspace.shared.accessibilityDisplayShouldReduceTransparency ? 0 : 1);
@@ -428,6 +430,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
     var urgentCount = 0
     func showBadge() {
         NSApp.dockTile.badgeLabel = urgentCount > 0 ? String(urgentCount) : (isTestBuild ? "TEST" : nil)
+    }
+
+    // macOS now and then ignores a full screen request made while an app is still launching, so look again after
+    // 1.5 seconds and ask once more (4 tries at most). Stops for good once the window has been full screen.
+    var fullDone = false
+    var fullTries = 0
+    var fullObserver: NSObjectProtocol?
+    func openFull() {
+        if fullDone || fullTries >= 4 { return }
+        fullTries += 1
+        if !window.styleMask.contains(.fullScreen) { window.toggleFullScreen(nil) }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in self?.openFull() }
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -498,6 +512,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
             name: NSWorkspace.accessibilityDisplayOptionsDidChangeNotification, object: nil)
         window.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
+        // Settings > "Open in full screen". Done once the window is up, the same as clicking the green button.
+        if UserDefaults.standard.bool(forKey: "startFull") {
+            fullObserver = NotificationCenter.default.addObserver(forName: NSWindow.didEnterFullScreenNotification,
+                object: window, queue: .main) { [weak self] _ in self?.fullDone = true }
+            DispatchQueue.main.async { [weak self] in self?.openFull() }
+        }
 
         web.load(URLRequest(url: URL(string: "tomato://app/index.html")!))
 
@@ -526,6 +546,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
             let w = self.window!
             print("WINDOW: glass=\(self.glassOn) opaque=\(w.isOpaque) fullSize=\(w.styleMask.contains(.fullSizeContentView))"
                 + " frame=\(Int(w.frame.width))x\(Int(w.frame.height)) page=\(Int(webView.frame.width))x\(Int(webView.frame.height))"
+                + " full=\(w.styleMask.contains(.fullScreen)) tries=\(self.fullTries)"
                 + " visible=\(w.occlusionState.contains(.visible)) activeSpace=\(w.isOnActiveSpace) badge=\(NSApp.dockTile.badgeLabel ?? "-")")
             switch result {
             case .success(let v): print("EVAL: \(v)")
@@ -620,6 +641,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         let win = NSMenu(title: "Window"); winItem.submenu = win
         win.addItem(withTitle: "Minimize", action: #selector(NSWindow.performMiniaturize(_:)), keyEquivalent: "m")
         win.addItem(withTitle: "Close", action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
+        let full = win.addItem(withTitle: "Enter Full Screen", action: #selector(NSWindow.toggleFullScreen(_:)), keyEquivalent: "f")
+        full.keyEquivalentModifierMask = [.control, .command]
         NSApp.mainMenu = main
         NSApp.windowsMenu = win
     }
@@ -660,6 +683,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
             glassMessage(msg)
         } else if kind == "autostart", p.count >= 2 {
             setAutostart(p[1] == "on")
+        } else if kind == "startfull", p.count >= 2 {
+            UserDefaults.standard.set(p[1] == "on", forKey: "startFull")
         } else if kind == "link", p.count >= 2 {
             // Web addresses only: Meta Business Suite, Drive links and the like open in the normal browser.
             if let url = URL(string: p[1]), let scheme = url.scheme?.lowercased() {
@@ -816,7 +841,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
     var lastAsked = ""        // the update the restart question was last shown for (main thread only)
     var builtNative = 0       // native version already rebuilt while this copy is running (update queue only)
     // Bump native-version.txt on GitHub together with TomatoTimer.swift when the Mac app itself changes.
-    let nativeVersion = 22
+    let nativeVersion = 23
 
     // Updates must be signed with the release key kept on Jason's Mac (tools/sign.swift). The app only uses a
     // downloaded page, icon or app code if <file>.sig verifies against this public key for that exact name and
